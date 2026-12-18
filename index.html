@@ -261,9 +261,6 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 12px;
       }
-      .stats-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
 
     .stat-card {
@@ -301,6 +298,7 @@
 
     .stat-value.success { color: var(--success); }
     .stat-value.warning { color: var(--warning); }
+    .stat-value.danger { color: var(--danger); }
     .stat-value.primary { color: var(--primary); }
 
     .stat-sub {
@@ -447,6 +445,14 @@
       background: #047857;
     }
 
+    .btn-excel {
+      background: #107C41;
+      color: #FFFFFF;
+    }
+    .btn-excel:hover:not(:disabled) {
+      background: #0B5E31;
+    }
+
     .btn-warning {
       background: var(--accent);
       color: #0F172A;
@@ -562,7 +568,8 @@
     }
 
     .badge-valid { background: var(--success-soft); color: #065F46; }
-    .badge-pending { background: var(--warning-soft); color: #92400E; }
+    .badge-reject { background: var(--danger-soft); color: #991B1B; border: 1px solid #FCA5A5; }
+    .badge-incomplete { background: var(--warning-soft); color: #92400E; }
     .badge-dup { background: var(--danger-soft); color: #991B1B; }
     .badge-tl { background: #DBEAFE; color: #1E3A8A; }
     .badge-sub { background: #EDE9FE; color: #5B21B6; }
@@ -669,8 +676,10 @@
       border-left: 4px solid var(--success);
     }
 
-    .entry-item.is-pending {
-      border-left: 4px solid var(--accent);
+    .entry-item.is-reject {
+      border-left: 4px solid var(--danger);
+      background: #FFF5F5;
+      border-color: #FECACA;
     }
 
     .entry-top {
@@ -704,6 +713,10 @@
       gap: 8px;
       padding-top: 6px;
       border-top: 1px dashed #E2E8F0;
+    }
+
+    .entry-item.is-reject .entry-bottom {
+      border-top-color: #FECACA;
     }
 
     /* Hierarchy Tree */
@@ -858,7 +871,7 @@
           <div class="brand-title" id="headerTeamName">TEAM CIGALONTANG</div>
           <div class="brand-subtitle">
             <span>balé by BTN • Payment H+1</span>
-            <span class="version-pill">V1</span>
+            <span class="version-pill">V1.1</span>
           </div>
         </div>
       </div>
@@ -901,13 +914,13 @@
           <div class="stat-sub" id="sumDateLabel">Hari ini</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Valid (3/3 Foto)</div>
+          <div class="stat-label">Valid (4/4 Foto)</div>
           <div class="stat-value success" id="sumValid">0</div>
           <div class="stat-sub" id="sumEstFee">Fee: Rp 0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Pending (&lt;3 Foto)</div>
-          <div class="stat-value warning" id="sumPending">0</div>
+          <div class="stat-label">Reject (&lt;4 Foto)</div>
+          <div class="stat-value danger" id="sumReject">0</div>
           <div class="stat-sub">Bernilai Rp 0</div>
         </div>
         <div class="stat-card highlight">
@@ -923,7 +936,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Input Akuisisi Nasabah</h2>
-            <p class="card-desc">Anti-duplikat nomor rekening otomatis aktif lintas seluruh tim dan tanggal.</p>
+            <p class="card-desc">Anti-duplikat nomor rekening aktif lintas tim &amp; tanggal. Wajib lengkap 4 foto: KCP, Referral, e-Statement, Profil.</p>
           </div>
           <div class="seg-toggle">
             <button type="button" class="seg-btn active" id="btnModePaste">Smart Paste WA</button>
@@ -960,8 +973,8 @@
               <div id="previewSummary">0 baris terdeteksi.</div>
             </div>
             <div class="btn-group mb-2">
-              <button type="button" class="btn btn-sm btn-success" id="btnMarkAllPreview">Centang Valid 3/3 Semua</button>
-              <button type="button" class="btn btn-sm btn-outline" id="btnUnmarkAllPreview">Jadikan Pending Semua</button>
+              <button type="button" class="btn btn-sm btn-success" id="btnMarkAllPreview">Centang Valid 4/4 Semua</button>
+              <button type="button" class="btn btn-sm btn-soft-danger" id="btnUnmarkAllPreview">Jadikan Reject Semua</button>
               <button type="button" class="btn btn-sm btn-primary" id="btnSavePreview">Simpan Data Terpilih</button>
               <button type="button" class="btn btn-sm btn-outline" id="btnCancelPreview">Tutup Pratinjau</button>
             </div>
@@ -972,7 +985,7 @@
                     <th class="text-center" style="width:36px;">✓</th>
                     <th>Nama Nasabah</th>
                     <th>No. Rekening (Digit)</th>
-                    <th>3 Bukti Foto</th>
+                    <th>4 Bukti Foto (K, R, E, P)</th>
                     <th>Status Cek</th>
                     <th class="text-center" style="width:52px;">Aksi</th>
                   </tr>
@@ -996,13 +1009,14 @@
             </div>
           </div>
           <div class="check-row mt-2">
+            <label class="check-label"><input type="checkbox" id="manualKcp"> SS KCP</label>
             <label class="check-label"><input type="checkbox" id="manualRef"> SS Referral</label>
             <label class="check-label"><input type="checkbox" id="manualEstmt"> e-Statement</label>
             <label class="check-label"><input type="checkbox" id="manualProfil"> Profil balé by BTN</label>
           </div>
           <div class="btn-group mt-2">
             <button type="button" class="btn btn-primary" id="btnSaveManual">Simpan Entri</button>
-            <button type="button" class="btn btn-sm btn-outline" id="btnManualCheckAll">Centang Semua (3/3)</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnManualCheckAll">Centang Semua (4/4)</button>
           </div>
         </div>
       </div>
@@ -1026,8 +1040,8 @@
             <label for="filterStatus">Filter Status</label>
             <select id="filterStatus">
               <option value="ALL">Semua Status</option>
-              <option value="VALID">Valid (3/3 Lengkap)</option>
-              <option value="PENDING">Pending (&lt;3 Foto)</option>
+              <option value="VALID">Valid (4/4 Lengkap)</option>
+              <option value="REJECT">Reject (&lt;4 Foto)</option>
             </select>
           </div>
           <div class="form-group">
@@ -1075,9 +1089,11 @@
         <div class="btn-group mt-3">
           <button type="button" class="btn btn-primary" id="btnCopyVendor">Salin Laporan Vendor (WA)</button>
           <button type="button" class="btn btn-success" id="btnCopyH1">Salin Rekap Payment H+1 (WA)</button>
+          <button type="button" class="btn btn-excel" id="btnExportExcelRekap">Export Excel (.csv ; )</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnPreviewVendor">Lihat Teks Vendor</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnPreviewH1">Lihat Teks H+1</button>
         </div>
+        <p class="text-muted mt-2">Tombol <strong>Export Excel</strong> otomatis mengikuti tanggal/rentang aktif: 5 kolom (No., Nama, Rekening, Penginput, Status) dengan Valid 4/4 di atas dan Reject di bawah.</p>
       </div>
 
       <div id="rkCapWarning" class="alert alert-warning hidden">
@@ -1087,8 +1103,8 @@
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Data Valid / Pending</div>
-          <div class="stat-value primary"><span id="rkTotalValid">0</span> <span style="font-size:14px;color:var(--warning);">/ <span id="rkTotalPending">0</span></span></div>
+          <div class="stat-label">Data Valid / Reject</div>
+          <div class="stat-value primary"><span id="rkTotalValid">0</span> <span style="font-size:14px;color:var(--danger);">/ <span id="rkTotalReject">0</span></span></div>
           <div class="stat-sub" id="rkPeriodeSub">-</div>
         </div>
         <div class="stat-card">
@@ -1295,9 +1311,9 @@
         </div>
         <div class="btn-group mt-2">
           <button type="button" class="btn btn-soft-primary" id="btnExportCsvStd">Export CSV (Universal ,)</button>
-          <button type="button" class="btn btn-soft-primary" id="btnExportCsvExcel">Export Excel ID (.csv ;)</button>
+          <button type="button" class="btn btn-excel" id="btnExportCsvExcel">Export Excel ID (.csv ; )</button>
         </div>
-        <p class="text-muted mt-2">File Excel ID memakai pemisah titik koma dan menjaga 16 digit nomor rekening agar tidak berubah menjadi notasi ilmiah.</p>
+        <p class="text-muted mt-2">Format ekspor: 5 kolom (<strong>No.</strong>, <strong>Nama</strong>, <strong>Rekening</strong>, <strong>Penginput</strong>, <strong>Status</strong>). Baris <strong>Valid 4/4</strong> otomatis di atas dan <strong>Reject</strong> di bawah. File Excel ID memakai pemisah titik koma dan menjaga 16 digit rekening tetap berupa teks utuh.</p>
 
         <hr class="divider">
         <div class="btn-group">
@@ -1338,9 +1354,11 @@
         </div>
       </div>
       <div class="check-row mt-2">
+        <label class="check-label"><input type="checkbox" id="eeKcp"> SS KCP</label>
         <label class="check-label"><input type="checkbox" id="eeRef"> SS Referral</label>
         <label class="check-label"><input type="checkbox" id="eeEstmt"> e-Statement</label>
         <label class="check-label"><input type="checkbox" id="eeProfil"> Profil balé by BTN</label>
+        <button type="button" class="btn btn-xs btn-outline" id="btnEeCheckAll">4/4</button>
       </div>
       <div class="btn-group mt-3">
         <button type="button" class="btn btn-primary" id="btnSaveEditEntry">Simpan Perubahan</button>
@@ -1356,7 +1374,7 @@
         <h3 class="modal-title" id="rmTitle">Pratinjau Laporan WA</h3>
         <button type="button" class="btn btn-xs btn-outline" id="btnRmClose">Tutup</button>
       </div>
-      <div id="rmNote" class="alert alert-info hidden"></div>
+      <div id="rmNote" class="alert alert-danger hidden"></div>
       <textarea id="rmText" style="min-height:280px;" readonly></textarea>
       <div class="btn-group mt-3">
         <button type="button" class="btn btn-primary" id="btnRmCopy">Salin Teks ke Clipboard</button>
@@ -1401,6 +1419,7 @@
         SPG: 'SPG/SPB'
       };
 
+      let migrationMeta = { migratedCount: 0, needsSave: false };
       let appData = loadData();
       let previewItems = [];
       let rekapMode = 'HARIAN'; // HARIAN | RENTANG
@@ -1450,8 +1469,26 @@
           .replace(/'/g, '&#39;');
       }
 
+      function getProofLetters(entry) {
+        const letters = [];
+        if (entry.buktiKcp) letters.push('K');
+        if (entry.buktiReferral) letters.push('R');
+        if (entry.buktiEStatement) letters.push('E');
+        if (entry.buktiProfil) letters.push('P');
+        return letters;
+      }
+
       function isEntryValid(entry) {
-        return Boolean(entry.buktiReferral && entry.buktiEStatement && entry.buktiProfil);
+        return Boolean(entry.buktiKcp && entry.buktiReferral && entry.buktiEStatement && entry.buktiProfil);
+      }
+
+      function formatExportStatus(entry) {
+        const letters = getProofLetters(entry);
+        const count = letters.length;
+        if (count === 4) {
+          return 'Valid 4/4 (K, R, E, P)';
+        }
+        return 'Reject ' + count + '/4 (' + (count > 0 ? letters.join(', ') : '-') + ')';
       }
 
       function sortTiers(tiers) {
@@ -1497,7 +1534,7 @@
           el.style.opacity = '0';
           el.style.transition = 'opacity 0.25s';
           setTimeout(() => el.remove(), 260);
-        }, 2800);
+        }, 3000);
       }
 
       async function copyText(text) {
@@ -1529,7 +1566,41 @@
         return ok;
       }
 
-      // ---------- Storage ----------
+      // ---------- Migration & Storage ----------
+      function migrateEntries(rawEntries) {
+        let migratedCount = 0;
+        let needsSave = false;
+        const normalized = (Array.isArray(rawEntries) ? rawEntries : []).map(e => {
+          const ref = Boolean(e.buktiReferral);
+          const estmt = Boolean(e.buktiEStatement);
+          const profil = Boolean(e.buktiProfil);
+          let kcp;
+          if (typeof e.buktiKcp === 'boolean') {
+            kcp = e.buktiKcp;
+          } else if (e.buktiKcp === undefined || e.buktiKcp === null) {
+            needsSave = true;
+            // Opsi B: data lama yang sudah lengkap 3/3 otomatis ditandai KCP selesai (Valid 4/4)
+            if (ref && estmt && profil) {
+              kcp = true;
+              migratedCount++;
+            } else {
+              kcp = false;
+            }
+          } else {
+            needsSave = true;
+            kcp = Boolean(e.buktiKcp);
+          }
+          return {
+            ...e,
+            buktiKcp: kcp,
+            buktiReferral: ref,
+            buktiEStatement: estmt,
+            buktiProfil: profil
+          };
+        });
+        return { normalized, migratedCount, needsSave };
+      }
+
       function getDefaultData() {
         return {
           version: 1,
@@ -1546,7 +1617,9 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultData();
           const parsed = JSON.parse(raw);
-          const data = {
+          const mig = migrateEntries(parsed.entries);
+          migrationMeta = { migratedCount: mig.migratedCount, needsSave: mig.needsSave };
+          return {
             version: 1,
             config: {
               teamName: (parsed.config && parsed.config.teamName) || DEFAULT_CONFIG.teamName,
@@ -1555,9 +1628,8 @@
               leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
             },
             members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : clone(getDefaultData().members),
-            entries: Array.isArray(parsed.entries) ? parsed.entries : []
+            entries: mig.normalized
           };
-          return data;
         } catch (_) {
           return getDefaultData();
         }
@@ -1642,22 +1714,22 @@
         for (let i = 0; i < parsed.length; i++) {
           const cur = parsed[i];
           if (cur.nama && cur.rek) {
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
           } else if (i + 1 < parsed.length) {
             const nxt = parsed[i + 1];
             if (cur.nama && !cur.rek && !nxt.nama && nxt.rek) {
-              results.push({ id: genId('pv'), nama: cur.nama, rek: nxt.rek, ref: false, estmt: false, profil: false, selected: true });
+              results.push({ id: genId('pv'), nama: cur.nama, rek: nxt.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
               i++;
               continue;
             }
             if (!cur.nama && cur.rek && nxt.nama && !nxt.rek) {
-              results.push({ id: genId('pv'), nama: nxt.nama, rek: cur.rek, ref: false, estmt: false, profil: false, selected: true });
+              results.push({ id: genId('pv'), nama: nxt.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
               i++;
               continue;
             }
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
           } else {
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
           }
         }
         return results;
@@ -1667,7 +1739,7 @@
       function computeDayStats(dateStr) {
         const dayEntries = appData.entries.filter(e => e.tanggal === dateStr);
         const validEntries = dayEntries.filter(isEntryValid);
-        const pendingCount = dayEntries.length - validEntries.length;
+        const rejectCount = dayEntries.length - validEntries.length;
 
         const validByMember = {};
         const totalByMember = {};
@@ -1726,7 +1798,6 @@
           };
         });
 
-        // Antisipasi jika ada entry yatim (memberId terhapus di file restore)
         const orphanValid = validEntries.filter(e => !getMemberById(e.memberId)).length;
 
         const totals = rows.reduce((acc, r) => {
@@ -1742,7 +1813,7 @@
           dateStr,
           dayEntries,
           validEntries,
-          pendingCount,
+          rejectCount,
           totalAllValid,
           orphanValid,
           leaderTierGlobal,
@@ -1777,14 +1848,14 @@
         }
 
         let totalAllValid = 0;
-        let pendingCount = 0;
+        let rejectCount = 0;
         const overCapDates = [];
         const validEntries = [];
 
         for (const d of activeDates) {
           const day = computeDayStats(d);
           totalAllValid += day.totalAllValid;
-          pendingCount += day.pendingCount;
+          rejectCount += day.rejectCount;
           validEntries.push(...day.validEntries);
           if (day.isOverCap) overCapDates.push({ date: d, count: day.totalAllValid });
           for (const r of day.rows) {
@@ -1818,7 +1889,7 @@
           endDate: e,
           activeDates,
           validEntries,
-          pendingCount,
+          rejectCount,
           totalAllValid,
           overCapDates,
           leaderMaxMin,
@@ -1882,7 +1953,7 @@
           '*REKAP PAYMENT H+1 — balé by BTN*',
           '*TEAM:* ' + appData.config.teamName,
           (isRange ? '*Periode:* ' : '*Tanggal:* ') + headerPeriode,
-          '*Total Data Valid:* ' + stats.totalAllValid + ' | *Pending:* ' + stats.pendingCount,
+          '*Total Data Valid:* ' + stats.totalAllValid + ' | *Reject:* ' + stats.rejectCount,
           '',
           '*Rincian per Anggota:*'
         ];
@@ -1943,15 +2014,15 @@
         const isRange = rekapMode === 'RENTANG';
         const stats = isRange
           ? computeRangeStats(document.getElementById('rekapStartDate').value, document.getElementById('rekapEndDate').value)
-          : computeDayStats(document.getElementById('rekapDate').value);
+          : computeDayStats(document.getElementById('rekapDate').value || getTodayLocal());
 
         const text = type === 'VENDOR' ? buildVendorReport(stats, isRange) : buildPaymentH1Report(stats, isRange);
-        const note = (type === 'VENDOR' && stats.pendingCount > 0)
-          ? stats.pendingCount + ' data masih berstatus Pending (<3 foto) dan tidak dimasukkan ke Laporan Vendor.'
+        const note = (type === 'VENDOR' && stats.rejectCount > 0)
+          ? stats.rejectCount + ' data berstatus Reject (<4 foto) dan tidak dimasukkan ke Laporan Vendor.'
           : '';
         const ok = await copyText(text);
         if (ok) {
-          showToast((type === 'VENDOR' ? 'Laporan Vendor' : 'Rekap Payment H+1') + ' tersalin! Siap tempel ke WA.' + (note ? ' (' + stats.pendingCount + ' pending tidak ikut)' : ''), 'success');
+          showToast((type === 'VENDOR' ? 'Laporan Vendor' : 'Rekap Payment H+1') + ' tersalin! Siap tempel ke WA.' + (note ? ' (' + stats.rejectCount + ' Reject tidak ikut)' : ''), 'success');
         } else {
           openReportModal(type === 'VENDOR' ? 'Salin Manual Laporan Vendor' : 'Salin Manual Rekap Payment H+1', text, 'Salin otomatis dibatasi browser. Silakan pilih semua lalu salin teks di bawah.');
         }
@@ -1988,7 +2059,7 @@
 
         document.getElementById('sumTotal').textContent = stats.dayEntries.length;
         document.getElementById('sumValid').textContent = stats.totalAllValid;
-        document.getElementById('sumPending').textContent = stats.pendingCount;
+        document.getElementById('sumReject').textContent = stats.rejectCount;
         document.getElementById('sumDateLabel').textContent = formatTanggalID(dateStr, true);
         document.getElementById('sumEstFee').textContent = 'Total Fee: ' + formatRp(stats.totals.fee);
 
@@ -2025,7 +2096,7 @@
           if (fMem !== 'ALL' && e.memberId !== fMem) return false;
           const valid = isEntryValid(e);
           if (fStat === 'VALID' && !valid) return false;
-          if (fStat === 'PENDING' && valid) return false;
+          if (fStat === 'REJECT' && valid) return false;
           if (q) {
             const matchName = e.namaNasabah.toLowerCase().includes(q);
             const matchRek = normalizeAccount(e.noRekening).includes(qDigits || q);
@@ -2047,10 +2118,10 @@
           const valid = isEntryValid(e);
           const mem = getMemberById(e.memberId);
           const memLabel = mem ? mem.nama : 'Anggota Terhapus';
-          const proofCount = (e.buktiReferral ? 1 : 0) + (e.buktiEStatement ? 1 : 0) + (e.buktiProfil ? 1 : 0);
+          const proofCount = getProofLetters(e).length;
 
           return '' +
-            '<div class="entry-item ' + (valid ? 'is-valid' : 'is-pending') + '">' +
+            '<div class="entry-item ' + (valid ? 'is-valid' : 'is-reject') + '">' +
               '<div class="entry-top">' +
                 '<div>' +
                   '<div class="entry-name">' + escapeHtml(e.namaNasabah) + '</div>' +
@@ -2059,14 +2130,15 @@
                     '<span>• ' + escapeHtml(memLabel) + '</span>' +
                   '</div>' +
                 '</div>' +
-                '<span class="badge ' + (valid ? 'badge-valid' : 'badge-pending') + '">' + (valid ? 'VALID 3/3' : 'PENDING ' + proofCount + '/3') + '</span>' +
+                '<span class="badge ' + (valid ? 'badge-valid' : 'badge-reject') + '">' + (valid ? 'VALID 4/4' : 'REJECT ' + proofCount + '/4') + '</span>' +
               '</div>' +
               '<div class="entry-bottom">' +
                 '<div class="proof-group">' +
+                  '<button type="button" class="proof-pill ' + (e.buktiKcp ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiKcp">' + (e.buktiKcp ? '✓ ' : '') + 'KCP</button>' +
                   '<button type="button" class="proof-pill ' + (e.buktiReferral ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiReferral">' + (e.buktiReferral ? '✓ ' : '') + 'Referral</button>' +
                   '<button type="button" class="proof-pill ' + (e.buktiEStatement ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiEStatement">' + (e.buktiEStatement ? '✓ ' : '') + 'e-Stmt</button>' +
                   '<button type="button" class="proof-pill ' + (e.buktiProfil ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiProfil">' + (e.buktiProfil ? '✓ ' : '') + 'Profil</button>' +
-                  (!valid ? '<button type="button" class="btn btn-xs btn-success" data-action="mark-all-proof" data-id="' + e.id + '">3/3</button>' : '') +
+                  (!valid ? '<button type="button" class="btn btn-xs btn-success" data-action="mark-all-proof" data-id="' + e.id + '">4/4</button>' : '') +
                 '</div>' +
                 '<div class="btn-group">' +
                   '<button type="button" class="btn btn-xs btn-outline" data-action="edit-entry" data-id="' + e.id + '">Edit</button>' +
@@ -2115,7 +2187,7 @@
           const checked = !disabled && item.selected;
 
           const rowClass = st.code === 'DUP' ? 'row-dup' : (st.code === 'INCOMPLETE' ? 'row-incomplete' : '');
-          const badgeClass = st.code === 'OK' ? 'badge-valid' : (st.code === 'DUP' ? 'badge-dup' : 'badge-pending');
+          const badgeClass = st.code === 'OK' ? 'badge-valid' : (st.code === 'DUP' ? 'badge-dup' : 'badge-incomplete');
 
           return '' +
             '<tr class="' + rowClass + '" data-pv-id="' + item.id + '">' +
@@ -2124,10 +2196,11 @@
               '<td><input type="text" class="inline-input mono" data-pv-act="rek" value="' + escapeHtml(item.rek) + '" placeholder="Digit rekening"></td>' +
               '<td>' +
                 '<div class="proof-group">' +
+                  '<button type="button" class="proof-pill ' + (item.kcp ? 'on' : '') + '" data-pv-act="kcp">K</button>' +
                   '<button type="button" class="proof-pill ' + (item.ref ? 'on' : '') + '" data-pv-act="ref">R</button>' +
                   '<button type="button" class="proof-pill ' + (item.estmt ? 'on' : '') + '" data-pv-act="estmt">E</button>' +
                   '<button type="button" class="proof-pill ' + (item.profil ? 'on' : '') + '" data-pv-act="profil">P</button>' +
-                  '<button type="button" class="btn btn-xs btn-outline" data-pv-act="all3">3/3</button>' +
+                  '<button type="button" class="btn btn-xs btn-outline" data-pv-act="all4">4/4</button>' +
                 '</div>' +
               '</td>' +
               '<td><span class="badge ' + badgeClass + '">' + escapeHtml(st.label) + '</span></td>' +
@@ -2137,17 +2210,17 @@
 
         document.getElementById('previewBody').innerHTML = rowsHtml;
         document.getElementById('previewSummary').textContent =
-          previewItems.length + ' baris diproses → ' + okCount + ' siap simpan, ' + dupCount + ' duplikat (diblokir), ' + incCount + ' perlu dilengkapi. (R=Referral, E=e-Statement, P=Profil)';
+          previewItems.length + ' baris diproses → ' + okCount + ' siap simpan, ' + dupCount + ' duplikat (diblokir), ' + incCount + ' perlu dilengkapi. (K=KCP, R=Referral, E=e-Statement, P=Profil)';
       }
 
       function renderRekap() {
         const isRange = rekapMode === 'RENTANG';
         const stats = isRange
           ? computeRangeStats(document.getElementById('rekapStartDate').value, document.getElementById('rekapEndDate').value)
-          : computeDayStats(document.getElementById('rekapDate').value);
+          : computeDayStats(document.getElementById('rekapDate').value || getTodayLocal());
 
         document.getElementById('rkTotalValid').textContent = stats.totalAllValid;
-        document.getElementById('rkTotalPending').textContent = stats.pendingCount;
+        document.getElementById('rkTotalReject').textContent = stats.rejectCount;
         document.getElementById('rkTotalFee').textContent = formatRp(stats.totals.fee);
         document.getElementById('rkFeeRateSub').textContent = '@ ' + formatRp(appData.config.feePerData) + ' / data';
         document.getElementById('rkTotalBonusSum').textContent = formatRp(stats.totals.bonusInd + stats.totals.bonusTim);
@@ -2291,7 +2364,6 @@
           html += '</div>';
         }
 
-        // Anggota tanpa induk terhubung
         const others = appData.members.filter(m => !usedIds.has(m.id));
         if (others.length) {
           html += '<div class="tree-group">';
@@ -2347,7 +2419,7 @@
         renderMemberTree();
       }
 
-      // ---------- CSV & JSON Export ----------
+      // ---------- CSV & JSON Export (5 Kolom: No., Nama, Rekening, Penginput, Status) ----------
       function safeCsvField(val, sep, forceTextFormula) {
         let s = String(val == null ? '' : val);
         if (forceTextFormula && /^\d+$/.test(s)) {
@@ -2357,7 +2429,7 @@
         if (/^[=+\-@\t\r]/.test(s)) {
           s = "'" + s;
         }
-        if (s.includes(sep) || s.includes('"') || s.includes('\n')) {
+        if (s.includes(sep) || s.includes('"') || s.includes('\n') || s.includes('\r')) {
           return '"' + s.replace(/"/g, '""') + '"';
         }
         return s;
@@ -2375,43 +2447,52 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      function exportCsv(sep, isExcelId) {
-        const scope = document.getElementById('exportScope').value;
-        const targetDate = document.getElementById('inputDate').value || getTodayLocal();
-        const list = (scope === 'DATE'
-          ? appData.entries.filter(e => e.tanggal === targetDate)
-          : [...appData.entries]
-        ).sort((a, b) => a.tanggal.localeCompare(b.tanggal) || (a.createdAt || 0) - (b.createdAt || 0));
-
-        if (!list.length) {
-          showToast('Tidak ada data untuk diexport.', 'warning');
+      function exportCsvFromList(rawList, sep, isExcelId, suffix) {
+        if (!rawList || !rawList.length) {
+          showToast('Tidak ada data untuk diexport pada periode ini.', 'warning');
           return;
         }
 
-        const header = ['Tanggal', 'Penginput', 'Peran', 'Nama Nasabah', 'No Rekening', 'SS Referral', 'e-Statement', 'Profil bale', 'Status'];
-        const lines = [header.join(sep)];
-        for (const e of list) {
+        // Valid 4/4 dikelompokkan di atas, Reject di bawah; masing-masing urut kronologis
+        const sorted = [...rawList].sort((a, b) => {
+          const va = isEntryValid(a) ? 0 : 1;
+          const vb = isEntryValid(b) ? 0 : 1;
+          if (va !== vb) return va - vb;
+          if (a.tanggal !== b.tanggal) return a.tanggal.localeCompare(b.tanggal);
+          return (a.createdAt || 0) - (b.createdAt || 0);
+        });
+
+        const header = ['No.', 'Nama', 'Rekening', 'Penginput', 'Status'];
+        const lines = [header.map(h => safeCsvField(h, sep, false)).join(sep)];
+
+        sorted.forEach((e, idx) => {
           const m = getMemberById(e.memberId);
-          const valid = isEntryValid(e);
+          const penginput = m ? (m.nama + ' - ' + (ROLE_LABELS[m.peran] || m.peran)) : 'Terhapus';
+          const status = formatExportStatus(e);
           const row = [
-            safeCsvField(e.tanggal, sep, false),
-            safeCsvField(m ? m.nama : 'Terhapus', sep, false),
-            safeCsvField(m ? ROLE_LABELS[m.peran] : '-', sep, false),
+            idx + 1,
             safeCsvField(e.namaNasabah, sep, false),
-            safeCsvField(e.noRekening, sep, isExcelId),
-            e.buktiReferral ? 'Ya' : 'Tidak',
-            e.buktiEStatement ? 'Ya' : 'Tidak',
-            e.buktiProfil ? 'Ya' : 'Tidak',
-            valid ? 'VALID' : 'PENDING'
+            safeCsvField(normalizeAccount(e.noRekening), sep, isExcelId),
+            safeCsvField(penginput, sep, false),
+            safeCsvField(status, sep, false)
           ];
           lines.push(row.join(sep));
-        }
+        });
 
         const bom = '\uFEFF';
-        const suffix = scope === 'DATE' ? targetDate : 'semua-' + getTodayLocal();
         const fname = (isExcelId ? 'rekap-btn-cigalontang-excel-' : 'rekap-btn-cigalontang-') + suffix + '.csv';
         downloadBlob(bom + lines.join('\r\n'), fname, 'text/csv;charset=utf-8;');
-        showToast('Export CSV berhasil diunduh.', 'success');
+        showToast('Export 5 kolom berhasil diunduh (' + sorted.length + ' baris).', 'success');
+      }
+
+      function exportCsvFromSettings(sep, isExcelId) {
+        const scope = document.getElementById('exportScope').value;
+        const targetDate = document.getElementById('inputDate').value || getTodayLocal();
+        const list = scope === 'DATE'
+          ? appData.entries.filter(e => e.tanggal === targetDate)
+          : appData.entries;
+        const suffix = scope === 'DATE' ? targetDate : 'semua-' + getTodayLocal();
+        exportCsvFromList(list, sep, isExcelId, suffix);
       }
 
       // ---------- Events ----------
@@ -2478,12 +2559,12 @@
       });
 
       document.getElementById('btnMarkAllPreview').addEventListener('click', () => {
-        previewItems.forEach(p => { p.ref = true; p.estmt = true; p.profil = true; });
+        previewItems.forEach(p => { p.kcp = true; p.ref = true; p.estmt = true; p.profil = true; });
         renderPreviewTable();
       });
 
       document.getElementById('btnUnmarkAllPreview').addEventListener('click', () => {
-        previewItems.forEach(p => { p.ref = false; p.estmt = false; p.profil = false; });
+        previewItems.forEach(p => { p.kcp = false; p.ref = false; p.estmt = false; p.profil = false; });
         renderPreviewTable();
       });
 
@@ -2496,10 +2577,11 @@
         if (!item) return;
 
         const act = btn.dataset.pvAct;
-        if (act === 'ref') { item.ref = !item.ref; renderPreviewTable(); }
+        if (act === 'kcp') { item.kcp = !item.kcp; renderPreviewTable(); }
+        else if (act === 'ref') { item.ref = !item.ref; renderPreviewTable(); }
         else if (act === 'estmt') { item.estmt = !item.estmt; renderPreviewTable(); }
         else if (act === 'profil') { item.profil = !item.profil; renderPreviewTable(); }
-        else if (act === 'all3') { item.ref = true; item.estmt = true; item.profil = true; renderPreviewTable(); }
+        else if (act === 'all4') { item.kcp = true; item.ref = true; item.estmt = true; item.profil = true; renderPreviewTable(); }
         else if (act === 'remove') {
           previewItems = previewItems.filter(x => x.id !== id);
           renderPreviewTable();
@@ -2529,7 +2611,6 @@
         let saved = 0;
         let skipped = 0;
         const now = Date.now();
-        const kept = [];
 
         for (let i = 0; i < previewItems.length; i++) {
           const item = previewItems[i];
@@ -2541,6 +2622,7 @@
               memberId,
               namaNasabah: item.nama.trim(),
               noRekening: normalizeAccount(item.rek),
+              buktiKcp: Boolean(item.kcp),
               buktiReferral: Boolean(item.ref),
               buktiEStatement: Boolean(item.estmt),
               buktiProfil: Boolean(item.profil),
@@ -2549,7 +2631,6 @@
             saved++;
           } else {
             skipped++;
-            kept.push(item);
           }
         }
 
@@ -2569,6 +2650,7 @@
 
       // Manual Input
       document.getElementById('btnManualCheckAll').addEventListener('click', () => {
+        document.getElementById('manualKcp').checked = true;
         document.getElementById('manualRef').checked = true;
         document.getElementById('manualEstmt').checked = true;
         document.getElementById('manualProfil').checked = true;
@@ -2597,6 +2679,7 @@
           memberId,
           namaNasabah: nama,
           noRekening: rek,
+          buktiKcp: document.getElementById('manualKcp').checked,
           buktiReferral: document.getElementById('manualRef').checked,
           buktiEStatement: document.getElementById('manualEstmt').checked,
           buktiProfil: document.getElementById('manualProfil').checked,
@@ -2606,6 +2689,7 @@
 
         document.getElementById('manualNama').value = '';
         document.getElementById('manualRek').value = '';
+        document.getElementById('manualKcp').checked = false;
         document.getElementById('manualRef').checked = false;
         document.getElementById('manualEstmt').checked = false;
         document.getElementById('manualProfil').checked = false;
@@ -2632,19 +2716,21 @@
           renderInputSummaryAndList();
           renderRekap();
         } else if (act === 'mark-all-proof') {
+          entry.buktiKcp = true;
           entry.buktiReferral = true;
           entry.buktiEStatement = true;
           entry.buktiProfil = true;
           saveData();
           renderInputSummaryAndList();
           renderRekap();
-          showToast('Ditandai Valid (3/3).', 'success');
+          showToast('Ditandai Valid (4/4).', 'success');
         } else if (act === 'edit-entry') {
           document.getElementById('eeId').value = entry.id;
           document.getElementById('eeDate').value = entry.tanggal;
           document.getElementById('eeMember').value = entry.memberId;
           document.getElementById('eeNama').value = entry.namaNasabah;
           document.getElementById('eeRek').value = entry.noRekening;
+          document.getElementById('eeKcp').checked = Boolean(entry.buktiKcp);
           document.getElementById('eeRef').checked = Boolean(entry.buktiReferral);
           document.getElementById('eeEstmt').checked = Boolean(entry.buktiEStatement);
           document.getElementById('eeProfil').checked = Boolean(entry.buktiProfil);
@@ -2667,9 +2753,9 @@
         const text = buildVendorReport(stats, false);
         const ok = await copyText(text);
         if (ok) {
-          showToast('Laporan Vendor ' + formatTanggalID(d, true) + ' tersalin!' + (stats.pendingCount ? ' (' + stats.pendingCount + ' pending tidak ikut)' : ''), 'success');
+          showToast('Laporan Vendor ' + formatTanggalID(d, true) + ' tersalin!' + (stats.rejectCount ? ' (' + stats.rejectCount + ' Reject tidak ikut)' : ''), 'success');
         } else {
-          openReportModal('Salin Manual Laporan Vendor', text, stats.pendingCount ? stats.pendingCount + ' data pending tidak dimasukkan.' : '');
+          openReportModal('Salin Manual Laporan Vendor', text, stats.rejectCount ? stats.rejectCount + ' data berstatus Reject tidak dimasukkan.' : '');
         }
       });
 
@@ -2677,6 +2763,12 @@
       function closeEditModal() {
         document.getElementById('editEntryModal').classList.remove('open');
       }
+      document.getElementById('btnEeCheckAll').addEventListener('click', () => {
+        document.getElementById('eeKcp').checked = true;
+        document.getElementById('eeRef').checked = true;
+        document.getElementById('eeEstmt').checked = true;
+        document.getElementById('eeProfil').checked = true;
+      });
       document.getElementById('btnCloseEditEntry').addEventListener('click', closeEditModal);
       document.getElementById('btnCancelEditEntry').addEventListener('click', closeEditModal);
       document.getElementById('btnSaveEditEntry').addEventListener('click', () => {
@@ -2703,6 +2795,7 @@
         entry.memberId = document.getElementById('eeMember').value || entry.memberId;
         entry.namaNasabah = nama;
         entry.noRekening = rek;
+        entry.buktiKcp = document.getElementById('eeKcp').checked;
         entry.buktiReferral = document.getElementById('eeRef').checked;
         entry.buktiEStatement = document.getElementById('eeEstmt').checked;
         entry.buktiProfil = document.getElementById('eeProfil').checked;
@@ -2738,19 +2831,34 @@
       document.getElementById('btnCopyVendor').addEventListener('click', () => handleCopyReport('VENDOR'));
       document.getElementById('btnCopyH1').addEventListener('click', () => handleCopyReport('H1'));
 
+      document.getElementById('btnExportExcelRekap').addEventListener('click', () => {
+        if (rekapMode === 'RENTANG') {
+          const rawS = document.getElementById('rekapStartDate').value || getTodayLocal();
+          const rawE = document.getElementById('rekapEndDate').value || getTodayLocal();
+          const s = rawS <= rawE ? rawS : rawE;
+          const e = rawS <= rawE ? rawE : rawS;
+          const list = appData.entries.filter(item => item.tanggal >= s && item.tanggal <= e);
+          exportCsvFromList(list, ';', true, s + '-sd-' + e);
+        } else {
+          const d = document.getElementById('rekapDate').value || getTodayLocal();
+          const list = appData.entries.filter(item => item.tanggal === d);
+          exportCsvFromList(list, ';', true, d);
+        }
+      });
+
       document.getElementById('btnPreviewVendor').addEventListener('click', () => {
         const isRange = rekapMode === 'RENTANG';
         const stats = isRange
           ? computeRangeStats(document.getElementById('rekapStartDate').value, document.getElementById('rekapEndDate').value)
-          : computeDayStats(document.getElementById('rekapDate').value);
-        openReportModal('Pratinjau Laporan Vendor', buildVendorReport(stats, isRange), stats.pendingCount ? stats.pendingCount + ' data Pending tidak dimasukkan ke Laporan Vendor.' : '');
+          : computeDayStats(document.getElementById('rekapDate').value || getTodayLocal());
+        openReportModal('Pratinjau Laporan Vendor', buildVendorReport(stats, isRange), stats.rejectCount ? stats.rejectCount + ' data Reject tidak dimasukkan ke Laporan Vendor.' : '');
       });
 
       document.getElementById('btnPreviewH1').addEventListener('click', () => {
         const isRange = rekapMode === 'RENTANG';
         const stats = isRange
           ? computeRangeStats(document.getElementById('rekapStartDate').value, document.getElementById('rekapEndDate').value)
-          : computeDayStats(document.getElementById('rekapDate').value);
+          : computeDayStats(document.getElementById('rekapDate').value || getTodayLocal());
         openReportModal('Pratinjau Rekap Payment H+1', buildPaymentH1Report(stats, isRange), '');
       });
 
@@ -2945,6 +3053,7 @@
               '- Transaksi: ' + parsed.entries.length + '\nLanjutkan?'
             );
             if (!ok) return;
+            const mig = migrateEntries(parsed.entries);
             appData = {
               version: 1,
               config: {
@@ -2954,12 +3063,16 @@
                 leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
               },
               members: parsed.members,
-              entries: parsed.entries
+              entries: mig.normalized
             };
             saveData();
             renderSettings();
             refreshAllViews();
-            showToast('Restore JSON berhasil! Data dipulihkan.', 'success');
+            if (mig.migratedCount > 0) {
+              showToast('Restore berhasil! ' + mig.migratedCount + ' data lama 3/3 otomatis dimigrasi menjadi Valid 4/4 (KCP).', 'success');
+            } else {
+              showToast('Restore JSON berhasil! Data dipulihkan.', 'success');
+            }
           } catch (_) {
             showToast('File JSON rusak atau tidak dapat dibaca.', 'error');
           } finally {
@@ -2969,8 +3082,8 @@
         reader.readAsText(file);
       });
 
-      document.getElementById('btnExportCsvStd').addEventListener('click', () => exportCsv(',', false));
-      document.getElementById('btnExportCsvExcel').addEventListener('click', () => exportCsv(';', true));
+      document.getElementById('btnExportCsvStd').addEventListener('click', () => exportCsvFromSettings(',', false));
+      document.getElementById('btnExportCsvExcel').addEventListener('click', () => exportCsvFromSettings(';', true));
 
       document.getElementById('btnWipeEntries').addEventListener('click', () => {
         const confirmText = prompt('Ketik HAPUS (huruf besar) untuk menghapus SELURUH data transaksi nasabah.\nMaster Tim dan Pengaturan Skema tidak ikut terhapus.');
@@ -2997,8 +3110,14 @@
         document.getElementById('rekapStartDate').value = today;
         document.getElementById('rekapEndDate').value = today;
         updateAtasanDropdown('SPG', '', '');
+        if (migrationMeta.needsSave) {
+          saveData();
+        }
         refreshAllViews();
         renderSettings();
+        if (migrationMeta.migratedCount > 0) {
+          showToast(migrationMeta.migratedCount + ' data lama 3/3 otomatis dimigrasi menjadi Valid 4/4 (KCP).', 'success');
+        }
       }
 
       init();
