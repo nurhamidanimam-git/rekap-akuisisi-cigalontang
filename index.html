@@ -18,6 +18,10 @@
       --danger-soft: #FEE2E2;
       --warning: #D97706;
       --warning-soft: #FEF3C7;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --purple: #6D28D9;
+      --purple-soft: #EDE9FE;
       --bg: #F1F5F9;
       --surface: #FFFFFF;
       --border: #E2E8F0;
@@ -115,7 +119,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* Navigation */
+    /* Navigation (5 tab ikon + label ringkas) */
     .nav-tabs {
       display: flex;
       background: var(--surface);
@@ -133,7 +137,7 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 4px 10px;
+      padding: 8px 2px 10px;
       font-size: 11px;
       font-weight: 600;
       display: flex;
@@ -142,11 +146,13 @@
       gap: 3px;
       cursor: pointer;
       transition: color 0.15s, background 0.15s;
+      min-width: 0;
     }
 
     .nav-btn svg {
       width: 20px;
       height: 20px;
+      flex-shrink: 0;
     }
 
     .nav-btn.active {
@@ -167,7 +173,7 @@
       .nav-btn {
         flex: none;
         flex-direction: row;
-        padding: 8px 14px;
+        padding: 8px 12px;
         border-radius: 8px;
         color: rgba(255, 255, 255, 0.85);
         font-size: 13px;
@@ -277,6 +283,12 @@
       border-color: var(--primary-dark);
     }
 
+    .stat-card.danger-highlight {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      color: #FFFFFF;
+      border-color: #991B1B;
+    }
+
     .stat-label {
       font-size: 11px;
       font-weight: 600;
@@ -285,8 +297,9 @@
       letter-spacing: 0.3px;
     }
 
-    .stat-card.highlight .stat-label {
-      color: rgba(255, 255, 255, 0.85);
+    .stat-card.highlight .stat-label,
+    .stat-card.danger-highlight .stat-label {
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .stat-value {
@@ -309,6 +322,10 @@
 
     .stat-card.highlight .stat-sub {
       color: #FDE68A;
+    }
+
+    .stat-card.danger-highlight .stat-sub {
+      color: #FEE2E2;
     }
 
     /* Progress bar */
@@ -350,6 +367,9 @@
       }
       .form-grid.cols-3 {
         grid-template-columns: repeat(3, 1fr);
+      }
+      .form-grid.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -493,6 +513,11 @@
       color: var(--danger);
     }
 
+    .btn-soft-warning {
+      background: var(--warning-soft);
+      color: #92400E;
+    }
+
     .btn-group {
       display: flex;
       gap: 8px;
@@ -507,6 +532,7 @@
       padding: 3px;
       border-radius: 8px;
       gap: 2px;
+      flex-wrap: wrap;
     }
 
     .seg-btn {
@@ -574,6 +600,11 @@
     .badge-tl { background: #DBEAFE; color: #1E3A8A; }
     .badge-sub { background: #EDE9FE; color: #5B21B6; }
     .badge-spg { background: #F1F5F9; color: #334155; }
+    .badge-gift-ok { background: var(--teal-soft); color: var(--teal); }
+    .badge-gift-wait { background: var(--warning-soft); color: #92400E; border: 1px solid #FCD34D; }
+    .badge-masuk { background: var(--success-soft); color: #065F46; }
+    .badge-tempat { background: var(--purple-soft); color: var(--purple); }
+    .badge-koreksi { background: #E2E8F0; color: #334155; }
 
     /* Tables */
     .table-wrap {
@@ -633,7 +664,7 @@
     .text-center { text-align: center; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    /* Proof Toggle Pills */
+    /* Proof & Gift Toggle Pills */
     .proof-group {
       display: flex;
       gap: 4px;
@@ -660,6 +691,30 @@
       color: #065F46;
     }
 
+    .gift-pill {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: all 0.12s;
+    }
+
+    .gift-pill.on {
+      border-color: #5EEAD4;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .gift-pill.off {
+      border-color: #FCD34D;
+      background: var(--warning-soft);
+      color: #92400E;
+    }
+
     /* Entry cards list (mobile friendly) */
     .entry-item {
       border: 1px solid var(--border);
@@ -680,6 +735,12 @@
       border-left: 4px solid var(--danger);
       background: #FFF5F5;
       border-color: #FECACA;
+    }
+
+    .entry-item.is-gift-wait {
+      border-left: 4px solid var(--accent);
+      background: #FFFBEB;
+      border-color: #FDE68A;
     }
 
     .entry-top {
@@ -717,6 +778,17 @@
 
     .entry-item.is-reject .entry-bottom {
       border-top-color: #FECACA;
+    }
+
+    .entry-item.is-gift-wait .entry-bottom {
+      border-top-color: #FDE68A;
+    }
+
+    .status-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
     }
 
     /* Hierarchy Tree */
@@ -773,10 +845,20 @@
       border-radius: 8px;
     }
 
+    .check-label.gift-label {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+      color: var(--teal);
+    }
+
     .check-label input {
       width: 16px;
       height: 16px;
       accent-color: var(--success);
+    }
+
+    .check-label.gift-label input {
+      accent-color: var(--teal);
     }
 
     /* Modals */
@@ -871,28 +953,32 @@
           <div class="brand-title" id="headerTeamName">TEAM CIGALONTANG</div>
           <div class="brand-subtitle">
             <span>balé by BTN • Payment H+1</span>
-            <span class="version-pill">V1.1</span>
+            <span class="version-pill">V1.2</span>
           </div>
         </div>
       </div>
 
-      <!-- Navigation -->
+      <!-- Navigation (5 tab ikon SVG + label ringkas) -->
       <nav class="nav-tabs" role="tablist" aria-label="Menu Utama">
         <button class="nav-btn active" data-tab="input" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Input &amp; Cek</span>
+          <span>Input</span>
         </button>
         <button class="nav-btn" data-tab="rekap" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Rekap H+1</span>
+          <span>Rekap</span>
+        </button>
+        <button class="nav-btn" data-tab="gift" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span>Gift</span>
         </button>
         <button class="nav-btn" data-tab="tim" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Master Tim</span>
+          <span>Tim</span>
         </button>
         <button class="nav-btn" data-tab="pengaturan" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Pengaturan</span>
+          <span>Atur</span>
         </button>
       </nav>
     </div>
@@ -936,7 +1022,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Input Akuisisi Nasabah</h2>
-            <p class="card-desc">Anti-duplikat nomor rekening aktif lintas tim &amp; tanggal. Wajib lengkap 4 foto: KCP, Referral, e-Statement, Profil.</p>
+            <p class="card-desc">Anti-duplikat nomor rekening aktif lintas tim &amp; tanggal. Wajib 4 bukti: KCP, Referral, e-Statement, Profil. Setiap data otomatis memotong 1 paket gift.</p>
           </div>
           <div class="seg-toggle">
             <button type="button" class="seg-btn active" id="btnModePaste">Smart Paste WA</button>
@@ -958,8 +1044,8 @@
         <!-- Mode Smart Paste -->
         <div id="pasteSection">
           <div class="form-group">
-            <label for="smartPasteInput">Tempel teks dari WhatsApp (posisi Nama &amp; No. Rekening bebas/bolak-balik)</label>
-            <textarea id="smartPasteInput" placeholder="Contoh format campur yang didukung:&#10;Budi Santoso - 2001234567890123&#10;2001987654321098 Siti Aminah&#10;1. 00123-01-50-123456-7 : Ahmad Fauzi&#10;Dedi Mulyadi&#10;0012301504455667"></textarea>
+            <label for="smartPasteInput">Tempel teks dari WhatsApp (nama otomatis diubah ke Proper Case, posisi Nama &amp; Rekening bebas)</label>
+            <textarea id="smartPasteInput" placeholder="Contoh format campur yang didukung:&#10;BUDI SANTOSO - 2001234567890123&#10;2001987654321098 siti aminah&#10;1. 00123-01-50-123456-7 : muhammad ma'ruf&#10;dwi-putri&#10;0012301504455667"></textarea>
           </div>
           <div class="btn-group mt-2">
             <button type="button" class="btn btn-primary" id="btnParsePaste">Proses &amp; Pratinjau</button>
@@ -973,8 +1059,10 @@
               <div id="previewSummary">0 baris terdeteksi.</div>
             </div>
             <div class="btn-group mb-2">
-              <button type="button" class="btn btn-sm btn-success" id="btnMarkAllPreview">Centang Valid 4/4 Semua</button>
-              <button type="button" class="btn btn-sm btn-soft-danger" id="btnUnmarkAllPreview">Jadikan Reject Semua</button>
+              <button type="button" class="btn btn-sm btn-success" id="btnMarkAllPreview">Valid 4/4 Semua</button>
+              <button type="button" class="btn btn-sm btn-soft-danger" id="btnUnmarkAllPreview">Reject Semua</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btnGiftAllYesPreview">Gift Sudah Semua</button>
+              <button type="button" class="btn btn-sm btn-soft-warning" id="btnGiftAllNoPreview">Gift Belum Semua</button>
               <button type="button" class="btn btn-sm btn-primary" id="btnSavePreview">Simpan Data Terpilih</button>
               <button type="button" class="btn btn-sm btn-outline" id="btnCancelPreview">Tutup Pratinjau</button>
             </div>
@@ -986,6 +1074,7 @@
                     <th>Nama Nasabah</th>
                     <th>No. Rekening (Digit)</th>
                     <th>4 Bukti Foto (K, R, E, P)</th>
+                    <th class="text-center">Gift</th>
                     <th>Status Cek</th>
                     <th class="text-center" style="width:52px;">Aksi</th>
                   </tr>
@@ -1013,6 +1102,9 @@
             <label class="check-label"><input type="checkbox" id="manualRef"> SS Referral</label>
             <label class="check-label"><input type="checkbox" id="manualEstmt"> e-Statement</label>
             <label class="check-label"><input type="checkbox" id="manualProfil"> Profil balé by BTN</label>
+          </div>
+          <div class="check-row" style="padding-top:0;">
+            <label class="check-label gift-label"><input type="checkbox" id="manualGift" checked> Gift sudah diberikan (1 paket)</label>
           </div>
           <div class="btn-group mt-2">
             <button type="button" class="btn btn-primary" id="btnSaveManual">Simpan Entri</button>
@@ -1042,6 +1134,7 @@
               <option value="ALL">Semua Status</option>
               <option value="VALID">Valid (4/4 Lengkap)</option>
               <option value="REJECT">Reject (&lt;4 Foto)</option>
+              <option value="GIFT_PENDING">Gift Belum Diberikan</option>
             </select>
           </div>
           <div class="form-group">
@@ -1149,7 +1242,208 @@
       </div>
     </section>
 
-    <!-- ================= TAB 3: MASTER TIM ================= -->
+    <!-- ================= TAB 3: GIFT (STOK & ANTREAN) ================= -->
+    <section id="tab-gift" class="tab-panel">
+      <div id="giftNegativeBanner" class="alert alert-warning hidden">
+        <span>⚠️</span>
+        <div id="giftNegativeBannerText"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Stok Masuk</div>
+          <div class="stat-value primary" id="giftSumMasuk">0 paket</div>
+          <div class="stat-sub" id="giftSumMasukSub">Vendor: 0 • Beli Sendiri: 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sudah Diberikan</div>
+          <div class="stat-value success" id="giftSumGiven">0 paket</div>
+          <div class="stat-sub" id="giftSumGivenSub">Nasabah: 0 • Tempat: 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Belum Diberikan</div>
+          <div class="stat-value warning" id="giftSumPending">0 paket</div>
+          <div class="stat-sub" id="giftSumPendingSub">Nasabah: 0 • Tempat: 0</div>
+        </div>
+        <div class="stat-card highlight" id="giftSumSisaCard">
+          <div class="stat-label">Sisa Stok Fisik</div>
+          <div class="stat-value" id="giftSumSisa">0 paket</div>
+          <div class="stat-sub" id="giftSumProyeksi">Proyeksi setelah antrean: 0 paket</div>
+        </div>
+      </div>
+      <div id="giftKoreksiNote" class="text-muted mb-2 hidden" style="margin-top:-6px;padding-left:4px;"></div>
+
+      <!-- Form Catat Gift -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Catat Arus Gift (Satuan Paket)</h2>
+            <p class="card-desc">Potongan gift nasabah otomatis membaca seluruh data di tab Input (Valid 4/4 &amp; Reject).</p>
+          </div>
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="btnGiftModeMasuk">Stok Masuk</button>
+            <button type="button" class="seg-btn" id="btnGiftModeTempat">Pemilik Tempat</button>
+            <button type="button" class="seg-btn" id="btnGiftModeKoreksi">Koreksi Fisik</button>
+          </div>
+        </div>
+
+        <!-- Form Stok Masuk -->
+        <div id="giftFormMasuk">
+          <div class="form-grid cols-3">
+            <div class="form-group">
+              <label for="giftDateMasuk">Tanggal Masuk</label>
+              <input type="date" id="giftDateMasuk">
+            </div>
+            <div class="form-group">
+              <label for="giftQtyMasuk">Jumlah (Paket)</label>
+              <input type="number" id="giftQtyMasuk" min="1" step="1" value="1">
+            </div>
+            <div class="form-group">
+              <label for="giftSourceMasuk">Sumber Gift</label>
+              <select id="giftSourceMasuk">
+                <option value="VENDOR">Dari Vendor</option>
+                <option value="BELI_SENDIRI">Beli Sendiri</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group mt-2">
+            <label for="giftNoteMasuk">Catatan (Opsional)</label>
+            <input type="text" id="giftNoteMasuk" placeholder="Misal: titipan koordinator / beli di minimarket">
+          </div>
+          <div class="btn-group mt-3">
+            <button type="button" class="btn btn-success" id="btnSaveGiftMasuk">Simpan Stok Masuk</button>
+          </div>
+        </div>
+
+        <!-- Form Pemilik Tempat -->
+        <div id="giftFormTempat" class="hidden">
+          <div class="form-grid cols-2">
+            <div class="form-group">
+              <label for="giftDateTempat">Tanggal</label>
+              <input type="date" id="giftDateTempat">
+            </div>
+            <div class="form-group">
+              <label for="giftTargetTempat">Nama Pemilik Tempat / Lokasi</label>
+              <input type="text" id="giftTargetTempat" placeholder="Contoh: Rumah Ibu Ani - Kp. Cimanglid">
+            </div>
+          </div>
+          <div class="form-grid cols-2 mt-2">
+            <div class="form-group">
+              <label for="giftQtyTempat">Jumlah (Paket)</label>
+              <input type="number" id="giftQtyTempat" min="1" step="1" value="1">
+            </div>
+            <div class="form-group">
+              <label for="giftStatusTempat">Status Penyerahan</label>
+              <select id="giftStatusTempat">
+                <option value="GIVEN">Sudah Diberikan</option>
+                <option value="PENDING">Belum Diberikan (Antrean)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group mt-2">
+            <label for="giftNoteTempat">Catatan (Opsional)</label>
+            <input type="text" id="giftNoteTempat" placeholder="Misal: kompensasi tempat kumpul akuisisi">
+          </div>
+          <div class="btn-group mt-3">
+            <button type="button" class="btn btn-primary" id="btnSaveGiftTempat">Simpan Gift Pemilik Tempat</button>
+          </div>
+        </div>
+
+        <!-- Form Koreksi Ringkas -->
+        <div id="giftFormKoreksi" class="hidden">
+          <div class="form-grid cols-3">
+            <div class="form-group">
+              <label for="giftDateKoreksi">Tanggal Koreksi</label>
+              <input type="date" id="giftDateKoreksi">
+            </div>
+            <div class="form-group">
+              <label for="giftDirKoreksi">Arah Koreksi</label>
+              <select id="giftDirKoreksi">
+                <option value="KURANG">Kurang (-) Rusak / Hilang / Selisih</option>
+                <option value="TAMBAH">Tambah (+) Kelebihan Hitung Fisik</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="giftQtyKoreksi">Jumlah (Paket)</label>
+              <input type="number" id="giftQtyKoreksi" min="1" step="1" value="1">
+            </div>
+          </div>
+          <div class="form-group mt-2">
+            <label for="giftNoteKoreksi">Alasan Koreksi</label>
+            <input type="text" id="giftNoteKoreksi" placeholder="Contoh: 2 paket rusak / selisih hitung fisik sore">
+          </div>
+          <div class="btn-group mt-3">
+            <button type="button" class="btn btn-warning" id="btnSaveGiftKoreksi">Simpan Koreksi Fisik</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antrean Belum Diberikan -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Antrean Gift Belum Diberikan</h3>
+            <p class="card-desc">Cocokkan dengan catatan pemilik rumah, lalu ketuk Tandai Diberikan saat stok baru tiba.</p>
+          </div>
+          <span class="badge badge-gift-wait" id="giftQueueCountBadge">0 paket</span>
+        </div>
+        <div id="giftQueueList"></div>
+      </div>
+
+      <!-- Laporan WA Gift -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Laporan WA Stok Gift</h3>
+            <p class="card-desc">Memuat mutasi periode terpilih serta posisi stok fisik dan daftar antrean keseluruhan.</p>
+          </div>
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="giftRepModeHarian">Harian</button>
+            <button type="button" class="seg-btn" id="giftRepModeRentang">Rentang</button>
+            <button type="button" class="seg-btn" id="giftRepModeSemua">Semua</button>
+          </div>
+        </div>
+        <div id="giftRepDailyControls" class="form-grid cols-2 mb-2">
+          <div class="form-group">
+            <label for="giftRepDate">Tanggal Laporan</label>
+            <input type="date" id="giftRepDate">
+          </div>
+        </div>
+        <div id="giftRepRangeControls" class="form-grid cols-2 mb-2 hidden">
+          <div class="form-group">
+            <label for="giftRepStartDate">Dari Tanggal</label>
+            <input type="date" id="giftRepStartDate">
+          </div>
+          <div class="form-group">
+            <label for="giftRepEndDate">Sampai Tanggal</label>
+            <input type="date" id="giftRepEndDate">
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-success" id="btnCopyGiftWA">Salin Laporan Gift (WA)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnPreviewGiftWA">Lihat Teks Gift</button>
+        </div>
+      </div>
+
+      <!-- Riwayat Mutasi Gift -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Riwayat Stok Masuk, Pemilik Tempat &amp; Koreksi</h3>
+            <p class="card-desc">Data nasabah dikelola di tab Input; riwayat di bawah tidak ikut terhapus saat transaksi nasabah dibersihkan.</p>
+          </div>
+          <select id="giftLogFilter" style="width:auto;min-width:165px;">
+            <option value="ALL">Semua Mutasi</option>
+            <option value="MASUK">Stok Masuk</option>
+            <option value="TEMPAT">Pemilik Tempat</option>
+            <option value="KOREKSI">Koreksi Fisik</option>
+          </select>
+        </div>
+        <div id="giftLogList"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: MASTER TIM ================= -->
     <section id="tab-tim" class="tab-panel">
       <div class="card">
         <div class="card-header">
@@ -1202,7 +1496,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 4: PENGATURAN & BACKUP ================= -->
+    <!-- ================= TAB 5: PENGATURAN & BACKUP ================= -->
     <section id="tab-pengaturan" class="tab-panel">
       <div class="card">
         <div class="card-header">
@@ -1278,7 +1572,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Backup, Restore &amp; Export Data</h2>
-            <p class="card-desc">Data tersimpan lokal di browser perangkat ini. Lakukan Backup JSON rutin.</p>
+            <p class="card-desc">Data tersimpan lokal di browser perangkat ini, termasuk seluruh riwayat Gift. Lakukan Backup JSON rutin.</p>
           </div>
         </div>
 
@@ -1360,9 +1654,68 @@
         <label class="check-label"><input type="checkbox" id="eeProfil"> Profil balé by BTN</label>
         <button type="button" class="btn btn-xs btn-outline" id="btnEeCheckAll">4/4</button>
       </div>
+      <div class="check-row" style="padding-top:0;">
+        <label class="check-label gift-label"><input type="checkbox" id="eeGift"> Gift sudah diberikan (1 paket)</label>
+      </div>
       <div class="btn-group mt-3">
         <button type="button" class="btn btn-primary" id="btnSaveEditEntry">Simpan Perubahan</button>
         <button type="button" class="btn btn-outline" id="btnCancelEditEntry">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Gift Log -->
+  <div class="modal-backdrop" id="editGiftModal" role="dialog" aria-modal="true" aria-labelledby="editGiftModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editGiftModalTitle">Edit Catatan Gift</h3>
+        <button type="button" class="btn btn-xs btn-outline" id="btnCloseEditGift">Tutup</button>
+      </div>
+      <div id="egError" class="alert alert-danger hidden"></div>
+      <input type="hidden" id="egId">
+      <input type="hidden" id="egType">
+      <div class="form-grid cols-2">
+        <div class="form-group">
+          <label for="egDate">Tanggal</label>
+          <input type="date" id="egDate">
+        </div>
+        <div class="form-group">
+          <label for="egQty">Jumlah (Paket)</label>
+          <input type="number" id="egQty" min="1" step="1">
+        </div>
+      </div>
+      <div class="form-group mt-2 hidden" id="egSourceGroup">
+        <label for="egSource">Sumber Gift</label>
+        <select id="egSource">
+          <option value="VENDOR">Dari Vendor</option>
+          <option value="BELI_SENDIRI">Beli Sendiri</option>
+        </select>
+      </div>
+      <div class="form-group mt-2 hidden" id="egTargetGroup">
+        <label for="egTarget">Nama Pemilik Tempat / Lokasi</label>
+        <input type="text" id="egTarget">
+      </div>
+      <div class="form-group mt-2 hidden" id="egGivenGroup">
+        <label for="egGiven">Status Penyerahan</label>
+        <select id="egGiven">
+          <option value="GIVEN">Sudah Diberikan</option>
+          <option value="PENDING">Belum Diberikan (Antrean)</option>
+        </select>
+      </div>
+      <div class="form-group mt-2 hidden" id="egDirGroup">
+        <label for="egDir">Arah Koreksi</label>
+        <select id="egDir">
+          <option value="KURANG">Kurang (-) Rusak / Hilang / Selisih</option>
+          <option value="TAMBAH">Tambah (+) Kelebihan Hitung Fisik</option>
+        </select>
+      </div>
+      <div class="form-group mt-2">
+        <label for="egNote">Catatan / Alasan</label>
+        <input type="text" id="egNote">
+      </div>
+      <div class="btn-group mt-3">
+        <button type="button" class="btn btn-primary" id="btnSaveEditGift">Simpan Perubahan</button>
+        <button type="button" class="btn btn-outline" id="btnCancelEditGift">Batal</button>
       </div>
     </div>
   </div>
@@ -1419,10 +1772,12 @@
         SPG: 'SPG/SPB'
       };
 
-      let migrationMeta = { migratedCount: 0, needsSave: false };
+      let migrationMeta = { kcpMigrated: 0, giftMigrated: 0, needsSave: false };
       let appData = loadData();
       let previewItems = [];
       let rekapMode = 'HARIAN'; // HARIAN | RENTANG
+      let giftFormMode = 'MASUK'; // MASUK | TEMPAT | KOREKSI
+      let giftReportMode = 'HARIAN'; // HARIAN | RENTANG | SEMUA
 
       // ---------- Utility ----------
       function clone(obj) {
@@ -1458,6 +1813,15 @@
 
       function normalizeAccount(raw) {
         return String(raw || '').replace(/\D/g, '');
+      }
+
+      function toProperCaseName(str) {
+        if (!str) return '';
+        return String(str)
+          .toLowerCase()
+          .replace(/(^|[\s\-\.])([a-z])/g, function (_, sep, ch) {
+            return sep + ch.toUpperCase();
+          });
       }
 
       function escapeHtml(str) {
@@ -1534,7 +1898,7 @@
           el.style.opacity = '0';
           el.style.transition = 'opacity 0.25s';
           setTimeout(() => el.remove(), 260);
-        }, 3000);
+        }, 3200);
       }
 
       async function copyText(text) {
@@ -1568,7 +1932,8 @@
 
       // ---------- Migration & Storage ----------
       function migrateEntries(rawEntries) {
-        let migratedCount = 0;
+        let kcpMigrated = 0;
+        let giftMigrated = 0;
         let needsSave = false;
         const normalized = (Array.isArray(rawEntries) ? rawEntries : []).map(e => {
           const ref = Boolean(e.buktiReferral);
@@ -1582,7 +1947,7 @@
             // Opsi B: data lama yang sudah lengkap 3/3 otomatis ditandai KCP selesai (Valid 4/4)
             if (ref && estmt && profil) {
               kcp = true;
-              migratedCount++;
+              kcpMigrated++;
             } else {
               kcp = false;
             }
@@ -1590,25 +1955,65 @@
             needsSave = true;
             kcp = Boolean(e.buktiKcp);
           }
+
+          let giftGiven;
+          if (typeof e.giftGiven === 'boolean') {
+            giftGiven = e.giftGiven;
+          } else {
+            needsSave = true;
+            // Riwayat lama dihitung sudah menerima gift (1 paket)
+            giftGiven = true;
+            giftMigrated++;
+          }
+
           return {
             ...e,
             buktiKcp: kcp,
             buktiReferral: ref,
             buktiEStatement: estmt,
-            buktiProfil: profil
+            buktiProfil: profil,
+            giftGiven
           };
         });
-        return { normalized, migratedCount, needsSave };
+        return { normalized, kcpMigrated, giftMigrated, needsSave };
+      }
+
+      function migrateGiftLogs(rawLogs) {
+        if (!Array.isArray(rawLogs)) return { normalized: [], needsSave: true };
+        const normalized = [];
+        for (const g of rawLogs) {
+          if (!g || (g.type !== 'MASUK' && g.type !== 'TEMPAT' && g.type !== 'KOREKSI')) continue;
+          const qty = Math.max(1, parseInt(g.qty, 10) || 1);
+          const base = {
+            id: g.id || genId('gft'),
+            type: g.type,
+            tanggal: g.tanggal || getTodayLocal(),
+            qty,
+            note: String(g.note || '').trim(),
+            createdAt: Number(g.createdAt) || Date.now()
+          };
+          if (g.type === 'MASUK') {
+            base.source = g.source === 'BELI_SENDIRI' ? 'BELI_SENDIRI' : 'VENDOR';
+          } else if (g.type === 'TEMPAT') {
+            base.target = String(g.target || 'Pemilik Tempat').trim();
+            base.given = typeof g.given === 'boolean' ? g.given : true;
+          } else if (g.type === 'KOREKSI') {
+            base.direction = g.direction === 'TAMBAH' ? 'TAMBAH' : 'KURANG';
+          }
+          normalized.push(base);
+        }
+        return { normalized, needsSave: false };
       }
 
       function getDefaultData() {
         return {
-          version: 1,
+          version: '1.2',
           config: clone(DEFAULT_CONFIG),
           members: [
             { id: 'm_tl_utama', nama: 'TL Utama (Saya)', peran: 'TL_UTAMA', atasanId: '' }
           ],
-          entries: []
+          entries: [],
+          giftLogs: []
         };
       }
 
@@ -1617,10 +2022,15 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultData();
           const parsed = JSON.parse(raw);
-          const mig = migrateEntries(parsed.entries);
-          migrationMeta = { migratedCount: mig.migratedCount, needsSave: mig.needsSave };
+          const migE = migrateEntries(parsed.entries);
+          const migG = migrateGiftLogs(parsed.giftLogs);
+          migrationMeta = {
+            kcpMigrated: migE.kcpMigrated,
+            giftMigrated: migE.giftMigrated,
+            needsSave: migE.needsSave || migG.needsSave
+          };
           return {
-            version: 1,
+            version: '1.2',
             config: {
               teamName: (parsed.config && parsed.config.teamName) || DEFAULT_CONFIG.teamName,
               feePerData: parsed.config && Number.isFinite(Number(parsed.config.feePerData)) ? Number(parsed.config.feePerData) : DEFAULT_CONFIG.feePerData,
@@ -1628,7 +2038,8 @@
               leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
             },
             members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : clone(getDefaultData().members),
-            entries: mig.normalized
+            entries: migE.normalized,
+            giftLogs: migG.normalized
           };
         } catch (_) {
           return getDefaultData();
@@ -1637,6 +2048,7 @@
 
       function saveData() {
         try {
+          appData.version = '1.2';
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
           updateStorageMeter();
           return true;
@@ -1661,7 +2073,7 @@
         }
       }
 
-      // ---------- Smart Paste Parser ----------
+      // ---------- Smart Paste Parser (dengan Proper Case) ----------
       function parseSingleLine(line) {
         let text = String(line || '').replace(/\u00a0/g, ' ').trim();
         if (!text) return null;
@@ -1701,6 +2113,9 @@
 
         if (!/[a-zA-Z]/.test(namaPart)) {
           namaPart = '';
+        } else {
+          // Terapkan Proper Case hanya di tahap Smart Paste pratinjau
+          namaPart = toProperCaseName(namaPart);
         }
 
         return { nama: namaPart, rek: bestDigits, raw: line.trim() };
@@ -1714,28 +2129,28 @@
         for (let i = 0; i < parsed.length; i++) {
           const cur = parsed[i];
           if (cur.nama && cur.rek) {
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, gift: true, selected: true });
           } else if (i + 1 < parsed.length) {
             const nxt = parsed[i + 1];
             if (cur.nama && !cur.rek && !nxt.nama && nxt.rek) {
-              results.push({ id: genId('pv'), nama: cur.nama, rek: nxt.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
+              results.push({ id: genId('pv'), nama: cur.nama, rek: nxt.rek, kcp: false, ref: false, estmt: false, profil: false, gift: true, selected: true });
               i++;
               continue;
             }
             if (!cur.nama && cur.rek && nxt.nama && !nxt.rek) {
-              results.push({ id: genId('pv'), nama: nxt.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
+              results.push({ id: genId('pv'), nama: nxt.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, gift: true, selected: true });
               i++;
               continue;
             }
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, gift: true, selected: true });
           } else {
-            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, selected: true });
+            results.push({ id: genId('pv'), nama: cur.nama, rek: cur.rek, kcp: false, ref: false, estmt: false, profil: false, gift: true, selected: true });
           }
         }
         return results;
       }
 
-      // ---------- Calculation Engine ----------
+      // ---------- Calculation Engine (Akuisisi & H+1) ----------
       function computeDayStats(dateStr) {
         const dayEntries = appData.entries.filter(e => e.tanggal === dateStr);
         const validEntries = dayEntries.filter(isEntryValid);
@@ -1776,10 +2191,9 @@
             bonusTim = res.bonus;
             teamBasisNote = teamBasis + ' (keseluruhan)';
           } else if (m.peran === 'SUB_TL') {
-            // Rekan TL murni dari akumulasi SPG/SPB binaannya saja (input pribadi tidak ikut)
             const subs = appData.members.filter(s => s.peran === 'SPG' && s.atasanId === m.id);
             teamBasis = subs.reduce((acc, s) => acc + (validByMember[s.id] || 0), 0);
-            const res = calcTier(teamBasis, spgTiers); // Opsi 1: pakai tier SPB/SPG
+            const res = calcTier(teamBasis, spgTiers);
             bonusTim = res.bonus;
             teamBasisNote = teamBasis + ' (binaan)';
           }
@@ -1898,6 +2312,95 @@
         };
       }
 
+      // ---------- Calculation Engine (Gift) ----------
+      function computeGiftSubsetStats(entriesSubset, logsSubset) {
+        let masukVendor = 0;
+        let masukBeli = 0;
+        let tempatGiven = 0;
+        let tempatPending = 0;
+        let koreksiTambah = 0;
+        let koreksiKurang = 0;
+
+        for (const g of logsSubset) {
+          const qty = Math.max(0, parseInt(g.qty, 10) || 0);
+          if (g.type === 'MASUK') {
+            if (g.source === 'BELI_SENDIRI') masukBeli += qty;
+            else masukVendor += qty;
+          } else if (g.type === 'TEMPAT') {
+            if (g.given) tempatGiven += qty;
+            else tempatPending += qty;
+          } else if (g.type === 'KOREKSI') {
+            if (g.direction === 'TAMBAH') koreksiTambah += qty;
+            else koreksiKurang += qty;
+          }
+        }
+
+        let nasabahGiven = 0;
+        let nasabahPending = 0;
+        for (const e of entriesSubset) {
+          if (e.giftGiven) nasabahGiven++;
+          else nasabahPending++;
+        }
+
+        const totalMasuk = masukVendor + masukBeli;
+        const totalGiven = nasabahGiven + tempatGiven;
+        const totalPending = nasabahPending + tempatPending;
+        const sisaFisik = (totalMasuk + koreksiTambah) - (totalGiven + koreksiKurang);
+        const proyeksi = sisaFisik - totalPending;
+
+        return {
+          masukVendor,
+          masukBeli,
+          totalMasuk,
+          nasabahGiven,
+          nasabahPending,
+          tempatGiven,
+          tempatPending,
+          koreksiTambah,
+          koreksiKurang,
+          totalGiven,
+          totalPending,
+          sisaFisik,
+          proyeksi
+        };
+      }
+
+      function computeGiftOverallStats() {
+        return computeGiftSubsetStats(appData.entries, appData.giftLogs);
+      }
+
+      function getGiftQueueItems() {
+        const q = [];
+        for (const e of appData.entries) {
+          if (!e.giftGiven) {
+            const m = getMemberById(e.memberId);
+            q.push({
+              kind: 'NASABAH',
+              id: e.id,
+              tanggal: e.tanggal,
+              createdAt: e.createdAt || 0,
+              nama: e.namaNasabah,
+              detail: e.noRekening + (m ? ' • ' + m.nama : ''),
+              qty: 1
+            });
+          }
+        }
+        for (const g of appData.giftLogs) {
+          if (g.type === 'TEMPAT' && !g.given) {
+            q.push({
+              kind: 'TEMPAT',
+              id: g.id,
+              tanggal: g.tanggal,
+              createdAt: g.createdAt || 0,
+              nama: g.target,
+              detail: g.note || 'Pemilik tempat akuisisi',
+              qty: g.qty
+            });
+          }
+        }
+        return q.sort((a, b) => a.tanggal.localeCompare(b.tanggal) || (a.createdAt - b.createdAt));
+      }
+
       // ---------- Report Builders ----------
       function buildVendorReport(stats, isRange) {
         const headerPeriode = isRange
@@ -1997,6 +2500,77 @@
         return lines.join('\n');
       }
 
+      function buildGiftReport() {
+        let periodeLabel = 'Semua Riwayat';
+        let entriesSubset = appData.entries;
+        let logsSubset = appData.giftLogs;
+
+        if (giftReportMode === 'HARIAN') {
+          const d = document.getElementById('giftRepDate').value || getTodayLocal();
+          periodeLabel = formatTanggalID(d, false);
+          entriesSubset = appData.entries.filter(e => e.tanggal === d);
+          logsSubset = appData.giftLogs.filter(g => g.tanggal === d);
+        } else if (giftReportMode === 'RENTANG') {
+          const rawS = document.getElementById('giftRepStartDate').value || getTodayLocal();
+          const rawE = document.getElementById('giftRepEndDate').value || getTodayLocal();
+          const s = rawS <= rawE ? rawS : rawE;
+          const e = rawS <= rawE ? rawE : rawS;
+          periodeLabel = formatTanggalID(s, true) + ' s.d. ' + formatTanggalID(e, true);
+          entriesSubset = appData.entries.filter(x => x.tanggal >= s && x.tanggal <= e);
+          logsSubset = appData.giftLogs.filter(g => g.tanggal >= s && g.tanggal <= e);
+        }
+
+        const p = computeGiftSubsetStats(entriesSubset, logsSubset);
+        const all = computeGiftOverallStats();
+        const queue = getGiftQueueItems();
+
+        const lines = [
+          '*LAPORAN STOK GIFT — balé by BTN*',
+          '*TEAM:* ' + appData.config.teamName,
+          '*Periode:* ' + periodeLabel,
+          ''
+        ];
+
+        if (giftReportMode !== 'SEMUA') {
+          lines.push('*Mutasi Periode Ini:*');
+          lines.push('- Stok Masuk: ' + p.totalMasuk + ' paket (Vendor: ' + p.masukVendor + ', Beli Sendiri: ' + p.masukBeli + ')');
+          lines.push('- Nasabah (Sudah Diberikan): ' + p.nasabahGiven + ' paket');
+          lines.push('- Nasabah (Belum Diberikan): ' + p.nasabahPending + ' paket');
+          lines.push('- Pemilik Tempat (Sudah Diberikan): ' + p.tempatGiven + ' paket');
+          lines.push('- Pemilik Tempat (Belum Diberikan): ' + p.tempatPending + ' paket');
+          if (p.koreksiTambah > 0 || p.koreksiKurang > 0) {
+            lines.push('- Koreksi Fisik: +' + p.koreksiTambah + ' / -' + p.koreksiKurang + ' paket');
+          }
+          lines.push('');
+        }
+
+        lines.push('*Posisi Stok Fisik Keseluruhan:*');
+        lines.push('- Total Stok Masuk: ' + all.totalMasuk + ' paket (Vendor: ' + all.masukVendor + ', Beli Sendiri: ' + all.masukBeli + ')');
+        if (all.koreksiTambah > 0 || all.koreksiKurang > 0) {
+          lines.push('- Total Koreksi Fisik: +' + all.koreksiTambah + ' / -' + all.koreksiKurang + ' paket');
+        }
+        lines.push('- Total Sudah Diberikan: ' + all.totalGiven + ' paket (Nasabah: ' + all.nasabahGiven + ', Tempat: ' + all.tempatGiven + ')');
+        lines.push('- Total Belum Diberikan (Antrean): ' + all.totalPending + ' paket (Nasabah: ' + all.nasabahPending + ', Tempat: ' + all.tempatPending + ')');
+        lines.push('- *Sisa Stok Fisik: ' + all.sisaFisik + ' paket*');
+        const proyText = all.proyeksi < 0
+          ? all.proyeksi + ' paket (kurang ' + Math.abs(all.proyeksi) + ' paket)'
+          : all.proyeksi + ' paket';
+        lines.push('- *Proyeksi Setelah Antrean: ' + proyText + '*');
+        lines.push('');
+        lines.push('*Daftar Antrean Belum Diberikan:*');
+
+        if (queue.length === 0) {
+          lines.push('- (Tidak ada antrean)');
+        } else {
+          queue.forEach((item, idx) => {
+            const label = item.kind === 'NASABAH' ? 'Nasabah' : 'Pemilik Tempat';
+            lines.push((idx + 1) + '. [' + label + '] ' + item.nama + ' (' + item.qty + ' paket) — ' + formatTanggalID(item.tanggal, true));
+          });
+        }
+
+        return lines.join('\n');
+      }
+
       function openReportModal(title, text, noteText) {
         document.getElementById('rmTitle').textContent = title;
         document.getElementById('rmText').value = text;
@@ -2063,7 +2637,6 @@
         document.getElementById('sumDateLabel').textContent = formatTanggalID(dateStr, true);
         document.getElementById('sumEstFee').textContent = 'Total Fee: ' + formatRp(stats.totals.fee);
 
-        // Progress card Leader Utama
         const lt = stats.leaderTierGlobal;
         document.getElementById('sumLeaderBonus').textContent = formatRp(lt.bonus);
         const targetNext = lt.nextTier ? lt.nextTier.min : (lt.maxMin || 50);
@@ -2086,7 +2659,6 @@
           }
         }
 
-        // Filter list
         const fMem = document.getElementById('filterMember').value || 'ALL';
         const fStat = document.getElementById('filterStatus').value || 'ALL';
         const q = (document.getElementById('searchEntry').value || '').trim().toLowerCase();
@@ -2097,6 +2669,7 @@
           const valid = isEntryValid(e);
           if (fStat === 'VALID' && !valid) return false;
           if (fStat === 'REJECT' && valid) return false;
+          if (fStat === 'GIFT_PENDING' && e.giftGiven) return false;
           if (q) {
             const matchName = e.namaNasabah.toLowerCase().includes(q);
             const matchRek = normalizeAccount(e.noRekening).includes(qDigits || q);
@@ -2130,7 +2703,10 @@
                     '<span>• ' + escapeHtml(memLabel) + '</span>' +
                   '</div>' +
                 '</div>' +
-                '<span class="badge ' + (valid ? 'badge-valid' : 'badge-reject') + '">' + (valid ? 'VALID 4/4' : 'REJECT ' + proofCount + '/4') + '</span>' +
+                '<div class="status-stack">' +
+                  '<span class="badge ' + (valid ? 'badge-valid' : 'badge-reject') + '">' + (valid ? 'VALID 4/4' : 'REJECT ' + proofCount + '/4') + '</span>' +
+                  '<span class="badge ' + (e.giftGiven ? 'badge-gift-ok' : 'badge-gift-wait') + '">' + (e.giftGiven ? 'Gift ✓' : 'Gift Belum') + '</span>' +
+                '</div>' +
               '</div>' +
               '<div class="entry-bottom">' +
                 '<div class="proof-group">' +
@@ -2139,6 +2715,7 @@
                   '<button type="button" class="proof-pill ' + (e.buktiEStatement ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiEStatement">' + (e.buktiEStatement ? '✓ ' : '') + 'e-Stmt</button>' +
                   '<button type="button" class="proof-pill ' + (e.buktiProfil ? 'on' : '') + '" data-action="toggle-proof" data-id="' + e.id + '" data-field="buktiProfil">' + (e.buktiProfil ? '✓ ' : '') + 'Profil</button>' +
                   (!valid ? '<button type="button" class="btn btn-xs btn-success" data-action="mark-all-proof" data-id="' + e.id + '">4/4</button>' : '') +
+                  '<button type="button" class="gift-pill ' + (e.giftGiven ? 'on' : 'off') + '" data-action="toggle-gift" data-id="' + e.id + '">' + (e.giftGiven ? 'Gift ✓' : 'Gift Belum') + '</button>' +
                 '</div>' +
                 '<div class="btn-group">' +
                   '<button type="button" class="btn btn-xs btn-outline" data-action="edit-entry" data-id="' + e.id + '">Edit</button>' +
@@ -2203,6 +2780,7 @@
                   '<button type="button" class="btn btn-xs btn-outline" data-pv-act="all4">4/4</button>' +
                 '</div>' +
               '</td>' +
+              '<td class="text-center"><button type="button" class="gift-pill ' + (item.gift ? 'on' : 'off') + '" data-pv-act="gift">' + (item.gift ? '✓ Ya' : 'Belum') + '</button></td>' +
               '<td><span class="badge ' + badgeClass + '">' + escapeHtml(st.label) + '</span></td>' +
               '<td class="text-center"><button type="button" class="btn btn-xs btn-soft-danger" data-pv-act="remove">×</button></td>' +
             '</tr>';
@@ -2210,7 +2788,7 @@
 
         document.getElementById('previewBody').innerHTML = rowsHtml;
         document.getElementById('previewSummary').textContent =
-          previewItems.length + ' baris diproses → ' + okCount + ' siap simpan, ' + dupCount + ' duplikat (diblokir), ' + incCount + ' perlu dilengkapi. (K=KCP, R=Referral, E=e-Statement, P=Profil)';
+          previewItems.length + ' baris diproses → ' + okCount + ' siap simpan, ' + dupCount + ' duplikat (diblokir), ' + incCount + ' perlu dilengkapi. Nama sudah diformat Proper Case (koreksi manual tidak tertimpa).';
       }
 
       function renderRekap() {
@@ -2233,7 +2811,6 @@
           ? stats.activeDates.length + ' hari aktif'
           : 'Payment H+1 harian';
 
-        // Warning cap > highest leader tier
         const warnEl = document.getElementById('rkCapWarning');
         const warnText = document.getElementById('rkCapWarningText');
         if (!isRange && stats.isOverCap) {
@@ -2275,6 +2852,144 @@
             '<td class="text-right">' + formatRp(stats.totals.bonusTim) + '</td>' +
             '<td class="text-right" style="color:var(--primary);">' + formatRp(stats.totals.grand) + '</td>' +
           '</tr>';
+      }
+
+      function renderGift() {
+        const overall = computeGiftOverallStats();
+        const queue = getGiftQueueItems();
+
+        document.getElementById('giftSumMasuk').textContent = overall.totalMasuk + ' paket';
+        document.getElementById('giftSumMasukSub').textContent = 'Vendor: ' + overall.masukVendor + ' • Beli Sendiri: ' + overall.masukBeli;
+        document.getElementById('giftSumGiven').textContent = overall.totalGiven + ' paket';
+        document.getElementById('giftSumGivenSub').textContent = 'Nasabah: ' + overall.nasabahGiven + ' • Tempat: ' + overall.tempatGiven;
+        document.getElementById('giftSumPending').textContent = overall.totalPending + ' paket';
+        document.getElementById('giftSumPendingSub').textContent = 'Nasabah: ' + overall.nasabahPending + ' • Tempat: ' + overall.tempatPending;
+
+        const sisaCard = document.getElementById('giftSumSisaCard');
+        const sisaVal = document.getElementById('giftSumSisa');
+        const proyEl = document.getElementById('giftSumProyeksi');
+        sisaVal.textContent = overall.sisaFisik + ' paket';
+
+        if (overall.sisaFisik < 0 || overall.proyeksi < 0) {
+          sisaCard.classList.remove('highlight');
+          sisaCard.classList.add('danger-highlight');
+        } else {
+          sisaCard.classList.remove('danger-highlight');
+          sisaCard.classList.add('highlight');
+        }
+
+        proyEl.textContent = overall.proyeksi < 0
+          ? 'Proyeksi setelah antrean: ' + overall.proyeksi + ' (kurang ' + Math.abs(overall.proyeksi) + ' paket)'
+          : 'Proyeksi setelah antrean: ' + overall.proyeksi + ' paket';
+
+        const korNote = document.getElementById('giftKoreksiNote');
+        if (overall.koreksiTambah > 0 || overall.koreksiKurang > 0) {
+          korNote.textContent = 'Koreksi fisik tercatat: +' + overall.koreksiTambah + ' paket / -' + overall.koreksiKurang + ' paket (sudah dihitung ke Sisa Stok Fisik).';
+          korNote.classList.remove('hidden');
+        } else {
+          korNote.classList.add('hidden');
+        }
+
+        const banner = document.getElementById('giftNegativeBanner');
+        const bannerText = document.getElementById('giftNegativeBannerText');
+        if (overall.sisaFisik < 0) {
+          banner.classList.remove('hidden');
+          bannerText.textContent =
+            'Sisa Stok Fisik bernilai negatif (' + overall.sisaFisik + ' paket). Apabila ada riwayat data nasabah lama sebelum tab Gift aktif, silakan catat total Stok Masuk sesuai jumlah paket yang sudah diterima/dibeli.';
+        } else if (overall.proyeksi < 0) {
+          banner.classList.remove('hidden');
+          bannerText.textContent =
+            'Stok fisik saat ini (' + overall.sisaFisik + ' paket) belum cukup untuk melunasi seluruh antrean (' + overall.totalPending + ' paket). Kekurangan: ' + Math.abs(overall.proyeksi) + ' paket.';
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        // Antrean Belum Diberikan
+        document.getElementById('giftQueueCountBadge').textContent = overall.totalPending + ' paket';
+        const qEl = document.getElementById('giftQueueList');
+        if (queue.length === 0) {
+          qEl.innerHTML = '<div class="empty-state">Semua gift sudah diberikan — tidak ada antrean.</div>';
+        } else {
+          qEl.innerHTML = queue.map(item => {
+            const isNasabah = item.kind === 'NASABAH';
+            return '' +
+              '<div class="entry-item is-gift-wait">' +
+                '<div class="entry-top">' +
+                  '<div>' +
+                    '<div class="entry-name">' + escapeHtml(item.nama) + '</div>' +
+                    '<div class="entry-meta">' +
+                      '<span class="badge ' + (isNasabah ? 'badge-tl' : 'badge-tempat') + '">' + (isNasabah ? 'Nasabah' : 'Pemilik Tempat') + '</span>' +
+                      '<span>' + escapeHtml(formatTanggalID(item.tanggal, true)) + '</span>' +
+                      '<span>• ' + escapeHtml(item.detail) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="status-stack">' +
+                    '<span class="badge badge-gift-wait">' + item.qty + ' paket</span>' +
+                    '<button type="button" class="btn btn-xs btn-success" data-gift-q-act="mark-given" data-kind="' + item.kind + '" data-id="' + item.id + '">Tandai Diberikan</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }).join('');
+        }
+
+        // Riwayat Mutasi Gift Logs
+        const filterType = document.getElementById('giftLogFilter').value || 'ALL';
+        const logs = appData.giftLogs
+          .filter(g => filterType === 'ALL' || g.type === filterType)
+          .sort((a, b) => b.tanggal.localeCompare(a.tanggal) || ((b.createdAt || 0) - (a.createdAt || 0)));
+
+        const logEl = document.getElementById('giftLogList');
+        if (logs.length === 0) {
+          logEl.innerHTML = '<div class="empty-state">Belum ada catatan pada kategori ini.</div>';
+        } else {
+          logEl.innerHTML = logs.map(g => {
+            let badgeType = '';
+            let title = '';
+            let qtyBadge = '';
+            let extraBtn = '';
+
+            if (g.type === 'MASUK') {
+              badgeType = '<span class="badge badge-masuk">Stok Masuk</span>';
+              title = g.source === 'BELI_SENDIRI' ? 'Beli Sendiri' : 'Dari Vendor';
+              qtyBadge = '<span class="badge badge-valid">+' + g.qty + ' paket</span>';
+            } else if (g.type === 'TEMPAT') {
+              badgeType = '<span class="badge badge-tempat">Pemilik Tempat</span>';
+              title = g.target;
+              qtyBadge = g.given
+                ? '<span class="badge badge-gift-ok">-' + g.qty + ' paket (Diberikan)</span>'
+                : '<span class="badge badge-gift-wait">' + g.qty + ' paket (Belum)</span>';
+              extraBtn = '<button type="button" class="gift-pill ' + (g.given ? 'on' : 'off') + '" data-glog-act="toggle-given" data-id="' + g.id + '">' + (g.given ? 'Gift ✓' : 'Gift Belum') + '</button>';
+            } else {
+              badgeType = '<span class="badge badge-koreksi">Koreksi Fisik</span>';
+              title = g.direction === 'TAMBAH' ? 'Penambahan Hitung Fisik' : 'Pengurangan (Rusak/Hilang/Selisih)';
+              qtyBadge = g.direction === 'TAMBAH'
+                ? '<span class="badge badge-valid">+' + g.qty + ' paket</span>'
+                : '<span class="badge badge-reject">-' + g.qty + ' paket</span>';
+            }
+
+            return '' +
+              '<div class="entry-item" style="border-left:4px solid ' + (g.type === 'MASUK' ? 'var(--success)' : (g.type === 'TEMPAT' ? 'var(--purple)' : '#64748B')) + ';">' +
+                '<div class="entry-top">' +
+                  '<div>' +
+                    '<div class="entry-name">' + escapeHtml(title) + '</div>' +
+                    '<div class="entry-meta">' +
+                      badgeType +
+                      '<span>' + escapeHtml(formatTanggalID(g.tanggal, true)) + '</span>' +
+                      (g.note ? '<span>• ' + escapeHtml(g.note) + '</span>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  qtyBadge +
+                '</div>' +
+                '<div class="entry-bottom">' +
+                  '<div>' + extraBtn + '</div>' +
+                  '<div class="btn-group">' +
+                    '<button type="button" class="btn btn-xs btn-outline" data-glog-act="edit" data-id="' + g.id + '">Edit</button>' +
+                    '<button type="button" class="btn btn-xs btn-soft-danger" data-glog-act="delete" data-id="' + g.id + '">Hapus</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }).join('');
+        }
       }
 
       function updateAtasanDropdown(peran, selectedAtasanId, excludeId) {
@@ -2416,6 +3131,7 @@
         populateMemberSelects();
         renderInputSummaryAndList();
         renderRekap();
+        renderGift();
         renderMemberTree();
       }
 
@@ -2425,7 +3141,6 @@
         if (forceTextFormula && /^\d+$/.test(s)) {
           return '"=""' + s + '"""';
         }
-        // Netralisasi potensi formula injection untuk kolom teks
         if (/^[=+\-@\t\r]/.test(s)) {
           s = "'" + s;
         }
@@ -2453,7 +3168,6 @@
           return;
         }
 
-        // Valid 4/4 dikelompokkan di atas, Reject di bawah; masing-masing urut kronologis
         const sorted = [...rawList].sort((a, b) => {
           const va = isEntryValid(a) ? 0 : 1;
           const vb = isEntryValid(b) ? 0 : 1;
@@ -2499,7 +3213,9 @@
       function switchTab(tabName) {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+        if (tabName === 'input') renderInputSummaryAndList();
         if (tabName === 'rekap') renderRekap();
+        if (tabName === 'gift') renderGift();
         if (tabName === 'tim') renderMemberTree();
         if (tabName === 'pengaturan') renderSettings();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2518,7 +3234,6 @@
       document.getElementById('filterStatus').addEventListener('change', renderInputSummaryAndList);
       document.getElementById('searchEntry').addEventListener('input', renderInputSummaryAndList);
 
-      // Mode Paste / Manual toggle
       document.getElementById('btnModePaste').addEventListener('click', () => {
         document.getElementById('btnModePaste').classList.add('active');
         document.getElementById('btnModeManual').classList.remove('active');
@@ -2568,6 +3283,16 @@
         renderPreviewTable();
       });
 
+      document.getElementById('btnGiftAllYesPreview').addEventListener('click', () => {
+        previewItems.forEach(p => { p.gift = true; });
+        renderPreviewTable();
+      });
+
+      document.getElementById('btnGiftAllNoPreview').addEventListener('click', () => {
+        previewItems.forEach(p => { p.gift = false; });
+        renderPreviewTable();
+      });
+
       document.getElementById('previewBody').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-pv-act]');
         if (!btn) return;
@@ -2582,6 +3307,7 @@
         else if (act === 'estmt') { item.estmt = !item.estmt; renderPreviewTable(); }
         else if (act === 'profil') { item.profil = !item.profil; renderPreviewTable(); }
         else if (act === 'all4') { item.kcp = true; item.ref = true; item.estmt = true; item.profil = true; renderPreviewTable(); }
+        else if (act === 'gift') { item.gift = !item.gift; renderPreviewTable(); }
         else if (act === 'remove') {
           previewItems = previewItems.filter(x => x.id !== id);
           renderPreviewTable();
@@ -2626,6 +3352,7 @@
               buktiReferral: Boolean(item.ref),
               buktiEStatement: Boolean(item.estmt),
               buktiProfil: Boolean(item.profil),
+              giftGiven: Boolean(item.gift),
               createdAt: now + i
             });
             saved++;
@@ -2645,10 +3372,11 @@
         renderPreviewTable();
         renderInputSummaryAndList();
         renderRekap();
+        renderGift();
         showToast(saved + ' data berhasil disimpan' + (skipped ? ' (' + skipped + ' baris duplikat/tidak lengkap dilewati)' : '') + '.', 'success');
       });
 
-      // Manual Input
+      // Manual Input (tanpa Proper Case otomatis sesuai kesepakatan)
       document.getElementById('btnManualCheckAll').addEventListener('click', () => {
         document.getElementById('manualKcp').checked = true;
         document.getElementById('manualRef').checked = true;
@@ -2683,6 +3411,7 @@
           buktiReferral: document.getElementById('manualRef').checked,
           buktiEStatement: document.getElementById('manualEstmt').checked,
           buktiProfil: document.getElementById('manualProfil').checked,
+          giftGiven: document.getElementById('manualGift').checked,
           createdAt: Date.now()
         });
         saveData();
@@ -2693,10 +3422,12 @@
         document.getElementById('manualRef').checked = false;
         document.getElementById('manualEstmt').checked = false;
         document.getElementById('manualProfil').checked = false;
+        document.getElementById('manualGift').checked = true;
         document.getElementById('manualNama').focus();
 
         renderInputSummaryAndList();
         renderRekap();
+        renderGift();
         showToast('Data nasabah berhasil ditambahkan.', 'success');
       });
 
@@ -2724,6 +3455,12 @@
           renderInputSummaryAndList();
           renderRekap();
           showToast('Ditandai Valid (4/4).', 'success');
+        } else if (act === 'toggle-gift') {
+          entry.giftGiven = !entry.giftGiven;
+          saveData();
+          renderInputSummaryAndList();
+          renderGift();
+          showToast(entry.giftGiven ? 'Gift ditandai Sudah Diberikan.' : 'Gift dipindahkan ke Antrean Belum Diberikan.', entry.giftGiven ? 'success' : 'warning');
         } else if (act === 'edit-entry') {
           document.getElementById('eeId').value = entry.id;
           document.getElementById('eeDate').value = entry.tanggal;
@@ -2734,14 +3471,19 @@
           document.getElementById('eeRef').checked = Boolean(entry.buktiReferral);
           document.getElementById('eeEstmt').checked = Boolean(entry.buktiEStatement);
           document.getElementById('eeProfil').checked = Boolean(entry.buktiProfil);
+          document.getElementById('eeGift').checked = Boolean(entry.giftGiven);
           document.getElementById('eeError').classList.add('hidden');
           document.getElementById('editEntryModal').classList.add('open');
         } else if (act === 'delete-entry') {
-          if (confirm('Hapus data nasabah "' + entry.namaNasabah + '" (' + entry.noRekening + ')?')) {
+          const giftMsg = entry.giftGiven
+            ? '\n\nCatatan: 1 paket gift otomatis kembali ke perhitungan stok. Jika paket fisiknya sudah diberikan, catat penyesuaian di Tab Gift > Koreksi Fisik.'
+            : '';
+          if (confirm('Hapus data nasabah "' + entry.namaNasabah + '" (' + entry.noRekening + ')?' + giftMsg)) {
             appData.entries = appData.entries.filter(x => x.id !== id);
             saveData();
             renderInputSummaryAndList();
             renderRekap();
+            renderGift();
             showToast('Data dihapus.', 'warning');
           }
         }
@@ -2799,11 +3541,13 @@
         entry.buktiReferral = document.getElementById('eeRef').checked;
         entry.buktiEStatement = document.getElementById('eeEstmt').checked;
         entry.buktiProfil = document.getElementById('eeProfil').checked;
+        entry.giftGiven = document.getElementById('eeGift').checked;
 
         saveData();
         closeEditModal();
         renderInputSummaryAndList();
         renderRekap();
+        renderGift();
         showToast('Perubahan disimpan.', 'success');
       });
 
@@ -2862,6 +3606,259 @@
         openReportModal('Pratinjau Rekap Payment H+1', buildPaymentH1Report(stats, isRange), '');
       });
 
+      // Tab 3: Gift controls
+      function setGiftFormMode(mode) {
+        giftFormMode = mode;
+        document.getElementById('btnGiftModeMasuk').classList.toggle('active', mode === 'MASUK');
+        document.getElementById('btnGiftModeTempat').classList.toggle('active', mode === 'TEMPAT');
+        document.getElementById('btnGiftModeKoreksi').classList.toggle('active', mode === 'KOREKSI');
+        document.getElementById('giftFormMasuk').classList.toggle('hidden', mode !== 'MASUK');
+        document.getElementById('giftFormTempat').classList.toggle('hidden', mode !== 'TEMPAT');
+        document.getElementById('giftFormKoreksi').classList.toggle('hidden', mode !== 'KOREKSI');
+      }
+
+      document.getElementById('btnGiftModeMasuk').addEventListener('click', () => setGiftFormMode('MASUK'));
+      document.getElementById('btnGiftModeTempat').addEventListener('click', () => setGiftFormMode('TEMPAT'));
+      document.getElementById('btnGiftModeKoreksi').addEventListener('click', () => setGiftFormMode('KOREKSI'));
+
+      document.getElementById('btnSaveGiftMasuk').addEventListener('click', () => {
+        const tanggal = document.getElementById('giftDateMasuk').value || getTodayLocal();
+        const qty = parseInt(document.getElementById('giftQtyMasuk').value, 10);
+        const source = document.getElementById('giftSourceMasuk').value === 'BELI_SENDIRI' ? 'BELI_SENDIRI' : 'VENDOR';
+        const note = document.getElementById('giftNoteMasuk').value.trim();
+
+        if (!Number.isFinite(qty) || qty < 1) {
+          showToast('Jumlah paket harus minimal 1.', 'warning');
+          return;
+        }
+        appData.giftLogs.push({
+          id: genId('gft'),
+          type: 'MASUK',
+          tanggal,
+          qty,
+          source,
+          note,
+          createdAt: Date.now()
+        });
+        saveData();
+        document.getElementById('giftQtyMasuk').value = '1';
+        document.getElementById('giftNoteMasuk').value = '';
+        renderGift();
+        showToast('Stok masuk +' + qty + ' paket disimpan.', 'success');
+      });
+
+      document.getElementById('btnSaveGiftTempat').addEventListener('click', () => {
+        const tanggal = document.getElementById('giftDateTempat').value || getTodayLocal();
+        const target = document.getElementById('giftTargetTempat').value.trim();
+        const qty = parseInt(document.getElementById('giftQtyTempat').value, 10);
+        const given = document.getElementById('giftStatusTempat').value === 'GIVEN';
+        const note = document.getElementById('giftNoteTempat').value.trim();
+
+        if (!target) {
+          showToast('Nama pemilik tempat atau lokasi wajib diisi.', 'warning');
+          return;
+        }
+        if (!Number.isFinite(qty) || qty < 1) {
+          showToast('Jumlah paket harus minimal 1.', 'warning');
+          return;
+        }
+        appData.giftLogs.push({
+          id: genId('gft'),
+          type: 'TEMPAT',
+          tanggal,
+          target,
+          qty,
+          given,
+          note,
+          createdAt: Date.now()
+        });
+        saveData();
+        document.getElementById('giftTargetTempat').value = '';
+        document.getElementById('giftQtyTempat').value = '1';
+        document.getElementById('giftStatusTempat').value = 'GIVEN';
+        document.getElementById('giftNoteTempat').value = '';
+        renderGift();
+        showToast(given ? 'Gift pemilik tempat dicatat (Sudah Diberikan).' : 'Gift pemilik tempat masuk antrean Belum Diberikan.', 'success');
+      });
+
+      document.getElementById('btnSaveGiftKoreksi').addEventListener('click', () => {
+        const tanggal = document.getElementById('giftDateKoreksi').value || getTodayLocal();
+        const direction = document.getElementById('giftDirKoreksi').value === 'TAMBAH' ? 'TAMBAH' : 'KURANG';
+        const qty = parseInt(document.getElementById('giftQtyKoreksi').value, 10);
+        const note = document.getElementById('giftNoteKoreksi').value.trim();
+
+        if (!Number.isFinite(qty) || qty < 1) {
+          showToast('Jumlah paket harus minimal 1.', 'warning');
+          return;
+        }
+        if (!note) {
+          showToast('Isi alasan koreksi fisik (mis. rusak/hilang/selisih hitung).', 'warning');
+          return;
+        }
+        appData.giftLogs.push({
+          id: genId('gft'),
+          type: 'KOREKSI',
+          tanggal,
+          direction,
+          qty,
+          note,
+          createdAt: Date.now()
+        });
+        saveData();
+        document.getElementById('giftQtyKoreksi').value = '1';
+        document.getElementById('giftNoteKoreksi').value = '';
+        renderGift();
+        showToast('Koreksi fisik (' + (direction === 'TAMBAH' ? '+' : '-') + qty + ' paket) disimpan.', 'success');
+      });
+
+      // Antrean Tandai Diberikan
+      document.getElementById('giftQueueList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gift-q-act="mark-given"]');
+        if (!btn) return;
+        const kind = btn.dataset.kind;
+        const id = btn.dataset.id;
+        if (kind === 'NASABAH') {
+          const entry = appData.entries.find(x => x.id === id);
+          if (!entry) return;
+          entry.giftGiven = true;
+        } else {
+          const g = appData.giftLogs.find(x => x.id === id);
+          if (!g) return;
+          g.given = true;
+        }
+        saveData();
+        renderGift();
+        renderInputSummaryAndList();
+        showToast('Gift ditandai Sudah Diberikan. Stok fisik otomatis diperbarui.', 'success');
+      });
+
+      // Gift Report mode
+      function setGiftReportMode(mode) {
+        giftReportMode = mode;
+        document.getElementById('giftRepModeHarian').classList.toggle('active', mode === 'HARIAN');
+        document.getElementById('giftRepModeRentang').classList.toggle('active', mode === 'RENTANG');
+        document.getElementById('giftRepModeSemua').classList.toggle('active', mode === 'SEMUA');
+        document.getElementById('giftRepDailyControls').classList.toggle('hidden', mode !== 'HARIAN');
+        document.getElementById('giftRepRangeControls').classList.toggle('hidden', mode !== 'RENTANG');
+      }
+
+      document.getElementById('giftRepModeHarian').addEventListener('click', () => setGiftReportMode('HARIAN'));
+      document.getElementById('giftRepModeRentang').addEventListener('click', () => setGiftReportMode('RENTANG'));
+      document.getElementById('giftRepModeSemua').addEventListener('click', () => setGiftReportMode('SEMUA'));
+
+      document.getElementById('btnCopyGiftWA').addEventListener('click', async () => {
+        const text = buildGiftReport();
+        const ok = await copyText(text);
+        if (ok) {
+          showToast('Laporan Stok Gift tersalin! Siap tempel ke WA.', 'success');
+        } else {
+          openReportModal('Salin Manual Laporan Gift', text, 'Salin otomatis dibatasi browser. Silakan pilih semua lalu salin teks di bawah.');
+        }
+      });
+
+      document.getElementById('btnPreviewGiftWA').addEventListener('click', () => {
+        openReportModal('Pratinjau Laporan Stok Gift', buildGiftReport(), '');
+      });
+
+      document.getElementById('giftLogFilter').addEventListener('change', renderGift);
+
+      // Gift Log list actions
+      document.getElementById('giftLogList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-glog-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const g = appData.giftLogs.find(x => x.id === id);
+        if (!g) return;
+        const act = btn.dataset.glogAct;
+
+        if (act === 'toggle-given' && g.type === 'TEMPAT') {
+          g.given = !g.given;
+          saveData();
+          renderGift();
+          showToast(g.given ? 'Gift pemilik tempat ditandai Sudah Diberikan.' : 'Dipindahkan ke Antrean Belum Diberikan.', 'success');
+        } else if (act === 'edit') {
+          document.getElementById('egId').value = g.id;
+          document.getElementById('egType').value = g.type;
+          document.getElementById('egDate').value = g.tanggal;
+          document.getElementById('egQty').value = g.qty;
+          document.getElementById('egNote').value = g.note || '';
+          document.getElementById('egError').classList.add('hidden');
+
+          document.getElementById('egSourceGroup').classList.toggle('hidden', g.type !== 'MASUK');
+          document.getElementById('egTargetGroup').classList.toggle('hidden', g.type !== 'TEMPAT');
+          document.getElementById('egGivenGroup').classList.toggle('hidden', g.type !== 'TEMPAT');
+          document.getElementById('egDirGroup').classList.toggle('hidden', g.type !== 'KOREKSI');
+
+          if (g.type === 'MASUK') {
+            document.getElementById('editGiftModalTitle').textContent = 'Edit Stok Masuk Gift';
+            document.getElementById('egSource').value = g.source;
+          } else if (g.type === 'TEMPAT') {
+            document.getElementById('editGiftModalTitle').textContent = 'Edit Gift Pemilik Tempat';
+            document.getElementById('egTarget').value = g.target;
+            document.getElementById('egGiven').value = g.given ? 'GIVEN' : 'PENDING';
+          } else {
+            document.getElementById('editGiftModalTitle').textContent = 'Edit Koreksi Fisik Gift';
+            document.getElementById('egDir').value = g.direction;
+          }
+          document.getElementById('editGiftModal').classList.add('open');
+        } else if (act === 'delete') {
+          const label = g.type === 'MASUK' ? 'Stok Masuk' : (g.type === 'TEMPAT' ? 'Pemilik Tempat: ' + g.target : 'Koreksi Fisik');
+          if (confirm('Hapus catatan gift "' + label + '" (' + g.qty + ' paket)?')) {
+            appData.giftLogs = appData.giftLogs.filter(x => x.id !== id);
+            saveData();
+            renderGift();
+            showToast('Catatan gift dihapus.', 'warning');
+          }
+        }
+      });
+
+      function closeEditGiftModal() {
+        document.getElementById('editGiftModal').classList.remove('open');
+      }
+      document.getElementById('btnCloseEditGift').addEventListener('click', closeEditGiftModal);
+      document.getElementById('btnCancelEditGift').addEventListener('click', closeEditGiftModal);
+      document.getElementById('btnSaveEditGift').addEventListener('click', () => {
+        const id = document.getElementById('egId').value;
+        const g = appData.giftLogs.find(x => x.id === id);
+        if (!g) return;
+        const errEl = document.getElementById('egError');
+        const qty = parseInt(document.getElementById('egQty').value, 10);
+        const note = document.getElementById('egNote').value.trim();
+
+        if (!Number.isFinite(qty) || qty < 1) {
+          errEl.textContent = 'Jumlah paket harus minimal 1.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (g.type === 'TEMPAT') {
+          const target = document.getElementById('egTarget').value.trim();
+          if (!target) {
+            errEl.textContent = 'Nama pemilik tempat / lokasi wajib diisi.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          g.target = target;
+          g.given = document.getElementById('egGiven').value === 'GIVEN';
+        } else if (g.type === 'MASUK') {
+          g.source = document.getElementById('egSource').value === 'BELI_SENDIRI' ? 'BELI_SENDIRI' : 'VENDOR';
+        } else if (g.type === 'KOREKSI') {
+          if (!note) {
+            errEl.textContent = 'Alasan koreksi fisik wajib diisi.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          g.direction = document.getElementById('egDir').value === 'TAMBAH' ? 'TAMBAH' : 'KURANG';
+        }
+
+        g.tanggal = document.getElementById('egDate').value || g.tanggal;
+        g.qty = qty;
+        g.note = note;
+        saveData();
+        closeEditGiftModal();
+        renderGift();
+        showToast('Perubahan catatan gift disimpan.', 'success');
+      });
+
       // Report Modal
       function closeReportModal() {
         document.getElementById('reportModal').classList.remove('open');
@@ -2877,7 +3874,7 @@
         }
       });
 
-      // Tab 3: Master Tim
+      // Tab 4: Master Tim
       function resetMemberForm() {
         document.getElementById('editMemberId').value = '';
         document.getElementById('memNama').value = '';
@@ -2968,7 +3965,7 @@
         }
       });
 
-      // Tab 4: Pengaturan Skema
+      // Tab 5: Pengaturan Skema
       document.getElementById('btnAddSpgTier').addEventListener('click', () => {
         const cur = readTierRows('spgTiersBody');
         const nextMin = cur.length ? Math.max(...cur.map(x => x.min)) + 10 : 25;
@@ -3033,7 +4030,7 @@
       document.getElementById('btnBackupJson').addEventListener('click', () => {
         const fname = 'backup-btn-cigalontang-' + getTodayLocal() + '.json';
         downloadBlob(JSON.stringify(appData, null, 2), fname, 'application/json');
-        showToast('Backup JSON berhasil diunduh.', 'success');
+        showToast('Backup JSON (termasuk data Gift) berhasil diunduh.', 'success');
       });
 
       document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
@@ -3047,15 +4044,18 @@
               showToast('Format file JSON tidak sesuai dengan struktur backup aplikasi.', 'error');
               return;
             }
+            const giftCount = Array.isArray(parsed.giftLogs) ? parsed.giftLogs.length : 0;
             const ok = confirm(
               'Restore akan MENGGANTI seluruh data saat ini dengan isi file backup:\n' +
               '- Anggota: ' + parsed.members.length + '\n' +
-              '- Transaksi: ' + parsed.entries.length + '\nLanjutkan?'
+              '- Transaksi: ' + parsed.entries.length + '\n' +
+              '- Catatan Gift: ' + giftCount + '\nLanjutkan?'
             );
             if (!ok) return;
-            const mig = migrateEntries(parsed.entries);
+            const migE = migrateEntries(parsed.entries);
+            const migG = migrateGiftLogs(parsed.giftLogs);
             appData = {
-              version: 1,
+              version: '1.2',
               config: {
                 teamName: (parsed.config && parsed.config.teamName) || DEFAULT_CONFIG.teamName,
                 feePerData: parsed.config && Number.isFinite(Number(parsed.config.feePerData)) ? Number(parsed.config.feePerData) : DEFAULT_CONFIG.feePerData,
@@ -3063,16 +4063,16 @@
                 leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
               },
               members: parsed.members,
-              entries: mig.normalized
+              entries: migE.normalized,
+              giftLogs: migG.normalized
             };
             saveData();
             renderSettings();
             refreshAllViews();
-            if (mig.migratedCount > 0) {
-              showToast('Restore berhasil! ' + mig.migratedCount + ' data lama 3/3 otomatis dimigrasi menjadi Valid 4/4 (KCP).', 'success');
-            } else {
-              showToast('Restore JSON berhasil! Data dipulihkan.', 'success');
-            }
+            const notes = [];
+            if (migE.kcpMigrated > 0) notes.push(migE.kcpMigrated + ' data 3/3 → Valid 4/4');
+            if (migE.giftMigrated > 0) notes.push(migE.giftMigrated + ' data lama → Gift Diberikan');
+            showToast(notes.length ? 'Restore berhasil! (' + notes.join('; ') + ')' : 'Restore JSON berhasil! Data dipulihkan.', 'success');
           } catch (_) {
             showToast('File JSON rusak atau tidak dapat dibaca.', 'error');
           } finally {
@@ -3086,12 +4086,12 @@
       document.getElementById('btnExportCsvExcel').addEventListener('click', () => exportCsvFromSettings(';', true));
 
       document.getElementById('btnWipeEntries').addEventListener('click', () => {
-        const confirmText = prompt('Ketik HAPUS (huruf besar) untuk menghapus SELURUH data transaksi nasabah.\nMaster Tim dan Pengaturan Skema tidak ikut terhapus.');
+        const confirmText = prompt('Ketik HAPUS (huruf besar) untuk menghapus SELURUH data transaksi nasabah.\nMaster Tim, Pengaturan Skema, dan catatan Stok Gift tidak ikut terhapus.');
         if (confirmText === 'HAPUS') {
           appData.entries = [];
           saveData();
           refreshAllViews();
-          showToast('Seluruh data transaksi telah dihapus.', 'warning');
+          showToast('Seluruh data transaksi nasabah telah dihapus. Catatan Gift tetap aman.', 'warning');
         }
       });
 
@@ -3109,14 +4109,23 @@
         document.getElementById('rekapDate').value = today;
         document.getElementById('rekapStartDate').value = today;
         document.getElementById('rekapEndDate').value = today;
+        document.getElementById('giftDateMasuk').value = today;
+        document.getElementById('giftDateTempat').value = today;
+        document.getElementById('giftDateKoreksi').value = today;
+        document.getElementById('giftRepDate').value = today;
+        document.getElementById('giftRepStartDate').value = today;
+        document.getElementById('giftRepEndDate').value = today;
         updateAtasanDropdown('SPG', '', '');
         if (migrationMeta.needsSave) {
           saveData();
         }
         refreshAllViews();
         renderSettings();
-        if (migrationMeta.migratedCount > 0) {
-          showToast(migrationMeta.migratedCount + ' data lama 3/3 otomatis dimigrasi menjadi Valid 4/4 (KCP).', 'success');
+        const migNotes = [];
+        if (migrationMeta.kcpMigrated > 0) migNotes.push(migrationMeta.kcpMigrated + ' data 3/3 → Valid 4/4 (KCP)');
+        if (migrationMeta.giftMigrated > 0) migNotes.push(migrationMeta.giftMigrated + ' data lama → Gift Diberikan');
+        if (migNotes.length) {
+          showToast('Migrasi otomatis selesai: ' + migNotes.join(' • '), 'success');
         }
       }
 
