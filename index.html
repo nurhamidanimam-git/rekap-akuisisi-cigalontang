@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <meta name="theme-color" content="#00529B">
-  <title>Rekap Akuisisi balé by BTN — TEAM CIGALONTANG (V1.3)</title>
+  <title>Rekap Akuisisi balé by BTN — TEAM CIGALONTANG (V1.4)</title>
   <style>
     :root {
       --primary: #00529B;
@@ -1256,6 +1256,685 @@
     .text-muted { color: var(--text-muted); font-size: 12px; }
     .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
     .inline-input { padding: 5px 7px !important; font-size: 12.5px !important; }
+    /* ==================== V1.4: NAVIGASI 6 TAB KAPSUL AKTIF (OPSI B) ==================== */
+    .nav-tabs {
+      padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      flex: 1 1 0;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 42px;
+      min-width: 38px;
+      padding: 0 6px;
+      border-radius: 999px;
+      gap: 0;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: flex 0.2s ease, background 0.18s ease, color 0.18s ease, padding 0.18s ease;
+    }
+
+    .nav-btn span {
+      display: none;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-btn.active {
+      flex: 0 0 auto;
+      padding: 0 14px;
+      gap: 6px;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 82, 155, 0.28);
+    }
+
+    .nav-btn.active span {
+      display: inline;
+    }
+
+    .nav-btn.active svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 350px) {
+      .nav-tabs {
+        padding-left: 6px;
+        padding-right: 6px;
+        gap: 2px;
+      }
+
+      .nav-btn {
+        min-width: 34px;
+        padding: 0 4px;
+      }
+
+      .nav-btn.active {
+        padding: 0 11px;
+        font-size: 11.5px;
+        gap: 4px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-tabs {
+        position: static;
+        border-top: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        gap: 6px;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+      }
+
+      .nav-btn {
+        flex: none;
+        flex-direction: row;
+        height: auto;
+        min-width: 0;
+        padding: 7px 10px;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.85);
+        background: transparent;
+        font-size: 12.5px;
+        gap: 5px;
+        box-shadow: none;
+      }
+
+      .nav-btn span {
+        display: inline;
+      }
+
+      .nav-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+      }
+
+      .nav-btn.active {
+        flex: none;
+        padding: 7px 10px;
+        gap: 5px;
+        background: #FFFFFF;
+        color: var(--primary);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      }
+
+      .nav-btn.active svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-btn,
+      .nav-btn.active {
+        padding: 8px 12px;
+        font-size: 13px;
+        gap: 6px;
+      }
+    }
+
+    /* ==================== V1.4: TAB NETTO INTERNAL ==================== */
+    .netto-private-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #C7D2FE;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Panel Pengaturan Internal Buka-Tutup */
+    .netto-config-card {
+      padding: 0;
+      overflow: hidden;
+      border-top: 3px solid var(--indigo);
+    }
+
+    .netto-config-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .netto-config-toggle:hover {
+      background: #F8FAFC;
+    }
+
+    .netto-config-title-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .netto-config-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .netto-config-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    .netto-config-card.open .netto-config-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .netto-config-body {
+      display: none;
+      border-top: 1px dashed #CBD5E1;
+      background: #F8FAFC;
+      padding: 14px;
+    }
+
+    .netto-config-card.open .netto-config-body {
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .netto-config-toggle {
+        padding: 16px 18px;
+      }
+
+      .netto-config-body {
+        padding: 16px 18px;
+      }
+    }
+
+    .netto-share-preview {
+      margin-top: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Kartu Ringkasan 2 Pos Beban TL Utama */
+    .netto-pos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .netto-pos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .netto-pos-card.is-total {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .netto-pos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .netto-pos-card.is-total {
+        grid-column: auto;
+      }
+    }
+
+    .netto-pos-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .netto-pos-card.is-subsidi {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      border-left-color: var(--warning);
+    }
+
+    .netto-pos-card.is-individu {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      border-left-color: var(--danger);
+    }
+
+    .netto-pos-card.is-total {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-color: var(--primary-dark);
+      border-left-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .netto-pos-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #475569;
+    }
+
+    .netto-pos-card.is-total .netto-pos-label {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .netto-pos-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .netto-pos-card.is-subsidi .netto-pos-val {
+      color: #B45309;
+    }
+
+    .netto-pos-card.is-individu .netto-pos-val {
+      color: var(--danger);
+    }
+
+    .netto-pos-card.is-total .netto-pos-val {
+      color: #FFFFFF;
+    }
+
+    .netto-pos-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .netto-pos-card.is-total .netto-pos-sub {
+      color: #FDE68A;
+    }
+
+    /* Grafik Batang Harian SVG Luring */
+    .netto-chart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .netto-chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .netto-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .netto-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .netto-legend-dot.sw-gross { background: var(--primary); }
+    .netto-legend-dot.sw-netto { background: var(--success); }
+    .netto-legend-dot.sw-burden { background: var(--danger); }
+    .netto-legend-dot.sw-subsidi { background: var(--warning); }
+    .netto-legend-dot.sw-paid { background: var(--teal); }
+
+    .netto-chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F8FAFC;
+      padding: 8px 6px 4px;
+    }
+
+    .netto-chart-svg {
+      display: block;
+      height: auto;
+      min-height: 190px;
+      user-select: none;
+    }
+
+    .netto-bar-group {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .netto-bar-group .netto-bar-bg {
+      fill: transparent;
+      transition: fill 0.15s ease;
+    }
+
+    .netto-bar-group:hover .netto-bar-bg {
+      fill: rgba(0, 82, 155, 0.06);
+    }
+
+    .netto-bar-group.is-selected .netto-bar-bg {
+      fill: rgba(0, 82, 155, 0.12);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 2;
+    }
+
+    .netto-bar-group .netto-bar-rect {
+      transition: opacity 0.15s ease;
+    }
+
+    .netto-bar-group.is-selected .netto-bar-label {
+      fill: var(--primary);
+      font-weight: 800;
+    }
+
+    .netto-chart-detail {
+      margin-top: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .netto-chart-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .netto-chart-detail-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .netto-chart-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .netto-chart-detail-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .netto-detail-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .netto-detail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .netto-detail-val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .netto-detail-val.is-pos { color: var(--success); }
+    .netto-detail-val.is-neg { color: var(--danger); }
+    .netto-detail-val.is-warn { color: #B45309; }
+    .netto-detail-val.is-primary { color: var(--primary); }
+
+    /* Kartu Saldo Utang Berjalan per Anggota */
+    .netto-debt-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .netto-debt-card.has-debt {
+      border-color: #FECACA;
+      border-left-color: var(--danger);
+      background: #FFF5F5;
+    }
+
+    .netto-debt-card.is-settled {
+      border-left-color: var(--success);
+    }
+
+    .netto-debt-card.is-credit {
+      border-color: #99F6E4;
+      border-left-color: var(--teal);
+      background: #F0FDFA;
+    }
+
+    .netto-debt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .netto-debt-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .netto-debt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .netto-debt-metric {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 6px;
+      text-align: center;
+    }
+
+    .netto-debt-card.has-debt .netto-debt-metric {
+      background: #FFFFFF;
+      border-color: #FECACA;
+    }
+
+    .netto-debt-card.is-credit .netto-debt-metric {
+      background: #FFFFFF;
+      border-color: #99F6E4;
+    }
+
+    .netto-debt-metric.is-sisa-debt {
+      background: var(--danger-soft) !important;
+      border-color: #FCA5A5 !important;
+    }
+
+    .netto-debt-metric.is-sisa-lunas {
+      background: var(--success-soft) !important;
+      border-color: #A7F3D0 !important;
+    }
+
+    .netto-debt-metric.is-sisa-credit {
+      background: var(--teal-soft) !important;
+      border-color: #5EEAD4 !important;
+    }
+
+    .netto-debt-m-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    .netto-debt-m-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .netto-debt-metric.is-sisa-debt .netto-debt-m-val { color: var(--danger); }
+    .netto-debt-metric.is-sisa-lunas .netto-debt-m-val { color: var(--success); }
+    .netto-debt-metric.is-sisa-credit .netto-debt-m-val { color: var(--teal); }
+
+    @media (max-width: 390px) {
+      .netto-debt-m-val {
+        font-size: 11.5px;
+      }
+    }
+
+    .netto-debt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #E2E8F0;
+    }
+
+    .netto-debt-card.has-debt .netto-debt-foot {
+      border-top-color: #FECACA;
+    }
+
+    .netto-debt-card.is-credit .netto-debt-foot {
+      border-top-color: #99F6E4;
+    }
+
+    /* Badge & Aksen Transaksi Manual Netto */
+    .badge-potong-h1 {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #C7D2FE;
+    }
+
+    .badge-bayar-cash {
+      background: var(--success-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-bebaskan {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid #DDD6FE;
+    }
+
+    .badge-koreksi-tagihan {
+      background: var(--danger-soft);
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .badge-netto-debt {
+      background: var(--danger-soft);
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .badge-netto-lunas {
+      background: var(--success-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-netto-credit {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+    }
+
+    .entry-item.is-potong-h1 { border-left: 4px solid var(--indigo); }
+    .entry-item.is-bayar-cash { border-left: 4px solid var(--success); }
+    .entry-item.is-bebaskan { border-left: 4px solid var(--purple); }
+    .entry-item.is-koreksi-tagihan { border-left: 4px solid var(--danger); }
+
+    /* Catatan Ringkas & Modal Edit Netto */
+    .netto-inline-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .netto-modal-note {
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -1269,7 +1948,7 @@
           <div class="brand-title" id="headerTeamName">TEAM CIGALONTANG</div>
           <div class="brand-subtitle">
             <span>balé by BTN • Payment H+1</span>
-            <span class="version-pill">V1.3</span>
+            <span class="version-pill">V1.4</span>
           </div>
         </div>
       </div>
@@ -1292,8 +1971,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Tim</span>
         </button>
+        <button class="nav-btn" data-tab="netto" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          <span>Netto</span>
+        </button>
         <button class="nav-btn" data-tab="pengaturan" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Atur</span>
         </button>
       </nav>
@@ -1875,6 +2558,285 @@
       </div>
     </section>
 
+    <!-- ================= TAB 5: NETTO INTERNAL (KHUSUS TL) ================= -->
+    <section id="tab-netto" class="tab-panel">
+      <!-- Penanda Khusus Internal -->
+      <div class="section-kicker">
+        <span class="section-kicker-title">Rekonsiliasi &amp; Netto Internal Tim</span>
+        <span class="netto-private-pill">🔒 Internal • Tidak Masuk Tab Rekap / WA Vendor</span>
+      </div>
+
+      <!-- 1. Panel Pengaturan Skema Ganti Rugi & Subsidi (Buka-Tutup) -->
+      <div class="card netto-config-card" id="nettoConfigCard">
+        <button type="button" class="netto-config-toggle" id="btnToggleNettoConfig" aria-expanded="false">
+          <div class="netto-config-title-wrap">
+            <h2 class="card-title">Pengaturan Beban Reject &amp; Subsidi TL Utama</h2>
+            <div class="netto-config-meta" id="nettoConfigMeta">Ganti rugi Reject: Rp 25.000 • Subsidi TL Utama: Rp 10.000 • Beban anggota: Rp 15.000</div>
+          </div>
+          <svg class="netto-config-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="netto-config-body">
+          <div class="form-grid cols-3">
+            <div class="form-group">
+              <label for="cfgNettoPenalty">Ganti Rugi per Data Reject (Rp)</label>
+              <input type="number" id="cfgNettoPenalty" min="0" step="1000" value="25000">
+            </div>
+            <div class="form-group">
+              <label for="cfgNettoSubsidy">Subsidi TL Utama / Reject Anggota (Rp)</label>
+              <input type="number" id="cfgNettoSubsidy" min="0" step="1000" value="10000">
+            </div>
+            <div class="form-group">
+              <label for="cfgNettoEffectiveDate">Mulai Berlaku (Opsional)</label>
+              <input type="date" id="cfgNettoEffectiveDate">
+            </div>
+          </div>
+          <div class="netto-share-preview" id="nettoSharePreview">
+            Simulasi pembagian: Reject <strong>anggota lain</strong> (Rekan TL / SPG) ditanggung <strong>Rp 15.000</strong> individu + <strong>Rp 10.000</strong> subsidi TL Utama. Reject <strong>pribadi TL Utama</strong> ditanggung penuh <strong>Rp 25.000</strong>.
+          </div>
+          <div class="netto-inline-note">Kosongkan kolom Mulai Berlaku agar aturan menghitung seluruh riwayat Reject yang tersimpan. Isi tanggal jika aturan hanya berlaku sejak hari tertentu.</div>
+          <div class="btn-group mt-3">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveNettoConfig">Simpan Aturan Netto</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetNettoConfig">Reset ke Default (25rb / 10rb)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Filter Terpadu Periode & Anggota -->
+      <div class="card filter-unified-box">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Filter Pemantauan Netto</h2>
+            <p class="card-desc">Mengatur ringkasan periode, 2 pos beban TL, grafik batang harian, dan tabel rincian anggota.</p>
+          </div>
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="nettoFilterModeHarian">Harian</button>
+            <button type="button" class="seg-btn" id="nettoFilterModeRentang">Rentang</button>
+            <button type="button" class="seg-btn" id="nettoFilterModeBulanan">Bulan</button>
+            <button type="button" class="seg-btn" id="nettoFilterModeSemua">Semua</button>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="form-group" id="nettoFilterDailyControls">
+            <label for="nettoFilterDate">Pilih Tanggal</label>
+            <input type="date" id="nettoFilterDate">
+          </div>
+          <div class="form-group hidden" id="nettoFilterMonthControls">
+            <label for="nettoFilterMonth">Pilih Bulan</label>
+            <select id="nettoFilterMonth"></select>
+          </div>
+          <div class="form-group" id="nettoFilterMemberWrap">
+            <label for="nettoFilterMember">Filter Anggota</label>
+            <select id="nettoFilterMember"></select>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2 mt-2 hidden" id="nettoFilterRangeControls">
+          <div class="form-group">
+            <label for="nettoFilterStartDate">Dari Tanggal</label>
+            <input type="date" id="nettoFilterStartDate">
+          </div>
+          <div class="form-group">
+            <label for="nettoFilterEndDate">Sampai Tanggal</label>
+            <input type="date" id="nettoFilterEndDate">
+          </div>
+        </div>
+
+        <div class="text-muted mt-2">Periode aktif: <strong id="nettoFilterPeriodText" style="color:var(--text);">-</strong></div>
+      </div>
+
+      <!-- 3. Kartu Ringkasan Netto Periode Aktif -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Gross H+1 (Referensi)</div>
+          <div class="stat-value primary" id="nettoSumGross">Rp 0</div>
+          <div class="stat-sub" id="nettoSumGrossSub">0 data valid</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tagihan Reject Periode</div>
+          <div class="stat-value danger" id="nettoSumPenalty">Rp 0</div>
+          <div class="stat-sub" id="nettoSumPenaltySub">0 Reject • Ind: Rp 0 • Sub: Rp 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bayar / Potong / Bebaskan</div>
+          <div class="stat-value warning" id="nettoSumAdjustment">Rp 0</div>
+          <div class="stat-sub" id="nettoSumAdjustmentSub">Potong H+1: Rp 0 • Tunai: Rp 0</div>
+        </div>
+        <div class="stat-card highlight">
+          <div class="stat-label">Netto Bersih Periode</div>
+          <div class="stat-value" id="nettoSumNet">Rp 0</div>
+          <div class="stat-sub" id="nettoSumNetSub">Gross dikurangi potongan &amp; beban</div>
+        </div>
+      </div>
+
+      <!-- 4. Ringkasan 2 Pos Beban TL Utama -->
+      <div class="section-kicker">
+        <span class="section-kicker-title">Ringkasan Beban TL Utama (2 Pos)</span>
+      </div>
+      <div class="netto-pos-grid">
+        <div class="netto-pos-card is-subsidi">
+          <div class="netto-pos-label">Pos 1 • Subsidi Reject Tim</div>
+          <div class="netto-pos-val" id="nettoPosSubsidi">Rp 0</div>
+          <div class="netto-pos-sub" id="nettoPosSubsidiSub">0 Reject anggota × Rp 10.000</div>
+        </div>
+        <div class="netto-pos-card is-individu">
+          <div class="netto-pos-label">Pos 2 • Reject Pribadi TL Utama</div>
+          <div class="netto-pos-val" id="nettoPosIndividu">Rp 0</div>
+          <div class="netto-pos-sub" id="nettoPosIndividuSub">0 Reject pribadi × Rp 25.000</div>
+        </div>
+        <div class="netto-pos-card is-total">
+          <div class="netto-pos-label">Total Beban TL Utama</div>
+          <div class="netto-pos-val" id="nettoPosTotal">Rp 0</div>
+          <div class="netto-pos-sub" id="nettoPosTotalSub">Gabungan Pos Subsidi + Pos Pribadi</div>
+        </div>
+      </div>
+
+      <!-- 5. Grafik Batang Harian SVG Luring -->
+      <div class="card">
+        <div class="netto-chart-toolbar">
+          <div>
+            <h3 class="card-title">Grafik Harian Netto (Offline SVG)</h3>
+            <p class="card-desc">Ketuk batang tanggal untuk melihat rincian nominal hari tersebut.</p>
+          </div>
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="nettoChartModeCashflow">Gross vs Netto</button>
+            <button type="button" class="seg-btn" id="nettoChartModeBurden">Beban &amp; Bayar</button>
+          </div>
+        </div>
+
+        <div class="netto-chart-legend" id="nettoChartLegend">
+          <span class="netto-legend-item"><span class="netto-legend-dot sw-gross"></span>Gross H+1</span>
+          <span class="netto-legend-item"><span class="netto-legend-dot sw-netto"></span>Netto Bersih</span>
+          <span class="netto-legend-item"><span class="netto-legend-dot sw-burden"></span>Tagihan Reject</span>
+          <span class="netto-legend-item"><span class="netto-legend-dot sw-subsidi"></span>Subsidi TL</span>
+          <span class="netto-legend-item"><span class="netto-legend-dot sw-paid"></span>Bayar / Potong</span>
+        </div>
+
+        <div class="netto-chart-scroll" id="nettoChartContainer">
+          <div class="empty-state">Belum ada data pada periode ini untuk ditampilkan di grafik.</div>
+        </div>
+
+        <div class="netto-chart-detail hidden" id="nettoChartDetail">
+          <div class="netto-chart-detail-head">
+            <div class="netto-chart-detail-title" id="nettoChartDetailTitle">-</div>
+            <button type="button" class="btn btn-xs btn-outline" id="btnCloseNettoChartDetail">Tutup</button>
+          </div>
+          <div class="netto-chart-detail-grid" id="nettoChartDetailGrid"></div>
+        </div>
+      </div>
+
+      <!-- 6. Daftar Saldo Utang Berjalan per Anggota (Kumulatif) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Saldo Utang Berjalan per Anggota</h3>
+            <p class="card-desc">Dihitung kumulatif seluruh riwayat agar sisa utang lintas hari tidak terlewat.</p>
+          </div>
+          <div class="btn-group">
+            <span class="badge badge-netto-debt" id="nettoDebtTotalBadge">Total Utang: Rp 0</span>
+            <select id="nettoDebtFilter" style="width:auto;min-width:145px;">
+              <option value="ALL">Semua Anggota</option>
+              <option value="HAS_DEBT">Hanya Punya Utang</option>
+              <option value="SETTLED">Lunas / Kredit</option>
+            </select>
+          </div>
+        </div>
+        <div id="nettoDebtList"></div>
+      </div>
+
+      <!-- 7. Form Catat Transaksi Manual Netto -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Catat Transaksi Manual Netto</h3>
+            <p class="card-desc">Gunakan untuk potong H+1, bayar tunai, pembebasan/diskon, atau koreksi tambah tagihan.</p>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label for="nettoLogDate">Tanggal Transaksi</label>
+            <input type="date" id="nettoLogDate">
+          </div>
+          <div class="form-group">
+            <label for="nettoLogMember">Nama Anggota</label>
+            <select id="nettoLogMember"></select>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2 mt-2">
+          <div class="form-group">
+            <label for="nettoLogType">Jenis Transaksi</label>
+            <select id="nettoLogType">
+              <option value="POTONG_H1">Potong H+1 (Kurangi Utang)</option>
+              <option value="BAYAR_CASH">Bayar Tunai (Kurangi Utang)</option>
+              <option value="BEBASKAN">Bebaskan / Diskon (Kurangi Utang)</option>
+              <option value="KOREKSI_TAGIHAN">Koreksi Tagihan (Tambah Utang)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nettoLogAmount">Nominal (Rp)</label>
+            <input type="number" id="nettoLogAmount" min="1" step="500" placeholder="Contoh: 15000">
+          </div>
+        </div>
+
+        <div class="form-group mt-2">
+          <label for="nettoLogNote">Catatan Rincian</label>
+          <input type="text" id="nettoLogNote" placeholder="Contoh: potong payment H+1 tanggal 22 Des / lunas cash">
+        </div>
+        <div class="netto-inline-note" id="nettoLogTypeHint">Potong H+1 akan mengurangi saldo utang berjalan dan dicatat terpisah dari laporan resmi vendor.</div>
+
+        <div class="btn-group mt-3">
+          <button type="button" class="btn btn-primary" id="btnSaveNettoLog">Simpan Transaksi Netto</button>
+          <button type="button" class="btn btn-outline" id="btnResetNettoLog">Bersihkan Form</button>
+        </div>
+      </div>
+
+      <!-- 8. Tabel Rincian Netto per Anggota (Periode Aktif) -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Rincian Netto Per Anggota (Periode Aktif)</h3>
+          <span class="text-muted">Kolom Sisa Utang tetap menampilkan saldo berjalan kumulatif.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama &amp; Peran</th>
+                <th class="text-center">Reject</th>
+                <th class="text-right">Gross H+1</th>
+                <th class="text-right">Tagihan / Beban</th>
+                <th class="text-right">Potong H+1</th>
+                <th class="text-right">Bayar / Bebas</th>
+                <th class="text-right">Netto Periode</th>
+                <th class="text-right">Sisa Utang</th>
+              </tr>
+            </thead>
+            <tbody id="nettoTableBody"></tbody>
+            <tfoot id="nettoTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 9. Riwayat Transaksi Manual (nettoLogs) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Riwayat Transaksi Manual Netto</h3>
+            <p class="card-desc">Ketuk Edit atau Hapus untuk menyesuaikan catatan manual. Tagihan Reject otomatis mengikuti data di tab Input.</p>
+          </div>
+          <select id="nettoLogFilterType" style="width:auto;min-width:170px;">
+            <option value="ALL">Semua Transaksi</option>
+            <option value="POTONG_H1">Potong H+1</option>
+            <option value="BAYAR_CASH">Bayar Tunai</option>
+            <option value="BEBASKAN">Bebaskan / Diskon</option>
+            <option value="KOREKSI_TAGIHAN">Koreksi Tagihan</option>
+          </select>
+        </div>
+        <div id="nettoLogList"></div>
+      </div>
+    </section>
+
     <!-- ================= TAB 5: PENGATURAN & BACKUP ================= -->
     <section id="tab-pengaturan" class="tab-panel">
       <div class="card">
@@ -2125,6 +3087,52 @@
     </div>
   </div>
 
+  <!-- Modal 4: Edit Transaksi Manual Netto -->
+  <div class="modal-backdrop" id="editNettoModal" role="dialog" aria-modal="true" aria-labelledby="editNettoModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editNettoModalTitle">Edit Transaksi Manual Netto</h3>
+        <button type="button" class="btn btn-xs btn-outline" id="btnCloseEditNetto">Tutup</button>
+      </div>
+      <div class="netto-modal-note">Perubahan hanya memengaruhi catatan internal Netto &amp; saldo utang berjalan. Data tab Rekap, laporan vendor WA, dan stok Gift tetap utuh.</div>
+      <div id="enError" class="alert alert-danger hidden"></div>
+      <input type="hidden" id="enId">
+      <div class="form-grid cols-2">
+        <div class="form-group">
+          <label for="enDate">Tanggal Transaksi</label>
+          <input type="date" id="enDate">
+        </div>
+        <div class="form-group">
+          <label for="enMember">Nama Anggota</label>
+          <select id="enMember"></select>
+        </div>
+      </div>
+      <div class="form-grid cols-2 mt-2">
+        <div class="form-group">
+          <label for="enType">Jenis Transaksi</label>
+          <select id="enType">
+            <option value="POTONG_H1">Potong H+1 (Kurangi Utang)</option>
+            <option value="BAYAR_CASH">Bayar Tunai (Kurangi Utang)</option>
+            <option value="BEBASKAN">Bebaskan / Diskon (Kurangi Utang)</option>
+            <option value="KOREKSI_TAGIHAN">Koreksi Tagihan (Tambah Utang)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="enAmount">Nominal (Rp)</label>
+          <input type="number" id="enAmount" min="1" step="500">
+        </div>
+      </div>
+      <div class="form-group mt-2">
+        <label for="enNote">Catatan Rincian</label>
+        <input type="text" id="enNote" placeholder="Contoh: koreksi nominal potongan / pelunasan cash">
+      </div>
+      <div class="btn-group mt-3">
+        <button type="button" class="btn btn-primary" id="btnSaveEditNetto">Simpan Perubahan</button>
+        <button type="button" class="btn btn-outline" id="btnCancelEditNetto">Batal</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastContainer"></div>
 
   <script>
@@ -2132,7 +3140,7 @@
       'use strict';
       // ---------- Constants & State ----------
       const STORAGE_KEY = 'btn_cigalontang_v1';
-      const APP_VERSION = '1.3';
+      const APP_VERSION = '1.4';
       const MAX_STORAGE_BYTES = 5 * 1024 * 1024;
       const HISTORY_INITIAL_LIMIT = 14;
       const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -2157,13 +3165,50 @@
         ]
       };
 
+      const DEFAULT_NETTO_CONFIG = {
+        penaltyPerReject: 25000,
+        subsidyPerMemberReject: 10000,
+        effectiveDate: ''
+      };
+
+      const NETTO_LOG_TYPES = {
+        POTONG_H1: {
+          label: 'Potong H+1',
+          badgeClass: 'badge-potong-h1',
+          cardClass: 'is-potong-h1',
+          sign: -1,
+          hint: 'Potong H+1 akan mengurangi saldo utang berjalan dan dicatat terpisah dari laporan resmi vendor.'
+        },
+        BAYAR_CASH: {
+          label: 'Bayar Tunai',
+          badgeClass: 'badge-bayar-cash',
+          cardClass: 'is-bayar-cash',
+          sign: -1,
+          hint: 'Bayar Tunai mengurangi saldo utang berjalan tanpa memotong payment H+1.'
+        },
+        BEBASKAN: {
+          label: 'Bebaskan / Diskon',
+          badgeClass: 'badge-bebaskan',
+          cardClass: 'is-bebaskan',
+          sign: -1,
+          hint: 'Bebaskan / Diskon meringankan atau menghapus sebagian/seluruh tagihan Reject anggota.'
+        },
+        KOREKSI_TAGIHAN: {
+          label: 'Koreksi Tagihan',
+          badgeClass: 'badge-koreksi-tagihan',
+          cardClass: 'is-koreksi-tagihan',
+          sign: 1,
+          hint: 'Koreksi Tagihan menambah saldo utang anggota secara manual (di luar hitungan Reject otomatis).'
+        }
+      };
+
       const ROLE_LABELS = {
         TL_UTAMA: 'TL Utama',
         SUB_TL: 'Rekan TL',
         SPG: 'SPG/SPB'
       };
 
-      let migrationMeta = { kcpMigrated: 0, giftMigrated: 0, giftDateMigrated: 0, needsSave: false };
+      let migrationMeta = { kcpMigrated: 0, giftMigrated: 0, giftDateMigrated: 0, nettoMigrated: false, nettoLogsFixed: 0, needsSave: false };
       let appData = loadData();
       let previewItems = [];
       let rekapMode = 'HARIAN'; // HARIAN | RENTANG
@@ -2171,6 +3216,10 @@
       let giftFilterMode = 'HARIAN'; // HARIAN | RENTANG | SEMUA
       let historyShowAll = false;
       let expandedHistoryDates = new Set();
+      let nettoFilterMode = 'HARIAN'; // HARIAN | RENTANG | BULANAN | SEMUA
+      let nettoChartMode = 'CASHFLOW'; // CASHFLOW | BURDEN
+      let nettoSelectedChartDate = '';
+      let nettoConfigOpen = false;
 
       // ---------- Utility ----------
       function clone(obj) {
@@ -2461,15 +3510,116 @@
         return { normalized, giftDateMigrated, needsSave };
       }
 
+      function migrateNettoConfig(rawConfig) {
+        if (!rawConfig || typeof rawConfig !== 'object' || Array.isArray(rawConfig)) {
+          return { normalized: clone(DEFAULT_NETTO_CONFIG), migrated: true, needsSave: true };
+        }
+        let needsSave = false;
+
+        const hasPenalty = rawConfig.penaltyPerReject !== undefined && rawConfig.penaltyPerReject !== null && rawConfig.penaltyPerReject !== '' && Number.isFinite(Number(rawConfig.penaltyPerReject));
+        const penaltyPerReject = hasPenalty
+          ? Math.max(0, Math.round(Number(rawConfig.penaltyPerReject)))
+          : DEFAULT_NETTO_CONFIG.penaltyPerReject;
+        if (!hasPenalty || rawConfig.penaltyPerReject !== penaltyPerReject) needsSave = true;
+
+        const hasSubsidy = rawConfig.subsidyPerMemberReject !== undefined && rawConfig.subsidyPerMemberReject !== null && rawConfig.subsidyPerMemberReject !== '' && Number.isFinite(Number(rawConfig.subsidyPerMemberReject));
+        let subsidyPerMemberReject = hasSubsidy
+          ? Math.max(0, Math.round(Number(rawConfig.subsidyPerMemberReject)))
+          : DEFAULT_NETTO_CONFIG.subsidyPerMemberReject;
+        if (!hasSubsidy || rawConfig.subsidyPerMemberReject !== subsidyPerMemberReject) needsSave = true;
+
+        if (subsidyPerMemberReject > penaltyPerReject) {
+          subsidyPerMemberReject = penaltyPerReject;
+          needsSave = true;
+        }
+
+        let effectiveDate = '';
+        if (rawConfig.effectiveDate === undefined || rawConfig.effectiveDate === null) {
+          effectiveDate = '';
+          needsSave = true;
+        } else if (rawConfig.effectiveDate === '' || isValidDateStr(rawConfig.effectiveDate)) {
+          effectiveDate = rawConfig.effectiveDate;
+        } else {
+          effectiveDate = '';
+          needsSave = true;
+        }
+
+        return {
+          normalized: { penaltyPerReject, subsidyPerMemberReject, effectiveDate },
+          migrated: false,
+          needsSave
+        };
+      }
+
+      function migrateNettoLogs(rawLogs) {
+        if (!Array.isArray(rawLogs)) {
+          return { normalized: [], fixedCount: 0, needsSave: true };
+        }
+        let fixedCount = 0;
+        let needsSave = false;
+        const fallbackToday = getTodayLocal();
+        const normalized = [];
+
+        for (const n of rawLogs) {
+          if (!n || typeof n !== 'object' || !NETTO_LOG_TYPES[n.type]) {
+            fixedCount++;
+            needsSave = true;
+            continue;
+          }
+          const amount = Math.round(Number(n.amount) || 0);
+          if (amount <= 0) {
+            fixedCount++;
+            needsSave = true;
+            continue;
+          }
+
+          let tanggal = n.tanggal;
+          if (!isValidDateStr(tanggal)) {
+            tanggal = fallbackToday;
+            fixedCount++;
+            needsSave = true;
+          }
+
+          let id = typeof n.id === 'string' ? n.id.trim() : '';
+          if (!id) {
+            id = genId('net');
+            fixedCount++;
+            needsSave = true;
+          }
+
+          const memberId = String(n.memberId || '').trim();
+          const note = String(n.note || '').trim();
+          const rawCreated = Number(n.createdAt);
+          const createdAt = Number.isFinite(rawCreated) && rawCreated > 0 ? rawCreated : Date.now();
+          if (n.amount !== amount || n.note !== note || n.memberId !== memberId || n.createdAt !== createdAt) {
+            needsSave = true;
+          }
+
+          normalized.push({
+            id,
+            tanggal,
+            memberId,
+            type: n.type,
+            amount,
+            note,
+            createdAt
+          });
+        }
+
+        return { normalized, fixedCount, needsSave };
+      }
+
       function getDefaultData() {
         return {
           version: APP_VERSION,
           config: clone(DEFAULT_CONFIG),
+          nettoConfig: clone(DEFAULT_NETTO_CONFIG),
           members: [
             { id: 'm_tl_utama', nama: 'TL Utama (Saya)', peran: 'TL_UTAMA', atasanId: '' }
           ],
           entries: [],
-          giftLogs: []
+          giftLogs: [],
+          nettoLogs: []
         };
       }
 
@@ -2480,12 +3630,16 @@
           const parsed = JSON.parse(raw);
           const migE = migrateEntries(parsed.entries);
           const migG = migrateGiftLogs(parsed.giftLogs);
+          const migNC = migrateNettoConfig(parsed.nettoConfig);
+          const migNL = migrateNettoLogs(parsed.nettoLogs);
           const versionMismatch = parsed.version !== APP_VERSION;
           migrationMeta = {
             kcpMigrated: migE.kcpMigrated,
             giftMigrated: migE.giftMigrated,
             giftDateMigrated: migE.giftDateMigrated + migG.giftDateMigrated,
-            needsSave: migE.needsSave || migG.needsSave || versionMismatch
+            nettoMigrated: migNC.migrated,
+            nettoLogsFixed: migNL.fixedCount,
+            needsSave: migE.needsSave || migG.needsSave || migNC.needsSave || migNL.needsSave || versionMismatch
           };
           return {
             version: APP_VERSION,
@@ -2495,9 +3649,11 @@
               spgTiers: parsed.config && Array.isArray(parsed.config.spgTiers) && parsed.config.spgTiers.length ? sortTiers(parsed.config.spgTiers) : clone(DEFAULT_CONFIG.spgTiers),
               leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
             },
+            nettoConfig: migNC.normalized,
             members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : clone(getDefaultData().members),
             entries: migE.normalized,
-            giftLogs: migG.normalized
+            giftLogs: migG.normalized,
+            nettoLogs: migNL.normalized
           };
         } catch (_) {
           return getDefaultData();
@@ -3132,6 +4288,590 @@
           daysDesc: [...filteredDaysAsc].reverse()
         };
       }
+
+      // ---------- Calculation Engine (Netto Internal V1.4 — Opsi A) ----------
+      function getNettoConfigNormalized() {
+        const raw = (appData && appData.nettoConfig) || DEFAULT_NETTO_CONFIG;
+        const penaltyPerReject = Number.isFinite(Number(raw.penaltyPerReject))
+          ? Math.max(0, Math.round(Number(raw.penaltyPerReject)))
+          : DEFAULT_NETTO_CONFIG.penaltyPerReject;
+        let subsidyPerMemberReject = Number.isFinite(Number(raw.subsidyPerMemberReject))
+          ? Math.max(0, Math.round(Number(raw.subsidyPerMemberReject)))
+          : DEFAULT_NETTO_CONFIG.subsidyPerMemberReject;
+        if (subsidyPerMemberReject > penaltyPerReject) {
+          subsidyPerMemberReject = penaltyPerReject;
+        }
+        const effectiveDate = isValidDateStr(raw.effectiveDate) ? raw.effectiveDate : '';
+        const memberShare = Math.max(0, penaltyPerReject - subsidyPerMemberReject);
+        return {
+          penaltyPerReject,
+          subsidyPerMemberReject,
+          memberShare,
+          effectiveDate
+        };
+      }
+
+      function isDateUnderNettoRule(dateStr, cfg) {
+        const rule = cfg || getNettoConfigNormalized();
+        if (!isValidDateStr(dateStr)) return false;
+        if (!rule.effectiveDate) return true;
+        return dateStr >= rule.effectiveDate;
+      }
+
+      function getPrimaryTlMember() {
+        return appData.members.find(m => m.peran === 'TL_UTAMA') || null;
+      }
+
+      function getNettoMemberMeta(memberId) {
+        const id = String(memberId || '').trim();
+        const found = id ? getMemberById(id) : null;
+        if (found) {
+          return {
+            id: found.id,
+            nama: found.nama,
+            peran: found.peran,
+            isDeleted: false
+          };
+        }
+        return {
+          id: id || '__terhapus__',
+          nama: 'Anggota Terhapus',
+          peran: 'SPG',
+          isDeleted: true
+        };
+      }
+
+      function formatMonthLabelID(monthKey) {
+        if (typeof monthKey !== 'string' || !/^\d{4}-\d{2}$/.test(monthKey)) {
+          return monthKey || '-';
+        }
+        const parts = monthKey.split('-').map(Number);
+        const mIdx = parts[1] - 1;
+        if (mIdx < 0 || mIdx > 11) return monthKey;
+        return MONTH_NAMES[mIdx] + ' ' + parts[0];
+      }
+
+      function getMonthDateBounds(monthKey) {
+        const fallback = getTodayLocal().slice(0, 7);
+        const key = (typeof monthKey === 'string' && /^\d{4}-\d{2}$/.test(monthKey)) ? monthKey : fallback;
+        const parts = key.split('-').map(Number);
+        const lastDay = new Date(parts[0], parts[1], 0).getDate();
+        return {
+          monthKey: key,
+          startDate: key + '-01',
+          endDate: key + '-' + String(lastDay).padStart(2, '0'),
+          label: formatMonthLabelID(key)
+        };
+      }
+
+      function getAvailableNettoMonths() {
+        const monthSet = new Set();
+        monthSet.add(getTodayLocal().slice(0, 7));
+
+        for (const e of appData.entries) {
+          if (isValidDateStr(e.tanggal)) monthSet.add(e.tanggal.slice(0, 7));
+        }
+        for (const log of appData.nettoLogs) {
+          if (isValidDateStr(log.tanggal)) monthSet.add(log.tanggal.slice(0, 7));
+        }
+        const selEl = document.getElementById('nettoFilterMonth');
+        if (selEl && /^\d{4}-\d{2}$/.test(selEl.value)) {
+          monthSet.add(selEl.value);
+        }
+
+        return Array.from(monthSet)
+          .sort((a, b) => b.localeCompare(a))
+          .map(key => ({ key, label: formatMonthLabelID(key) }));
+      }
+
+      function getNettoFilterBounds() {
+        const today = getTodayLocal();
+        const mode = nettoFilterMode || 'HARIAN';
+        const dateEl = document.getElementById('nettoFilterDate');
+        const monthEl = document.getElementById('nettoFilterMonth');
+        const startEl = document.getElementById('nettoFilterStartDate');
+        const endEl = document.getElementById('nettoFilterEndDate');
+        const memEl = document.getElementById('nettoFilterMember');
+
+        const rawMember = memEl && memEl.value ? memEl.value : 'ALL';
+        const memberFilter = (rawMember === 'ALL' || getMemberById(rawMember)) ? rawMember : 'ALL';
+
+        if (mode === 'HARIAN') {
+          const target = (dateEl && isValidDateStr(dateEl.value)) ? dateEl.value : today;
+          return {
+            mode,
+            dateStr: target,
+            monthKey: target.slice(0, 7),
+            startDate: target,
+            endDate: target,
+            memberFilter,
+            periodLabel: formatTanggalID(target, false)
+          };
+        }
+
+        if (mode === 'RENTANG') {
+          const rawS = (startEl && isValidDateStr(startEl.value)) ? startEl.value : today;
+          const rawE = (endEl && isValidDateStr(endEl.value)) ? endEl.value : today;
+          const startDate = rawS <= rawE ? rawS : rawE;
+          const endDate = rawS <= rawE ? rawE : rawS;
+          return {
+            mode,
+            dateStr: endDate,
+            monthKey: endDate.slice(0, 7),
+            startDate,
+            endDate,
+            memberFilter,
+            periodLabel: formatTanggalID(startDate, true) + ' s.d. ' + formatTanggalID(endDate, true)
+          };
+        }
+
+        if (mode === 'BULANAN') {
+          const bounds = getMonthDateBounds(monthEl ? monthEl.value : today.slice(0, 7));
+          return {
+            mode,
+            dateStr: bounds.endDate,
+            monthKey: bounds.monthKey,
+            startDate: bounds.startDate,
+            endDate: bounds.endDate,
+            memberFilter,
+            periodLabel: 'Bulan ' + bounds.label
+          };
+        }
+
+        // Mode SEMUA
+        let minDate = '';
+        let maxDate = '';
+        const touch = d => {
+          if (!isValidDateStr(d)) return;
+          if (!minDate || d < minDate) minDate = d;
+          if (!maxDate || d > maxDate) maxDate = d;
+        };
+        for (const e of appData.entries) touch(e.tanggal);
+        for (const log of appData.nettoLogs) touch(log.tanggal);
+
+        const periodLabel = (minDate && maxDate)
+          ? 'Semua Riwayat (' + formatTanggalID(minDate, true) + ' – ' + formatTanggalID(maxDate, true) + ')'
+          : 'Semua Riwayat (belum ada transaksi)';
+
+        return {
+          mode: 'SEMUA',
+          dateStr: maxDate || today,
+          monthKey: (maxDate || today).slice(0, 7),
+          startDate: minDate,
+          endDate: maxDate,
+          memberFilter,
+          periodLabel
+        };
+      }
+
+      function createEmptyNettoMemberAcc(meta) {
+        return {
+          member: meta,
+          validCount: 0,
+          gross: 0,
+          rejectRawCount: 0,
+          rejectCount: 0,
+          rejectIndividuCost: 0,
+          subsidiDiterima: 0,
+          subsidiTimDitanggung: 0,
+          koreksiTagihan: 0,
+          potongH1: 0,
+          bayarCash: 0,
+          bebaskan: 0,
+          pelunasanTotal: 0,
+          tagihanUtang: 0,
+          bebanPeriode: 0,
+          nettoPeriode: 0,
+          sisaUtang: 0
+        };
+      }
+
+      function computeNettoOverallBalances() {
+        const cfg = getNettoConfigNormalized();
+        const primaryTl = getPrimaryTlMember();
+        const primaryTlId = primaryTl ? primaryTl.id : '';
+        const map = {};
+
+        function ensureBucket(memberId) {
+          const meta = getNettoMemberMeta(memberId);
+          if (!map[meta.id]) {
+            map[meta.id] = createEmptyNettoMemberAcc(meta);
+          }
+          return map[meta.id];
+        }
+
+        for (const m of appData.members) {
+          ensureBucket(m.id);
+        }
+
+        let totalTeamSubsidi = 0;
+        let totalTeamMemberReject = 0;
+        let totalTlReject = 0;
+        let totalTlRejectCost = 0;
+        let totalRejectAll = 0;
+
+        for (const e of appData.entries) {
+          if (isEntryValid(e)) continue;
+          const b = ensureBucket(e.memberId);
+          b.rejectRawCount += 1;
+
+          if (!isDateUnderNettoRule(e.tanggal, cfg)) continue;
+
+          b.rejectCount += 1;
+          totalRejectAll += 1;
+
+          if (b.member.peran === 'TL_UTAMA') {
+            b.rejectIndividuCost += cfg.penaltyPerReject;
+            totalTlReject += 1;
+            totalTlRejectCost += cfg.penaltyPerReject;
+          } else {
+            b.rejectIndividuCost += cfg.memberShare;
+            b.subsidiDiterima += cfg.subsidyPerMemberReject;
+            totalTeamMemberReject += 1;
+            totalTeamSubsidi += cfg.subsidyPerMemberReject;
+          }
+        }
+
+        if (primaryTlId && map[primaryTlId]) {
+          map[primaryTlId].subsidiTimDitanggung = totalTeamSubsidi;
+        }
+
+        for (const log of appData.nettoLogs) {
+          if (!NETTO_LOG_TYPES[log.type]) continue;
+          const amt = Math.round(Number(log.amount) || 0);
+          if (amt <= 0) continue;
+          const b = ensureBucket(log.memberId);
+
+          if (log.type === 'POTONG_H1') b.potongH1 += amt;
+          else if (log.type === 'BAYAR_CASH') b.bayarCash += amt;
+          else if (log.type === 'BEBASKAN') b.bebaskan += amt;
+          else if (log.type === 'KOREKSI_TAGIHAN') b.koreksiTagihan += amt;
+        }
+
+        let totalSisaUtangPositif = 0;
+        let totalKreditAbs = 0;
+        let netSaldoUtang = 0;
+        let debtorCount = 0;
+
+        const roleOrder = { TL_UTAMA: 1, SUB_TL: 2, SPG: 3 };
+        const list = Object.values(map).map(b => {
+          b.tagihanUtang = b.rejectIndividuCost + b.koreksiTagihan;
+          b.pelunasanTotal = b.potongH1 + b.bayarCash + b.bebaskan;
+          b.sisaUtang = b.tagihanUtang - b.pelunasanTotal;
+
+          netSaldoUtang += b.sisaUtang;
+          if (b.sisaUtang > 0) {
+            totalSisaUtangPositif += b.sisaUtang;
+            debtorCount += 1;
+          } else if (b.sisaUtang < 0) {
+            totalKreditAbs += Math.abs(b.sisaUtang);
+          }
+          return b;
+        });
+
+        list.sort((a, b) => {
+          const debtDiff = (b.sisaUtang > 0 ? 1 : 0) - (a.sisaUtang > 0 ? 1 : 0);
+          if (debtDiff !== 0) return debtDiff;
+          if (b.sisaUtang !== a.sisaUtang) return b.sisaUtang - a.sisaUtang;
+          const ro = (roleOrder[a.member.peran] || 9) - (roleOrder[b.member.peran] || 9);
+          if (ro !== 0) return ro;
+          return a.member.nama.localeCompare(b.member.nama);
+        });
+
+        return {
+          cfg,
+          byMemberId: map,
+          list,
+          summary: {
+            totalSisaUtangPositif,
+            totalKreditAbs,
+            netSaldoUtang,
+            debtorCount,
+            totalRejectAll,
+            totalTeamMemberReject,
+            totalTeamSubsidi,
+            totalTlReject,
+            totalTlRejectCost,
+            totalBebanTl: totalTeamSubsidi + totalTlRejectCost
+          }
+        };
+      }
+
+      function computeNettoPeriodData(filterBounds) {
+        const bounds = filterBounds || getNettoFilterBounds();
+        const cfg = getNettoConfigNormalized();
+        const primaryTl = getPrimaryTlMember();
+        const primaryTlId = primaryTl ? primaryTl.id : '';
+        const overall = computeNettoOverallBalances();
+        const memberFilter = bounds.memberFilter || 'ALL';
+        const isAllMembers = memberFilter === 'ALL';
+
+        const isDateInBounds = dStr => {
+          if (!isValidDateStr(dStr)) return false;
+          if (bounds.mode === 'SEMUA') return true;
+          return dStr >= bounds.startDate && dStr <= bounds.endDate;
+        };
+
+        // Kumpulkan seluruh tanggal aktif pada periode ini
+        const activeDateSet = new Set();
+        const entriesByDate = {};
+        const logsByDate = {};
+
+        for (const e of appData.entries) {
+          if (!isDateInBounds(e.tanggal)) continue;
+          activeDateSet.add(e.tanggal);
+          if (!entriesByDate[e.tanggal]) entriesByDate[e.tanggal] = [];
+          entriesByDate[e.tanggal].push(e);
+        }
+
+        for (const log of appData.nettoLogs) {
+          if (!NETTO_LOG_TYPES[log.type] || !isDateInBounds(log.tanggal)) continue;
+          const amt = Math.round(Number(log.amount) || 0);
+          if (amt <= 0) continue;
+          activeDateSet.add(log.tanggal);
+          if (!logsByDate[log.tanggal]) logsByDate[log.tanggal] = [];
+          logsByDate[log.tanggal].push(log);
+        }
+
+        const activeDates = Array.from(activeDateSet).sort((a, b) => a.localeCompare(b));
+        const memberMap = {};
+
+        function ensureMember(memberId) {
+          const meta = getNettoMemberMeta(memberId);
+          if (!memberMap[meta.id]) {
+            const acc = createEmptyNettoMemberAcc(meta);
+            acc.sisaUtang = overall.byMemberId[meta.id] ? overall.byMemberId[meta.id].sisaUtang : 0;
+            memberMap[meta.id] = acc;
+          }
+          return memberMap[meta.id];
+        }
+
+        for (const m of appData.members) {
+          if (isAllMembers || m.id === memberFilter) {
+            ensureMember(m.id);
+          }
+        }
+        if (!isAllMembers) {
+          ensureMember(memberFilter);
+        }
+
+        const dailySeries = [];
+        const posTl = {
+          subsidiRejectCount: 0,
+          posSubsidi: 0,
+          tlRejectCount: 0,
+          posIndividu: 0,
+          totalBebanTl: 0
+        };
+        const summary = {
+          gross: 0,
+          validCount: 0,
+          rejectRawCount: 0,
+          rejectCount: 0,
+          totalIndCost: 0,
+          totalSubsidi: 0,
+          totalPenalty: 0,
+          potongH1: 0,
+          bayarCash: 0,
+          bebaskan: 0,
+          pelunasan: 0,
+          koreksiTagihan: 0,
+          totalBebanAll: 0,
+          netto: 0,
+          sisaUtangTotal: 0
+        };
+
+        for (const dStr of activeDates) {
+          const ruleActive = isDateUnderNettoRule(dStr, cfg);
+          const dayStats = computeDayStats(dStr);
+          const dEntries = entriesByDate[dStr] || [];
+          const dLogs = logsByDate[dStr] || [];
+
+          const dayBucket = {
+            dateStr: dStr,
+            labelShort: formatTanggalID(dStr, true),
+            ruleActive,
+            gross: 0,
+            validCount: 0,
+            rejectRawCount: 0,
+            rejectCount: 0,
+            individuCost: 0,
+            subsidiTl: 0,
+            tlRejectCost: 0,
+            tlTotalBeban: 0,
+            tagihanReject: 0,
+            potongH1: 0,
+            bayarCash: 0,
+            bebaskan: 0,
+            pelunasan: 0,
+            koreksiTagihan: 0,
+            netto: 0
+          };
+
+          let hasSelectedActivity = isAllMembers;
+          let dayTlSubs = 0;
+          let dayTlSubsCount = 0;
+          let dayTlOwnReject = 0;
+          let dayTlOwnRejectCost = 0;
+
+          // 1. Gross & Valid dari mesin Rekap H+1 (full team agar tier bonus akurat)
+          for (const r of dayStats.rows) {
+            if (!isAllMembers && r.member.id !== memberFilter) continue;
+            const acc = ensureMember(r.member.id);
+            acc.validCount += r.personalValid;
+            acc.gross += r.totalBayar;
+            dayBucket.validCount += r.personalValid;
+            dayBucket.gross += r.totalBayar;
+            if (r.personalValid > 0 || r.totalBayar > 0) hasSelectedActivity = true;
+          }
+
+          // 2. Reject otomatis dari tab Input
+          for (const e of dEntries) {
+            if (isEntryValid(e)) continue;
+            const meta = getNettoMemberMeta(e.memberId);
+            const matchesFilter = isAllMembers || meta.id === memberFilter;
+
+            if (meta.peran === 'TL_UTAMA') {
+              if (ruleActive && (isAllMembers || meta.id === memberFilter)) {
+                dayTlOwnReject += 1;
+                dayTlOwnRejectCost += cfg.penaltyPerReject;
+              }
+            } else if (ruleActive) {
+              const includeInTlPos = isAllMembers || memberFilter === primaryTlId || meta.id === memberFilter;
+              if (includeInTlPos) {
+                dayTlSubsCount += 1;
+                dayTlSubs += cfg.subsidyPerMemberReject;
+              }
+              if (isAllMembers || memberFilter === primaryTlId) {
+                hasSelectedActivity = true;
+              }
+            }
+
+            if (!matchesFilter) continue;
+
+            const acc = ensureMember(meta.id);
+            acc.rejectRawCount += 1;
+            dayBucket.rejectRawCount += 1;
+            hasSelectedActivity = true;
+
+            if (!ruleActive) continue;
+
+            acc.rejectCount += 1;
+            dayBucket.rejectCount += 1;
+
+            if (meta.peran === 'TL_UTAMA') {
+              acc.rejectIndividuCost += cfg.penaltyPerReject;
+              dayBucket.individuCost += cfg.penaltyPerReject;
+            } else {
+              acc.rejectIndividuCost += cfg.memberShare;
+              acc.subsidiDiterima += cfg.subsidyPerMemberReject;
+              dayBucket.individuCost += cfg.memberShare;
+            }
+          }
+
+          // Alokasikan subsidi tim (Pos 1) hanya ke TL Utama agar tidak ganda
+          if (dayTlSubs > 0) {
+            if (isAllMembers) {
+              if (primaryTlId) {
+                ensureMember(primaryTlId).subsidiTimDitanggung += dayTlSubs;
+              }
+              dayBucket.subsidiTl = dayTlSubs;
+            } else if (memberFilter === primaryTlId) {
+              ensureMember(primaryTlId).subsidiTimDitanggung += dayTlSubs;
+              dayBucket.subsidiTl = dayTlSubs;
+            } else {
+              dayBucket.subsidiTl = dayTlSubs;
+            }
+          }
+
+          dayBucket.tlRejectCost = dayTlOwnRejectCost;
+          dayBucket.tlTotalBeban = dayTlSubs + dayTlOwnRejectCost;
+
+          posTl.subsidiRejectCount += dayTlSubsCount;
+          posTl.posSubsidi += dayTlSubs;
+          posTl.tlRejectCount += dayTlOwnReject;
+          posTl.posIndividu += dayTlOwnRejectCost;
+          posTl.totalBebanTl += dayTlSubs + dayTlOwnRejectCost;
+
+          // 3. Transaksi manual nettoLogs
+          for (const log of dLogs) {
+            const meta = getNettoMemberMeta(log.memberId);
+            if (!isAllMembers && meta.id !== memberFilter) continue;
+            const amt = Math.round(Number(log.amount) || 0);
+            if (amt <= 0) continue;
+
+            const acc = ensureMember(meta.id);
+            hasSelectedActivity = true;
+
+            if (log.type === 'POTONG_H1') {
+              acc.potongH1 += amt;
+              dayBucket.potongH1 += amt;
+            } else if (log.type === 'BAYAR_CASH') {
+              acc.bayarCash += amt;
+              dayBucket.bayarCash += amt;
+            } else if (log.type === 'BEBASKAN') {
+              acc.bebaskan += amt;
+              dayBucket.bebaskan += amt;
+            } else if (log.type === 'KOREKSI_TAGIHAN') {
+              acc.koreksiTagihan += amt;
+              dayBucket.koreksiTagihan += amt;
+            }
+          }
+
+          dayBucket.pelunasan = dayBucket.potongH1 + dayBucket.bayarCash + dayBucket.bebaskan;
+
+          const includeSubsidiInNetto = isAllMembers || memberFilter === primaryTlId;
+          dayBucket.tagihanReject = dayBucket.individuCost + (includeSubsidiInNetto ? dayBucket.subsidiTl : 0);
+          dayBucket.netto = dayBucket.gross - dayBucket.tagihanReject - dayBucket.koreksiTagihan;
+
+          summary.gross += dayBucket.gross;
+          summary.validCount += dayBucket.validCount;
+          summary.rejectRawCount += dayBucket.rejectRawCount;
+          summary.rejectCount += dayBucket.rejectCount;
+          summary.totalIndCost += dayBucket.individuCost;
+          summary.totalSubsidi += dayBucket.subsidiTl;
+          summary.totalPenalty += dayBucket.tagihanReject;
+          summary.potongH1 += dayBucket.potongH1;
+          summary.bayarCash += dayBucket.bayarCash;
+          summary.bebaskan += dayBucket.bebaskan;
+          summary.pelunasan += dayBucket.pelunasan;
+          summary.koreksiTagihan += dayBucket.koreksiTagihan;
+          summary.totalBebanAll += dayBucket.tagihanReject + dayBucket.koreksiTagihan;
+          summary.netto += dayBucket.netto;
+
+          if (hasSelectedActivity) {
+            dailySeries.push(dayBucket);
+          }
+        }
+
+        const roleOrder = { TL_UTAMA: 1, SUB_TL: 2, SPG: 3 };
+        const rows = Object.values(memberMap).map(acc => {
+          acc.pelunasanTotal = acc.potongH1 + acc.bayarCash + acc.bebaskan;
+          acc.bebanPeriode = acc.rejectIndividuCost + acc.subsidiTimDitanggung + acc.koreksiTagihan;
+          acc.nettoPeriode = acc.gross - acc.bebanPeriode;
+          summary.sisaUtangTotal += acc.sisaUtang;
+          return acc;
+        });
+
+        rows.sort((a, b) => {
+          const ro = (roleOrder[a.member.peran] || 9) - (roleOrder[b.member.peran] || 9);
+          if (ro !== 0) return ro;
+          if (b.bebanPeriode !== a.bebanPeriode) return b.bebanPeriode - a.bebanPeriode;
+          return a.member.nama.localeCompare(b.member.nama);
+        });
+
+        return {
+          cfg,
+          bounds,
+          primaryTlId,
+          overall,
+          rows,
+          dailySeries,
+          posTl,
+          summary
+        };
+      }
+
       // ---------- Active Period Helpers ----------
       function getActiveRekapContext() {
         const today = getTodayLocal();
@@ -3337,10 +5077,16 @@
         const inputSel = document.getElementById('inputMember');
         const filterSel = document.getElementById('filterMember');
         const eeSel = document.getElementById('eeMember');
+        const nettoFilterSel = document.getElementById('nettoFilterMember');
+        const nettoLogSel = document.getElementById('nettoLogMember');
+        const enSel = document.getElementById('enMember');
 
         const curInput = inputSel ? inputSel.value : '';
         const curFilter = filterSel ? filterSel.value : 'ALL';
         const curEe = eeSel ? eeSel.value : '';
+        const curNettoFilter = nettoFilterSel && nettoFilterSel.value ? nettoFilterSel.value : 'ALL';
+        const curNettoLog = nettoLogSel ? nettoLogSel.value : '';
+        const curEn = enSel ? enSel.value : '';
 
         const roleOrder = { TL_UTAMA: 1, SUB_TL: 2, SPG: 3 };
         const sortedMembers = [...appData.members].sort((a, b) => {
@@ -3376,6 +5122,31 @@
           eeSel.innerHTML = memberOptionsHtml;
           if (curEe && getMemberById(curEe)) {
             eeSel.value = curEe;
+          }
+        }
+
+        if (nettoFilterSel) {
+          nettoFilterSel.innerHTML = '<option value="ALL">Semua Anggota</option>' + memberOptionsHtml;
+          if (curNettoFilter === 'ALL' || getMemberById(curNettoFilter)) {
+            nettoFilterSel.value = curNettoFilter;
+          } else {
+            nettoFilterSel.value = 'ALL';
+          }
+        }
+
+        if (nettoLogSel) {
+          nettoLogSel.innerHTML = memberOptionsHtml;
+          if (curNettoLog && getMemberById(curNettoLog)) {
+            nettoLogSel.value = curNettoLog;
+          } else if (sortedMembers.length) {
+            nettoLogSel.value = sortedMembers[0].id;
+          }
+        }
+
+        if (enSel) {
+          enSel.innerHTML = memberOptionsHtml;
+          if (curEn && getMemberById(curEn)) {
+            enSel.value = curEn;
           }
         }
       }
@@ -4223,7 +5994,886 @@
         renderGiftTab();
         renderMemberTree();
         renderConfigForm();
+
+      renderNettoTab();
       }
+
+      // ---------- Netto Internal V1.4 Render Engine ----------
+      function getNettoUiState() {
+        if (!window.__nettoUiState) {
+          window.__nettoUiState = {
+            chartMode: 'CASHFLOW',
+            selectedDate: ''
+          };
+        }
+        return window.__nettoUiState;
+      }
+
+      function nettoFormatRp(num) {
+        const n = Math.round(Number(num) || 0);
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.abs(n);
+        return sign + 'Rp ' + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function nettoFormatCompactRp(num) {
+        const n = Math.round(Number(num) || 0);
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.abs(n);
+        if (abs === 0) return '0';
+        if (abs >= 1000000) {
+          const val = (abs / 1000000).toFixed(abs % 1000000 === 0 ? 0 : 1).replace('.', ',');
+          return sign + val + 'jt';
+        }
+        if (abs >= 1000) {
+          const val = (abs / 1000).toFixed(abs % 1000 === 0 ? 0 : 1).replace('.', ',');
+          return sign + val + 'rb';
+        }
+        return sign + String(abs);
+      }
+
+      function nettoEscHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function nettoGetRoleInfo(peran) {
+        if (peran === 'TL_UTAMA') {
+          return { label: 'TL Utama', bg: 'rgba(37,99,235,0.12)', color: '#1d4ed8' };
+        }
+        if (peran === 'SUB_TL') {
+          return { label: 'Rekan TL', bg: 'rgba(13,148,136,0.12)', color: '#0f766e' };
+        }
+        return { label: 'SPG', bg: 'rgba(100,116,139,0.14)', color: '#334155' };
+      }
+
+      function nettoGetLogTypeMeta(type) {
+        if (type === 'POTONG_H1') {
+          return {
+            label: 'Potong H+1',
+            isAdd: false,
+            bg: 'rgba(217,119,6,0.14)',
+            color: '#b45309',
+            hint: 'Potong H+1 akan mengurangi saldo utang berjalan dan dicatat terpisah dari laporan resmi vendor.'
+          };
+        }
+        if (type === 'BAYAR_CASH') {
+          return {
+            label: 'Bayar Tunai',
+            isAdd: false,
+            bg: 'rgba(13,148,136,0.14)',
+            color: '#0f766e',
+            hint: 'Bayar Tunai mencatat setoran cash anggota untuk mengurangi saldo utang berjalan.'
+          };
+        }
+        if (type === 'BEBASKAN') {
+          return {
+            label: 'Bebaskan / Diskon',
+            isAdd: false,
+            bg: 'rgba(22,163,74,0.14)',
+            color: '#15803d',
+            hint: 'Bebaskan / Diskon menghapus sebagian atau seluruh saldo utang berjalan tanpa arus kas masuk.'
+          };
+        }
+        return {
+          label: 'Koreksi Tagihan',
+          isAdd: true,
+          bg: 'rgba(220,38,38,0.13)',
+          color: '#b91c1c',
+          hint: 'Koreksi Tagihan menambahkan beban utang manual (misalnya selisih atau penyesuaian khusus).'
+        };
+      }
+
+      function nettoGetSortedMembers() {
+        const roleOrder = { TL_UTAMA: 1, SUB_TL: 2, SPG: 3 };
+        return [...(appData.members || [])].sort((a, b) => {
+          const ro = (roleOrder[a.peran] || 9) - (roleOrder[b.peran] || 9);
+          if (ro !== 0) return ro;
+          return String(a.nama || '').localeCompare(String(b.nama || ''));
+        });
+      }
+
+      function syncNettoFilterInputs() {
+        const today = getTodayLocal();
+
+        const dateEl = document.getElementById('nettoFilterDate');
+        if (dateEl && !isValidDateStr(dateEl.value)) dateEl.value = today;
+
+        const startEl = document.getElementById('nettoFilterStartDate');
+        const endEl = document.getElementById('nettoFilterEndDate');
+        if (startEl && !isValidDateStr(startEl.value)) startEl.value = today;
+        if (endEl && !isValidDateStr(endEl.value)) endEl.value = today;
+
+        const logDateEl = document.getElementById('nettoLogDate');
+        if (logDateEl && !isValidDateStr(logDateEl.value)) logDateEl.value = today;
+
+        const monthEl = document.getElementById('nettoFilterMonth');
+        if (monthEl) {
+          const prevMonth = monthEl.value;
+          const months = getAvailableNettoMonths();
+          const currentMonth = today.slice(0, 7);
+          monthEl.innerHTML = months
+            .map(m => '<option value="' + nettoEscHtml(m.key) + '">' + nettoEscHtml(m.label) + '</option>')
+            .join('');
+          if (prevMonth && months.some(m => m.key === prevMonth)) {
+            monthEl.value = prevMonth;
+          } else if (months.some(m => m.key === currentMonth)) {
+            monthEl.value = currentMonth;
+          } else if (months.length > 0) {
+            monthEl.value = months[0].key;
+          }
+        }
+
+        const members = nettoGetSortedMembers();
+
+        const memFilterEl = document.getElementById('nettoFilterMember');
+        if (memFilterEl) {
+          const prevMember = memFilterEl.value || 'ALL';
+          const opts = ['<option value="ALL">Semua Anggota</option>'];
+          for (const m of members) {
+            const ri = nettoGetRoleInfo(m.peran);
+            opts.push(
+              '<option value="' + nettoEscHtml(m.id) + '">' +
+              nettoEscHtml(m.nama) + ' (' + nettoEscHtml(ri.label) + ')' +
+              '</option>'
+            );
+          }
+          memFilterEl.innerHTML = opts.join('');
+          memFilterEl.value = (prevMember === 'ALL' || members.some(m => m.id === prevMember))
+            ? prevMember
+            : 'ALL';
+        }
+
+        const logMemEl = document.getElementById('nettoLogMember');
+        if (logMemEl) {
+          const prevLogMember = logMemEl.value;
+          if (members.length === 0) {
+            logMemEl.innerHTML = '<option value="">Belum ada anggota</option>';
+          } else {
+            logMemEl.innerHTML = members
+              .map(m => {
+                const ri = nettoGetRoleInfo(m.peran);
+                return '<option value="' + nettoEscHtml(m.id) + '">' +
+                  nettoEscHtml(m.nama) + ' (' + nettoEscHtml(ri.label) + ')' +
+                  '</option>';
+              })
+              .join('');
+            if (prevLogMember && members.some(m => m.id === prevLogMember)) {
+              logMemEl.value = prevLogMember;
+            }
+          }
+        }
+
+        const logTypeEl = document.getElementById('nettoLogType');
+        const logHintEl = document.getElementById('nettoLogTypeHint');
+        if (logTypeEl && logHintEl) {
+          logHintEl.textContent = nettoGetLogTypeMeta(logTypeEl.value).hint;
+        }
+      }
+
+      function renderNettoConfigPanel(cfg) {
+        const metaEl = document.getElementById('nettoConfigMeta');
+        if (metaEl) {
+          const effText = cfg.effectiveDate
+            ? ' • Berlaku sejak: ' + formatTanggalID(cfg.effectiveDate, true)
+            : ' • Berlaku: Semua riwayat';
+          metaEl.textContent =
+            'Ganti rugi Reject: ' + nettoFormatRp(cfg.penaltyPerReject) +
+            ' • Subsidi TL Utama: ' + nettoFormatRp(cfg.subsidyPerMemberReject) +
+            ' • Beban anggota: ' + nettoFormatRp(cfg.memberShare) +
+            effText;
+        }
+
+        const penInput = document.getElementById('cfgNettoPenalty');
+        if (penInput && document.activeElement !== penInput) {
+          penInput.value = String(cfg.penaltyPerReject);
+        }
+        const subInput = document.getElementById('cfgNettoSubsidy');
+        if (subInput && document.activeElement !== subInput) {
+          subInput.value = String(cfg.subsidyPerMemberReject);
+        }
+        const effInput = document.getElementById('cfgNettoEffectiveDate');
+        if (effInput && document.activeElement !== effInput) {
+          effInput.value = cfg.effectiveDate || '';
+        }
+
+        const previewEl = document.getElementById('nettoSharePreview');
+        if (previewEl) {
+          const effNote = cfg.effectiveDate
+            ? ' Berlaku mulai <strong>' + nettoEscHtml(formatTanggalID(cfg.effectiveDate, false)) + '</strong>.'
+            : ' Berlaku untuk <strong>seluruh riwayat Reject</strong>.';
+          previewEl.innerHTML =
+            'Simulasi pembagian: Reject <strong>anggota lain</strong> (Rekan TL / SPG) ditanggung ' +
+            '<strong>' + nettoEscHtml(nettoFormatRp(cfg.memberShare)) + '</strong> individu + ' +
+            '<strong>' + nettoEscHtml(nettoFormatRp(cfg.subsidyPerMemberReject)) + '</strong> subsidi TL Utama. ' +
+            'Reject <strong>pribadi TL Utama</strong> ditanggung penuh ' +
+            '<strong>' + nettoEscHtml(nettoFormatRp(cfg.penaltyPerReject)) + '</strong>.' + effNote;
+        }
+      }
+
+      function renderNettoFilterStatus(bounds) {
+        const mode = bounds.mode || 'HARIAN';
+        const btnMap = {
+          HARIAN: 'nettoFilterModeHarian',
+          RENTANG: 'nettoFilterModeRentang',
+          BULANAN: 'nettoFilterModeBulanan',
+          SEMUA: 'nettoFilterModeSemua'
+        };
+        Object.keys(btnMap).forEach(k => {
+          const el = document.getElementById(btnMap[k]);
+          if (el) el.classList.toggle('active', mode === k);
+        });
+
+        const dailyWrap = document.getElementById('nettoFilterDailyControls');
+        const monthWrap = document.getElementById('nettoFilterMonthControls');
+        const rangeWrap = document.getElementById('nettoFilterRangeControls');
+        if (dailyWrap) dailyWrap.classList.toggle('hidden', mode !== 'HARIAN');
+        if (monthWrap) monthWrap.classList.toggle('hidden', mode !== 'BULANAN');
+        if (rangeWrap) rangeWrap.classList.toggle('hidden', mode !== 'RENTANG');
+
+        const periodTextEl = document.getElementById('nettoFilterPeriodText');
+        if (periodTextEl) {
+          let memberSuffix = '';
+          if (bounds.memberFilter && bounds.memberFilter !== 'ALL') {
+            const m = getMemberById(bounds.memberFilter);
+            memberSuffix = ' • ' + (m ? m.nama : 'Anggota Terhapus');
+          } else {
+            memberSuffix = ' • Semua Anggota';
+          }
+          periodTextEl.textContent = bounds.periodLabel + memberSuffix;
+        }
+      }
+
+      function renderNettoSummaryCards(data) {
+        const s = data.summary;
+
+        const grossEl = document.getElementById('nettoSumGross');
+        const grossSubEl = document.getElementById('nettoSumGrossSub');
+        if (grossEl) grossEl.textContent = nettoFormatRp(s.gross);
+        if (grossSubEl) grossSubEl.textContent = s.validCount + ' data valid (referensi H+1)';
+
+        const penEl = document.getElementById('nettoSumPenalty');
+        const penSubEl = document.getElementById('nettoSumPenaltySub');
+        if (penEl) penEl.textContent = nettoFormatRp(s.totalBebanAll);
+        if (penSubEl) {
+          const excluded = Math.max(0, s.rejectRawCount - s.rejectCount);
+          const parts = [
+            s.rejectCount + ' Reject',
+            'Ind: ' + nettoFormatRp(s.totalIndCost),
+            'Sub: ' + nettoFormatRp(s.totalSubsidi)
+          ];
+          if (s.koreksiTagihan > 0) parts.push('Koreksi: ' + nettoFormatRp(s.koreksiTagihan));
+          if (excluded > 0) parts.push(excluded + ' sebelum tgl berlaku');
+          penSubEl.textContent = parts.join(' • ');
+        }
+
+        const adjEl = document.getElementById('nettoSumAdjustment');
+        const adjSubEl = document.getElementById('nettoSumAdjustmentSub');
+        if (adjEl) adjEl.textContent = nettoFormatRp(s.pelunasan);
+        if (adjSubEl) {
+          const parts = [
+            'Potong H+1: ' + nettoFormatRp(s.potongH1),
+            'Tunai: ' + nettoFormatRp(s.bayarCash)
+          ];
+          if (s.bebaskan > 0) parts.push('Bebas: ' + nettoFormatRp(s.bebaskan));
+          adjSubEl.textContent = parts.join(' • ');
+        }
+
+        const netEl = document.getElementById('nettoSumNet');
+        const netSubEl = document.getElementById('nettoSumNetSub');
+        if (netEl) netEl.textContent = nettoFormatRp(s.netto);
+        if (netSubEl) {
+          netSubEl.textContent = s.koreksiTagihan > 0
+            ? 'Gross − beban Reject & koreksi (pelunasan kurangi utang)'
+            : 'Gross − beban Reject (pelunasan kurangi utang)';
+        }
+      }
+
+      function renderNettoPosCards(data) {
+        const cfg = data.cfg;
+        const pos = data.posTl;
+        const primaryTl = data.primaryTlId ? getMemberById(data.primaryTlId) : null;
+        const isFilteredNonTl = data.bounds.memberFilter !== 'ALL' && data.bounds.memberFilter !== data.primaryTlId;
+
+        const subEl = document.getElementById('nettoPosSubsidi');
+        const subDescEl = document.getElementById('nettoPosSubsidiSub');
+        if (subEl) subEl.textContent = nettoFormatRp(pos.posSubsidi);
+        if (subDescEl) {
+          subDescEl.textContent =
+            pos.subsidiRejectCount + ' Reject anggota × ' + nettoFormatRp(cfg.subsidyPerMemberReject) +
+            (isFilteredNonTl ? ' (disubsidi TL Utama)' : '');
+        }
+
+        const indEl = document.getElementById('nettoPosIndividu');
+        const indDescEl = document.getElementById('nettoPosIndividuSub');
+        if (indEl) indEl.textContent = nettoFormatRp(pos.posIndividu);
+        if (indDescEl) {
+          indDescEl.textContent = pos.tlRejectCount + ' Reject pribadi × ' + nettoFormatRp(cfg.penaltyPerReject);
+        }
+
+        const totEl = document.getElementById('nettoPosTotal');
+        const totDescEl = document.getElementById('nettoPosTotalSub');
+        if (totEl) totEl.textContent = nettoFormatRp(pos.totalBebanTl);
+        if (totDescEl) {
+          if (!primaryTl) {
+            totDescEl.textContent = 'Belum ada anggota berperan TL Utama';
+          } else if (isFilteredNonTl) {
+            totDescEl.textContent = 'Porsi subsidi ' + primaryTl.nama + ' dari filter anggota ini';
+          } else {
+            totDescEl.textContent = 'Ditanggung ' + primaryTl.nama + ' (Rekan TL tidak subsidi)';
+          }
+        }
+      }
+
+      function nettoComputeNiceStep(maxAbs) {
+        if (maxAbs <= 0) return 5000;
+        const raw = maxAbs / 4;
+        const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+        const norm = raw / mag;
+        if (norm <= 1) return 1 * mag;
+        if (norm <= 2) return 2 * mag;
+        if (norm <= 2.5) return 2.5 * mag;
+        if (norm <= 5) return 5 * mag;
+        return 10 * mag;
+      }
+
+      function renderNettoChartDetail() {
+        const ui = getNettoUiState();
+        const detailEl = document.getElementById('nettoChartDetail');
+        const titleEl = document.getElementById('nettoChartDetailTitle');
+        const gridEl = document.getElementById('nettoChartDetailGrid');
+        if (!detailEl || !titleEl || !gridEl) return;
+
+        const series = Array.isArray(window.__lastNettoChartSeries) ? window.__lastNettoChartSeries : [];
+        const meta = window.__lastNettoChartMeta || {};
+        const d = ui.selectedDate ? series.find(item => item.dateStr === ui.selectedDate) : null;
+
+        if (!d) {
+          detailEl.classList.add('hidden');
+          return;
+        }
+
+        const ruleBadge = d.ruleActive ? '' : ' • Sebelum tanggal berlaku';
+        titleEl.textContent = formatTanggalID(d.dateStr, false) + ruleBadge;
+
+        const isAllOrTl = meta.memberFilter === 'ALL' || meta.memberFilter === meta.primaryTlId;
+        const rows = [
+          { label: 'Gross H+1 (' + d.validCount + ' valid)', value: nettoFormatRp(d.gross), color: '#2563eb' },
+          {
+            label: 'Netto Bersih',
+            value: nettoFormatRp(d.netto),
+            color: d.netto < 0 ? '#dc2626' : '#16a34a'
+          },
+          {
+            label: 'Tagihan Reject (' + d.rejectCount + ' Reject)',
+            value: nettoFormatRp(d.tagihanReject),
+            color: '#dc2626'
+          },
+          {
+            label: 'Beban Individu / Koreksi',
+            value: nettoFormatRp(d.individuCost) + (d.koreksiTagihan > 0 ? ' + ' + nettoFormatRp(d.koreksiTagihan) : ''),
+            color: '#b91c1c'
+          },
+          {
+            label: isAllOrTl ? 'Pos 1 • Subsidi TL Utama' : 'Subsidi TL (diterima)',
+            value: nettoFormatRp(d.subsidiTl),
+            color: '#d97706'
+          },
+          {
+            label: 'Pelunasan (kurangi utang)',
+            value: nettoFormatRp(d.pelunasan),
+            color: '#0f766e'
+          }
+        ];
+
+        const cellStyle = 'padding:8px 10px;border-radius:10px;border:1px solid var(--border,#e2e8f0);background:var(--surface,#ffffff);';
+        gridEl.innerHTML = rows.map(r => (
+          '<div style="' + cellStyle + '">' +
+            '<div style="font-size:11px;color:var(--muted,#64748b);margin-bottom:2px;">' + nettoEscHtml(r.label) + '</div>' +
+            '<div style="font-size:13px;font-weight:700;color:' + r.color + ';">' + nettoEscHtml(r.value) + '</div>' +
+          '</div>'
+        )).join('');
+
+        detailEl.classList.remove('hidden');
+      }
+
+      function renderNettoChart(data) {
+        const ui = getNettoUiState();
+        const mode = ui.chartMode === 'BURDEN' ? 'BURDEN' : 'CASHFLOW';
+
+        const btnCash = document.getElementById('nettoChartModeCashflow');
+        const btnBurd = document.getElementById('nettoChartModeBurden');
+        if (btnCash) btnCash.classList.toggle('active', mode === 'CASHFLOW');
+        if (btnBurd) btnBurd.classList.toggle('active', mode === 'BURDEN');
+
+        const legendEl = document.getElementById('nettoChartLegend');
+        if (legendEl) {
+          if (mode === 'CASHFLOW') {
+            legendEl.innerHTML =
+              '<span class="netto-legend-item"><span class="netto-legend-dot sw-gross"></span>Gross H+1</span>' +
+              '<span class="netto-legend-item"><span class="netto-legend-dot sw-netto"></span>Netto Bersih (negatif merah)</span>';
+          } else {
+            legendEl.innerHTML =
+              '<span class="netto-legend-item"><span class="netto-legend-dot sw-burden"></span>Tagihan Reject &amp; Koreksi</span>' +
+              '<span class="netto-legend-item"><span class="netto-legend-dot sw-subsidi"></span>Subsidi TL</span>' +
+              '<span class="netto-legend-item"><span class="netto-legend-dot sw-paid"></span>Bayar / Potong / Bebas</span>';
+          }
+        }
+
+        const container = document.getElementById('nettoChartContainer');
+        if (!container) return;
+
+        const series = data.dailySeries || [];
+        window.__lastNettoChartSeries = series;
+        window.__lastNettoChartMeta = {
+          cfg: data.cfg,
+          primaryTlId: data.primaryTlId,
+          memberFilter: data.bounds.memberFilter
+        };
+
+        if (ui.selectedDate && !series.some(item => item.dateStr === ui.selectedDate)) {
+          ui.selectedDate = '';
+        }
+
+        if (series.length === 0) {
+          container.innerHTML = '<div class="empty-state">Belum ada data pada periode ini untuk ditampilkan di grafik.</div>';
+          renderNettoChartDetail();
+          return;
+        }
+
+        let maxVal = 0;
+        let minVal = 0;
+        for (const d of series) {
+          const vals = mode === 'CASHFLOW'
+            ? [d.gross, d.netto]
+            : [d.tagihanReject + d.koreksiTagihan, d.subsidiTl, d.pelunasan];
+          for (const v of vals) {
+            if (v > maxVal) maxVal = v;
+            if (v < minVal) minVal = v;
+          }
+        }
+
+        if (maxVal === 0 && minVal === 0) maxVal = 25000;
+        const maxAbs = Math.max(Math.abs(maxVal), Math.abs(minVal));
+        const step = nettoComputeNiceStep(maxAbs);
+        const topVal = maxVal > 0 ? Math.ceil(maxVal / step) * step : 0;
+        const botVal = minVal < 0 ? Math.floor(minVal / step) * step : 0;
+        const span = Math.max(step, topVal - botVal);
+
+        const padL = 52;
+        const padR = 16;
+        const padT = 18;
+        const padB = 34;
+        const chartH = 190;
+        const svgH = padT + chartH + padB;
+        const groupW = mode === 'CASHFLOW' ? 76 : 86;
+        const minW = Math.max(320, padL + padR + series.length * groupW);
+        const innerW = minW - padL - padR;
+        const actualGroupW = series.length > 0 ? innerW / series.length : groupW;
+        const yOf = val => padT + ((topVal - val) / span) * chartH;
+        const zeroY = yOf(0);
+
+        const svgParts = [];
+        svgParts.push(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + minW + ' ' + svgH + '" ' +
+          'style="display:block;width:' + minW + 'px;min-width:100%;height:' + svgH + 'px;" role="img" aria-label="Grafik batang harian Netto">'
+        );
+
+        // Garis kisi sumbu Y
+        const numTicksTop = Math.round(topVal / step);
+        const numTicksBot = Math.round(Math.abs(botVal) / step);
+        for (let t = -numTicksBot; t <= numTicksTop; t++) {
+          const v = t * step;
+          const y = yOf(v);
+          const isZero = v === 0;
+          svgParts.push(
+            '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (minW - padR) + '" y2="' + y.toFixed(1) + '" ' +
+            'stroke="' + (isZero ? '#64748b' : '#e2e8f0') + '" stroke-width="' + (isZero ? '1.3' : '1') + '" ' +
+            (isZero ? '' : 'stroke-dasharray="3,3"') + ' />'
+          );
+          svgParts.push(
+            '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" ' +
+            'fill="#64748b" font-size="10" font-family="system-ui,-apple-system,sans-serif">' +
+            nettoEscHtml(nettoFormatCompactRp(v)) + '</text>'
+          );
+        }
+
+        // Batang tiap tanggal
+        series.forEach((d, idx) => {
+          const gx = padL + idx * actualGroupW;
+          const cx = gx + actualGroupW / 2;
+          const isSel = ui.selectedDate === d.dateStr;
+
+          const bars = mode === 'CASHFLOW'
+            ? [
+                { val: d.gross, color: '#2563eb', name: 'Gross H+1' },
+                { val: d.netto, color: d.netto < 0 ? '#dc2626' : '#16a34a', name: 'Netto Bersih' }
+              ]
+            : [
+                { val: d.tagihanReject + d.koreksiTagihan, color: '#dc2626', name: 'Tagihan Reject' },
+                { val: d.subsidiTl, color: '#f59e0b', name: 'Subsidi TL' },
+                { val: d.pelunasan, color: '#0d9488', name: 'Bayar / Potong' }
+              ];
+
+          const barGap = mode === 'CASHFLOW' ? 4 : 3;
+          const maxBarW = mode === 'CASHFLOW' ? 22 : 17;
+          const availW = Math.max(18, actualGroupW - 14);
+          const barW = Math.min(maxBarW, Math.max(7, (availW - barGap * (bars.length - 1)) / bars.length));
+          const totalBarsW = barW * bars.length + barGap * (bars.length - 1);
+          const startBarX = cx - totalBarsW / 2;
+
+          const tooltipText =
+            formatTanggalID(d.dateStr, true) + ' | ' +
+            bars.map(b => b.name + ': ' + nettoFormatRp(b.val)).join(' | ');
+
+          svgParts.push(
+            '<g class="netto-chart-bar-group" data-chart-date="' + nettoEscHtml(d.dateStr) + '" ' +
+            'tabindex="0" role="button" aria-label="' + nettoEscHtml(tooltipText) + '" style="cursor:pointer;">'
+          );
+          svgParts.push('<title>' + nettoEscHtml(tooltipText) + '</title>');
+
+          if (isSel) {
+            svgParts.push(
+              '<rect x="' + (gx + 3).toFixed(1) + '" y="' + (padT - 4) + '" ' +
+              'width="' + Math.max(10, actualGroupW - 6).toFixed(1) + '" height="' + (chartH + 8) + '" ' +
+              'rx="8" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2" />'
+            );
+          }
+
+          // Area sentuh penuh kolom tanggal
+          svgParts.push(
+            '<rect x="' + gx.toFixed(1) + '" y="' + padT + '" width="' + actualGroupW.toFixed(1) + '" ' +
+            'height="' + (chartH + padB) + '" fill="transparent" />'
+          );
+
+          bars.forEach((b, bIdx) => {
+            const bx = startBarX + bIdx * (barW + barGap);
+            const rawY = yOf(b.val);
+            if (b.val === 0) {
+              svgParts.push(
+                '<rect x="' + bx.toFixed(1) + '" y="' + (zeroY - 1).toFixed(1) + '" ' +
+                'width="' + barW.toFixed(1) + '" height="1.5" rx="0.75" fill="' + b.color + '" opacity="0.28" />'
+              );
+            } else if (b.val > 0) {
+              const h = Math.max(2, zeroY - rawY);
+              const by = zeroY - h;
+              svgParts.push(
+                '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" ' +
+                'width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + b.color + '" />'
+              );
+            } else {
+              const h = Math.max(2, rawY - zeroY);
+              svgParts.push(
+                '<rect x="' + bx.toFixed(1) + '" y="' + zeroY.toFixed(1) + '" ' +
+                'width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + b.color + '" />'
+              );
+            }
+          });
+
+          const shortLabel = d.dateStr.slice(8, 10) + '/' + d.dateStr.slice(5, 7);
+          svgParts.push(
+            '<text x="' + cx.toFixed(1) + '" y="' + (padT + chartH + 17) + '" text-anchor="middle" ' +
+            'fill="' + (isSel ? '#1d4ed8' : '#475569') + '" font-weight="' + (isSel ? '700' : '500') + '" ' +
+            'font-size="10.5" font-family="system-ui,-apple-system,sans-serif">' +
+            nettoEscHtml(shortLabel) + '</text>'
+          );
+
+          svgParts.push('</g>');
+        });
+
+        svgParts.push('</svg>');
+        container.innerHTML = svgParts.join('');
+
+        // Pasang event klik & keyboard pada batang grafik yang baru dirender
+        container.querySelectorAll('.netto-chart-bar-group').forEach(node => {
+          const selectDate = () => {
+            const picked = node.getAttribute('data-chart-date') || '';
+            const cur = getNettoUiState();
+            cur.selectedDate = (cur.selectedDate === picked) ? '' : picked;
+            renderNettoChart(data);
+          };
+          node.addEventListener('click', selectDate);
+          node.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectDate();
+            }
+          });
+        });
+
+        renderNettoChartDetail();
+      }
+
+      function renderNettoDebtList(data) {
+        const overall = data.overall;
+        const badgeEl = document.getElementById('nettoDebtTotalBadge');
+        if (badgeEl) {
+          badgeEl.textContent = 'Total Utang: ' + nettoFormatRp(overall.summary.totalSisaUtangPositif);
+        }
+
+        const listEl = document.getElementById('nettoDebtList');
+        if (!listEl) return;
+
+        const filterEl = document.getElementById('nettoDebtFilter');
+        const mode = filterEl ? filterEl.value : 'ALL';
+
+        const filtered = overall.list.filter(item => {
+          if (item.member.isDeleted && item.tagihanUtang === 0 && item.pelunasanTotal === 0 && item.sisaUtang === 0) {
+            return false;
+          }
+          if (mode === 'HAS_DEBT') return item.sisaUtang > 0;
+          if (mode === 'SETTLED') return item.sisaUtang <= 0;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const emptyMsg = mode === 'HAS_DEBT'
+            ? 'Tidak ada anggota dengan saldo utang berjalan saat ini.'
+            : 'Belum ada data saldo anggota yang sesuai filter.';
+          listEl.innerHTML = '<div class="empty-state">' + emptyMsg + '</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(item => {
+          const ri = nettoGetRoleInfo(item.member.peran);
+          const isDebt = item.sisaUtang > 0;
+          const isCredit = item.sisaUtang < 0;
+          const badgeText = isDebt
+            ? 'Utang ' + nettoFormatRp(item.sisaUtang)
+            : (isCredit ? 'Kredit ' + nettoFormatRp(Math.abs(item.sisaUtang)) : 'Lunas');
+          const badgeStyle = isDebt
+            ? 'background:rgba(220,38,38,0.12);color:#b91c1c;'
+            : (isCredit ? 'background:rgba(22,163,74,0.12);color:#15803d;' : 'background:rgba(100,116,139,0.12);color:#475569;');
+
+          const subDetails = [
+            'Reject: ' + item.rejectCount,
+            'Beban Ind: ' + nettoFormatRp(item.rejectIndividuCost)
+          ];
+          if (item.koreksiTagihan > 0) subDetails.push('Koreksi: ' + nettoFormatRp(item.koreksiTagihan));
+          subDetails.push('Terbayar/Bebas: ' + nettoFormatRp(item.pelunasanTotal));
+
+          const tlNote = item.subsidiTimDitanggung > 0
+            ? '<div style="font-size:11.5px;color:#b45309;margin-top:4px;">Subsidi tim ditanggung TL Utama (di luar utang individu): <strong>' +
+              nettoEscHtml(nettoFormatRp(item.subsidiTimDitanggung)) + '</strong></div>'
+            : '';
+
+          const quickPayBtn = (isDebt && !item.member.isDeleted)
+            ? '<button type="button" class="btn btn-xs btn-outline" data-netto-action="quick-pay" ' +
+              'data-member-id="' + nettoEscHtml(item.member.id) + '" ' +
+              'data-debt-amount="' + String(item.sisaUtang) + '">Catat Lunas / Potong</button>'
+            : '';
+
+          return (
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;' +
+            'padding:12px 14px;border:1px solid var(--border,#e2e8f0);border-radius:12px;margin-bottom:8px;background:var(--surface,#ffffff);">' +
+              '<div style="min-width:190px;flex:1;">' +
+                '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">' +
+                  '<strong style="color:var(--text,#0f172a);">' + nettoEscHtml(item.member.nama) + '</strong>' +
+                  '<span class="badge" style="background:' + ri.bg + ';color:' + ri.color + ';">' + nettoEscHtml(ri.label) + '</span>' +
+                  (item.member.isDeleted ? '<span class="badge" style="background:rgba(100,116,139,0.16);color:#475569;">Terhapus</span>' : '') +
+                '</div>' +
+                '<div class="text-muted" style="font-size:12px;">' + nettoEscHtml(subDetails.join(' • ')) + '</div>' +
+                tlNote +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
+                '<span class="badge" style="font-weight:700;padding:5px 10px;' + badgeStyle + '">' + nettoEscHtml(badgeText) + '</span>' +
+                quickPayBtn +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderNettoTable(data) {
+        const tbody = document.getElementById('nettoTableBody');
+        const tfoot = document.getElementById('nettoTableFoot');
+        if (!tbody || !tfoot) return;
+
+        const rows = (data.rows || []).filter(r => {
+          if (!r.member.isDeleted) return true;
+          return r.gross > 0 || r.rejectRawCount > 0 || r.bebanPeriode > 0 || r.pelunasanTotal > 0 || r.sisaUtang !== 0;
+        });
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted" style="padding:18px;">Belum ada data anggota pada periode ini.</td></tr>';
+          tfoot.innerHTML = '';
+          return;
+        }
+
+        let sumReject = 0;
+        let sumGross = 0;
+        let sumBeban = 0;
+        let sumPotong = 0;
+        let sumBayarBebas = 0;
+        let sumNetto = 0;
+        let sumUtangPos = 0;
+        let sumKreditAbs = 0;
+
+        tbody.innerHTML = rows.map(r => {
+          const ri = nettoGetRoleInfo(r.member.peran);
+          const bayarBebas = r.bayarCash + r.bebaskan;
+
+          sumReject += r.rejectCount;
+          sumGross += r.gross;
+          sumBeban += r.bebanPeriode;
+          sumPotong += r.potongH1;
+          sumBayarBebas += bayarBebas;
+          sumNetto += r.nettoPeriode;
+          if (r.sisaUtang > 0) sumUtangPos += r.sisaUtang;
+          else if (r.sisaUtang < 0) sumKreditAbs += Math.abs(r.sisaUtang);
+
+          const bebanHints = [];
+          if (r.rejectIndividuCost > 0) bebanHints.push('Ind ' + nettoFormatCompactRp(r.rejectIndividuCost));
+          if (r.subsidiTimDitanggung > 0) bebanHints.push('Sub TL ' + nettoFormatCompactRp(r.subsidiTimDitanggung));
+          if (r.koreksiTagihan > 0) bebanHints.push('Kor ' + nettoFormatCompactRp(r.koreksiTagihan));
+          const bebanSubHtml = bebanHints.length > 0
+            ? '<div style="font-size:10.5px;color:var(--muted,#64748b);">' + nettoEscHtml(bebanHints.join(' + ')) + '</div>'
+            : '';
+
+          const rawDiff = Math.max(0, r.rejectRawCount - r.rejectCount);
+          const rejectCell = r.rejectCount + (rawDiff > 0 ? '<div style="font-size:10px;color:var(--muted,#64748b);">(' + r.rejectRawCount + ' tot)</div>' : '');
+
+          const nettoColor = r.nettoPeriode < 0 ? '#b91c1c' : (r.nettoPeriode > 0 ? '#15803d' : 'var(--text,#0f172a)');
+          const utangHtml = r.sisaUtang > 0
+            ? '<strong style="color:#b91c1c;">' + nettoEscHtml(nettoFormatRp(r.sisaUtang)) + '</strong>'
+            : (r.sisaUtang < 0
+                ? '<span style="color:#15803d;font-weight:600;">Kredit ' + nettoEscHtml(nettoFormatRp(Math.abs(r.sisaUtang))) + '</span>'
+                : '<span class="text-muted">Lunas</span>');
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div style="font-weight:600;color:var(--text,#0f172a);">' + nettoEscHtml(r.member.nama) + '</div>' +
+                '<div style="margin-top:2px;">' +
+                  '<span class="badge" style="background:' + ri.bg + ';color:' + ri.color + ';font-size:10px;">' + nettoEscHtml(ri.label) + '</span>' +
+                  (r.subsidiDiterima > 0 ? ' <span style="font-size:10.5px;color:#b45309;">Disubsidi ' + nettoEscHtml(nettoFormatCompactRp(r.subsidiDiterima)) + '</span>' : '') +
+                '</div>' +
+              '</td>' +
+              '<td class="text-center">' + rejectCell + '</td>' +
+              '<td class="text-right">' + nettoEscHtml(nettoFormatRp(r.gross)) + '</td>' +
+              '<td class="text-right">' + nettoEscHtml(nettoFormatRp(r.bebanPeriode)) + bebanSubHtml + '</td>' +
+              '<td class="text-right">' + nettoEscHtml(nettoFormatRp(r.potongH1)) + '</td>' +
+              '<td class="text-right">' + nettoEscHtml(nettoFormatRp(bayarBebas)) + '</td>' +
+              '<td class="text-right" style="font-weight:700;color:' + nettoColor + ';">' + nettoEscHtml(nettoFormatRp(r.nettoPeriode)) + '</td>' +
+              '<td class="text-right">' + utangHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        const footUtangHtml = sumKreditAbs > 0
+          ? '<div>' + nettoEscHtml(nettoFormatRp(sumUtangPos)) + '</div><div style="font-size:10px;color:#15803d;">Kredit: ' + nettoEscHtml(nettoFormatRp(sumKreditAbs)) + '</div>'
+          : nettoEscHtml(nettoFormatRp(sumUtangPos));
+
+        const missingTlWarn = (!data.primaryTlId && data.posTl.posSubsidi > 0)
+          ? '<tr><td colspan="8" style="font-size:11.5px;color:#b45309;background:rgba(245,158,11,0.10);padding:8px 12px;">' +
+            'Catatan: Belum ada anggota berperan <strong>TL Utama</strong>. Subsidi tim sebesar ' +
+            nettoEscHtml(nettoFormatRp(data.posTl.posSubsidi)) + ' belum terbebankan ke baris anggota mana pun.' +
+            '</td></tr>'
+          : '';
+
+        tfoot.innerHTML =
+          '<tr style="font-weight:700;border-top:2px solid var(--border,#cbd5e1);">' +
+            '<td>TOTAL</td>' +
+            '<td class="text-center">' + sumReject + '</td>' +
+            '<td class="text-right">' + nettoEscHtml(nettoFormatRp(sumGross)) + '</td>' +
+            '<td class="text-right">' + nettoEscHtml(nettoFormatRp(sumBeban)) + '</td>' +
+            '<td class="text-right">' + nettoEscHtml(nettoFormatRp(sumPotong)) + '</td>' +
+            '<td class="text-right">' + nettoEscHtml(nettoFormatRp(sumBayarBebas)) + '</td>' +
+            '<td class="text-right" style="color:' + (sumNetto < 0 ? '#b91c1c' : '#15803d') + ';">' + nettoEscHtml(nettoFormatRp(sumNetto)) + '</td>' +
+            '<td class="text-right" style="color:' + (sumUtangPos > 0 ? '#b91c1c' : 'var(--text,#0f172a)') + ';">' + footUtangHtml + '</td>' +
+          '</tr>' + missingTlWarn;
+      }
+
+      function renderNettoLogList(data) {
+        const listEl = document.getElementById('nettoLogList');
+        if (!listEl) return;
+
+        const bounds = data.bounds;
+        const typeFilterEl = document.getElementById('nettoLogFilterType');
+        const typeFilter = typeFilterEl ? typeFilterEl.value : 'ALL';
+
+        const logs = (appData.nettoLogs || []).filter(log => {
+          if (!log || !NETTO_LOG_TYPES[log.type] || !isValidDateStr(log.tanggal)) return false;
+          if (bounds.mode !== 'SEMUA' && (log.tanggal < bounds.startDate || log.tanggal > bounds.endDate)) {
+            return false;
+          }
+          if (bounds.memberFilter !== 'ALL' && log.memberId !== bounds.memberFilter) {
+            return false;
+          }
+          if (typeFilter !== 'ALL' && log.type !== typeFilter) {
+            return false;
+          }
+          return true;
+        });
+
+        logs.sort((a, b) => {
+          const dc = b.tanggal.localeCompare(a.tanggal);
+          if (dc !== 0) return dc;
+          const cc = (b.createdAt || 0) - (a.createdAt || 0);
+          if (cc !== 0) return cc;
+          return String(b.id || '').localeCompare(String(a.id || ''));
+        });
+
+        if (logs.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Belum ada transaksi manual Netto pada filter periode ini.</div>';
+          return;
+        }
+
+        listEl.innerHTML = logs.map(log => {
+          const meta = getNettoMemberMeta(log.memberId);
+          const ri = nettoGetRoleInfo(meta.peran);
+          const tInfo = nettoGetLogTypeMeta(log.type);
+          const amtText = (tInfo.isAdd ? '+ ' : '- ') + nettoFormatRp(log.amount);
+          const amtColor = tInfo.isAdd ? '#b91c1c' : '#0f766e';
+
+          return (
+            '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;' +
+            'padding:12px 14px;border:1px solid var(--border,#e2e8f0);border-radius:12px;margin-bottom:8px;background:var(--surface,#ffffff);">' +
+              '<div style="min-width:200px;flex:1;">' +
+                '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">' +
+                  '<span class="badge" style="background:' + tInfo.bg + ';color:' + tInfo.color + ';">' + nettoEscHtml(tInfo.label) + '</span>' +
+                  '<span class="text-muted" style="font-size:12px;">' + nettoEscHtml(formatTanggalID(log.tanggal, true)) + '</span>' +
+                '</div>' +
+                '<div style="font-weight:600;color:var(--text,#0f172a);">' +
+                  nettoEscHtml(meta.nama) +
+                  ' <span class="badge" style="background:' + ri.bg + ';color:' + ri.color + ';font-size:10px;">' + nettoEscHtml(ri.label) + '</span>' +
+                '</div>' +
+                (log.note
+                  ? '<div class="text-muted" style="font-size:12px;margin-top:3px;">' + nettoEscHtml(log.note) + '</div>'
+                  : '') +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">' +
+                '<div style="font-size:14px;font-weight:700;color:' + amtColor + ';">' + nettoEscHtml(amtText) + '</div>' +
+                '<div class="btn-group">' +
+                  '<button type="button" class="btn btn-xs btn-outline" data-netto-action="edit-log" data-log-id="' + nettoEscHtml(log.id) + '">Edit</button>' +
+                  '<button type="button" class="btn btn-xs btn-outline" style="color:#b91c1c;border-color:rgba(220,38,38,0.35);" data-netto-action="delete-log" data-log-id="' + nettoEscHtml(log.id) + '">Hapus</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderNettoTab() {
+        if (!document.getElementById('tab-netto')) return;
+        syncNettoFilterInputs();
+        const cfg = getNettoConfigNormalized();
+        renderNettoConfigPanel(cfg);
+        const bounds = getNettoFilterBounds();
+        renderNettoFilterStatus(bounds);
+        const data = computeNettoPeriodData(bounds);
+        renderNettoSummaryCards(data);
+        renderNettoPosCards(data);
+        renderNettoChart(data);
+        renderNettoDebtList(data);
+        renderNettoTable(data);
+        renderNettoLogList(data);
+      }
+
      // ---------- Export CSV / Excel (5 Kolom: No., Nama, Rekening, Penginput, Status) ----------
       function csvEscape(val) {
         const s = String(val == null ? '' : val);
@@ -4492,6 +7142,7 @@
         if (tabName === 'rekap') renderRekap();
         if (tabName === 'gift') renderGiftTab();
         if (tabName === 'tim') renderMemberTree();
+        if (tabName === 'netto') renderNettoTab();
         if (tabName === 'pengaturan') updateStorageMeter();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -5264,46 +7915,101 @@
           if (!file) return;
 
           const reader = new FileReader();
+          reader.onerror = () => {
+            showToast('Gagal membaca file backup dari perangkat.', 'error');
+          };
           reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result || '{}'));
-              if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.entries) && !Array.isArray(parsed.members))) {
-                showToast('Format file backup JSON tidak dikenali.', 'error');
-                return;
-              }
-              const eCount = Array.isArray(parsed.entries) ? parsed.entries.length : 0;
-              const mCount = Array.isArray(parsed.members) ? parsed.members.length : 0;
-              const gCount = Array.isArray(parsed.giftLogs) ? parsed.giftLogs.length : 0;
-              if (!confirm('Pulihkan data dari "' + file.name + '"?\n• Anggota: ' + mCount + '\n• Transaksi Nasabah: ' + eCount + '\n• Catatan Gift: ' + gCount + '\n\nData saat ini di browser akan diganti.')) {
-                return;
-              }
-              const migE = migrateEntries(parsed.entries);
-              const migG = migrateGiftLogs(parsed.giftLogs);
-              appData = {
-                version: APP_VERSION,
-                config: {
-                  teamName: (parsed.config && parsed.config.teamName) || DEFAULT_CONFIG.teamName,
-                  feePerData: parsed.config && Number.isFinite(Number(parsed.config.feePerData)) ? Number(parsed.config.feePerData) : DEFAULT_CONFIG.feePerData,
-                  spgTiers: parsed.config && Array.isArray(parsed.config.spgTiers) && parsed.config.spgTiers.length ? sortTiers(parsed.config.spgTiers) : clone(DEFAULT_CONFIG.spgTiers),
-                  leaderTiers: parsed.config && Array.isArray(parsed.config.leaderTiers) && parsed.config.leaderTiers.length ? sortTiers(parsed.config.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
-                },
-                members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : clone(getDefaultData().members),
-                entries: migE.normalized,
-                giftLogs: migG.normalized
-              };
-              expandedHistoryDates.clear();
-              historyShowAll = false;
-              saveData();
-              renderAll();
+            const rawText = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+            if (!rawText) {
+              showToast('File backup JSON kosong.', 'error');
+              return;
+            }
 
-              const migTotal = migE.kcpMigrated + migE.giftMigrated + migE.giftDateMigrated + migG.giftDateMigrated;
-              showToast(
-                'Restore berhasil!' + (migTotal > 0 ? ' Data lama otomatis disesuaikan ke V1.3.' : ''),
-                'success'
-              );
+            let parsed;
+            try {
+              parsed = JSON.parse(rawText);
             } catch (_) {
               showToast('File JSON rusak atau tidak dapat dibaca.', 'error');
+              return;
             }
+
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (!Array.isArray(parsed.entries) && !Array.isArray(parsed.members))) {
+              showToast('Format file backup JSON tidak dikenali.', 'error');
+              return;
+            }
+
+            const eCount = Array.isArray(parsed.entries) ? parsed.entries.length : 0;
+            const mCount = Array.isArray(parsed.members) ? parsed.members.length : 0;
+            const gCount = Array.isArray(parsed.giftLogs) ? parsed.giftLogs.length : 0;
+            const nCount = Array.isArray(parsed.nettoLogs) ? parsed.nettoLogs.length : 0;
+            const hasNettoCfg = Boolean(parsed.nettoConfig && typeof parsed.nettoConfig === 'object' && !Array.isArray(parsed.nettoConfig));
+            const nettoInfo = nCount + ' catatan' + (hasNettoCfg ? ' (aturan Netto ikut dipulihkan)' : ' (aturan Netto default)');
+
+            if (!confirm('Pulihkan data dari "' + file.name + '"?\n• Anggota: ' + mCount + '\n• Transaksi Nasabah: ' + eCount + '\n• Catatan Gift: ' + gCount + '\n• Transaksi Netto: ' + nettoInfo + '\n\nData saat ini di browser akan diganti.')) {
+              return;
+            }
+
+            let migE;
+            let migG;
+            let migNC;
+            let migNL;
+            let nextAppData;
+            try {
+              const parsedCfg = (parsed.config && typeof parsed.config === 'object' && !Array.isArray(parsed.config)) ? parsed.config : {};
+              migE = migrateEntries(parsed.entries);
+              migG = migrateGiftLogs(parsed.giftLogs);
+              migNC = migrateNettoConfig(parsed.nettoConfig);
+              migNL = migrateNettoLogs(parsed.nettoLogs);
+              nextAppData = {
+                version: APP_VERSION,
+                config: {
+                  teamName: parsedCfg.teamName || DEFAULT_CONFIG.teamName,
+                  feePerData: parsedCfg.feePerData !== undefined && parsedCfg.feePerData !== null && parsedCfg.feePerData !== '' && Number.isFinite(Number(parsedCfg.feePerData)) ? Number(parsedCfg.feePerData) : DEFAULT_CONFIG.feePerData,
+                  spgTiers: Array.isArray(parsedCfg.spgTiers) && parsedCfg.spgTiers.length ? sortTiers(parsedCfg.spgTiers) : clone(DEFAULT_CONFIG.spgTiers),
+                  leaderTiers: Array.isArray(parsedCfg.leaderTiers) && parsedCfg.leaderTiers.length ? sortTiers(parsedCfg.leaderTiers) : clone(DEFAULT_CONFIG.leaderTiers)
+                },
+                nettoConfig: migNC.normalized,
+                members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : clone(getDefaultData().members),
+                entries: migE.normalized,
+                giftLogs: migG.normalized,
+                nettoLogs: migNL.normalized
+              };
+            } catch (err) {
+              console.error('Gagal memproses struktur backup:', err);
+              showToast('Gagal memproses isi backup: ' + ((err && err.message) || 'kesalahan struktur data.'), 'error');
+              return;
+            }
+
+            const prevAppData = appData;
+            appData = nextAppData;
+            if (!saveData()) {
+              appData = prevAppData;
+              return;
+            }
+
+            expandedHistoryDates.clear();
+            historyShowAll = false;
+            nettoSelectedChartDate = '';
+            if (typeof getNettoUiState === 'function') {
+              getNettoUiState().selectedDate = '';
+            }
+
+            try {
+              renderAll();
+            } catch (err) {
+              console.error('Restore tersimpan tetapi gagal merender ulang:', err);
+              showToast('Data tersimpan, tetapi tampilan gagal diperbarui: ' + ((err && err.message) || 'error render') + '. Coba muat ulang halaman.', 'warning');
+              return;
+            }
+
+            const migCount = migE.kcpMigrated + migE.giftMigrated + migE.giftDateMigrated + migG.giftDateMigrated + migNL.fixedCount;
+            const migNotes = [];
+            if (migCount > 0) migNotes.push(migCount + ' data disesuaikan');
+            if (migNC.migrated) migNotes.push('aturan Netto default ditambahkan');
+            showToast(
+              'Restore berhasil!' + (migNotes.length ? ' (' + migNotes.join(', ') + ' ke V' + APP_VERSION + ').' : ''),
+              'success'
+            );
           };
           reader.readAsText(file, 'utf-8');
         });
@@ -5485,6 +8191,15 @@
         document.getElementById('giftDateTempat').value = today;
         document.getElementById('giftDateKoreksi').value = today;
 
+        const nfd = document.getElementById('nettoFilterDate');
+        const nfs = document.getElementById('nettoFilterStartDate');
+        const nfe = document.getElementById('nettoFilterEndDate');
+        const nld = document.getElementById('nettoLogDate');
+        if (nfd) nfd.value = today;
+        if (nfs) nfs.value = weekAgo;
+        if (nfe) nfe.value = today;
+        if (nld) nld.value = today;
+
         if (migrationMeta.needsSave) {
           saveData();
         }
@@ -5492,23 +8207,500 @@
         populateAtasanSelect('');
         updateRoleHint();
         bindEvents();
+        bindNettoEvents();
         renderAll();
 
         const notes = [];
         if (migrationMeta.kcpMigrated > 0) notes.push(migrationMeta.kcpMigrated + ' data lama 3/3 → KCP otomatis');
         if (migrationMeta.giftMigrated > 0) notes.push(migrationMeta.giftMigrated + ' riwayat gift diinisialisasi');
         if (migrationMeta.giftDateMigrated > 0) notes.push(migrationMeta.giftDateMigrated + ' tanggal penyerahan gift disinkronkan');
+        if (migrationMeta.nettoMigrated) notes.push('aturan Netto default ditambahkan');
+        if (migrationMeta.nettoLogsFixed > 0) notes.push(migrationMeta.nettoLogsFixed + ' catatan Netto diperbaiki');
         if (notes.length > 0) {
-          showToast('Migrasi V1.3 selesai: ' + notes.join(' • '), 'success');
+          showToast('Migrasi V' + APP_VERSION + ' selesai: ' + notes.join(' • '), 'success');
         }
       }
 
+      // ---------- Netto Internal V1.4 Events & Modal 4 ----------
+      function generateNettoLogId() {
+        return 'nlog_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function ensureNettoContainers() {
+        if (!appData.nettoConfig || typeof appData.nettoConfig !== 'object') {
+          appData.nettoConfig = {
+            penaltyPerReject: DEFAULT_NETTO_CONFIG.penaltyPerReject,
+            subsidyPerMemberReject: DEFAULT_NETTO_CONFIG.subsidyPerMemberReject,
+            effectiveDate: DEFAULT_NETTO_CONFIG.effectiveDate || ''
+          };
+        }
+        if (!Array.isArray(appData.nettoLogs)) {
+          appData.nettoLogs = [];
+        }
+      }
+
+      function updateNettoSharePreviewDraft() {
+        const previewEl = document.getElementById('nettoSharePreview');
+        const penEl = document.getElementById('cfgNettoPenalty');
+        const subEl = document.getElementById('cfgNettoSubsidy');
+        const effEl = document.getElementById('cfgNettoEffectiveDate');
+        if (!previewEl || !penEl || !subEl) return;
+
+        const rawPen = Math.round(Number(penEl.value));
+        const rawSub = Math.round(Number(subEl.value));
+        const pen = Number.isFinite(rawPen) ? Math.max(0, rawPen) : 0;
+        const sub = Number.isFinite(rawSub) ? Math.max(0, rawSub) : 0;
+
+        if (sub > pen) {
+          previewEl.innerHTML =
+            '<span style="color:#b91c1c;font-weight:600;">Peringatan:</span> Subsidi TL Utama (' +
+            nettoEscHtml(nettoFormatRp(sub)) + ') melebihi ganti rugi per Reject (' +
+            nettoEscHtml(nettoFormatRp(pen)) + '). Sesuaikan sebelum menyimpan.';
+          return;
+        }
+
+        const share = Math.max(0, pen - sub);
+        const effVal = effEl ? effEl.value : '';
+        const effNote = isValidDateStr(effVal)
+          ? ' Berlaku mulai <strong>' + nettoEscHtml(formatTanggalID(effVal, false)) + '</strong>.'
+          : ' Berlaku untuk <strong>seluruh riwayat Reject</strong>.';
+
+        previewEl.innerHTML =
+          'Simulasi pembagian: Reject <strong>anggota lain</strong> (Rekan TL / SPG) ditanggung ' +
+          '<strong>' + nettoEscHtml(nettoFormatRp(share)) + '</strong> individu + ' +
+          '<strong>' + nettoEscHtml(nettoFormatRp(sub)) + '</strong> subsidi TL Utama. ' +
+          'Reject <strong>pribadi TL Utama</strong> ditanggung penuh ' +
+          '<strong>' + nettoEscHtml(nettoFormatRp(pen)) + '</strong>.' + effNote;
+      }
+
+      function resetNettoLogForm(keepDateAndMember) {
+        const amtEl = document.getElementById('nettoLogAmount');
+        const noteEl = document.getElementById('nettoLogNote');
+        const typeEl = document.getElementById('nettoLogType');
+        const hintEl = document.getElementById('nettoLogTypeHint');
+        const dateEl = document.getElementById('nettoLogDate');
+        const memEl = document.getElementById('nettoLogMember');
+
+        if (amtEl) amtEl.value = '';
+        if (noteEl) noteEl.value = '';
+        if (!keepDateAndMember) {
+          if (dateEl) dateEl.value = getTodayLocal();
+          if (typeEl) typeEl.value = 'POTONG_H1';
+          if (memEl && memEl.options.length > 0) memEl.selectedIndex = 0;
+        }
+        if (typeEl && hintEl) {
+          hintEl.textContent = nettoGetLogTypeMeta(typeEl.value).hint;
+        }
+      }
+
+      function openEditNettoModal(logId) {
+        ensureNettoContainers();
+        const log = appData.nettoLogs.find(item => item.id === logId);
+        if (!log) return;
+
+        const errEl = document.getElementById('enError');
+        if (errEl) {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+
+        const idEl = document.getElementById('enId');
+        const dateEl = document.getElementById('enDate');
+        const memEl = document.getElementById('enMember');
+        const typeEl = document.getElementById('enType');
+        const amtEl = document.getElementById('enAmount');
+        const noteEl = document.getElementById('enNote');
+        const modalEl = document.getElementById('editNettoModal');
+        if (!modalEl || !idEl || !dateEl || !memEl || !typeEl || !amtEl || !noteEl) return;
+
+        const members = nettoGetSortedMembers();
+        const opts = members.map(m => {
+          const ri = nettoGetRoleInfo(m.peran);
+          return '<option value="' + nettoEscHtml(m.id) + '">' +
+            nettoEscHtml(m.nama) + ' (' + nettoEscHtml(ri.label) + ')' +
+            '</option>';
+        });
+        if (!members.some(m => m.id === log.memberId)) {
+          opts.push(
+            '<option value="' + nettoEscHtml(log.memberId) + '">Anggota Terhapus</option>'
+          );
+        }
+        memEl.innerHTML = opts.join('');
+
+        idEl.value = log.id;
+        dateEl.value = isValidDateStr(log.tanggal) ? log.tanggal : getTodayLocal();
+        memEl.value = log.memberId;
+        typeEl.value = NETTO_LOG_TYPES[log.type] ? log.type : 'POTONG_H1';
+        amtEl.value = String(Math.round(Number(log.amount) || 0));
+        noteEl.value = log.note || '';
+
+        modalEl.classList.add('open');
+      }
+
+      function closeEditNettoModal() {
+        const modalEl = document.getElementById('editNettoModal');
+        if (modalEl) modalEl.classList.remove('open');
+      }
+
+      function saveEditNettoModal() {
+        ensureNettoContainers();
+        const errEl = document.getElementById('enError');
+        const showModalErr = msg => {
+          if (!errEl) return;
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        };
+
+        const id = document.getElementById('enId').value;
+        const tanggal = document.getElementById('enDate').value;
+        const memberId = document.getElementById('enMember').value;
+        const type = document.getElementById('enType').value;
+        const amount = Math.round(Number(document.getElementById('enAmount').value));
+        const note = String(document.getElementById('enNote').value || '').trim();
+
+        const idx = appData.nettoLogs.findIndex(item => item.id === id);
+        if (idx === -1) {
+          showModalErr('Catatan transaksi tidak ditemukan.');
+          return;
+        }
+        if (!isValidDateStr(tanggal)) {
+          showModalErr('Tanggal transaksi tidak valid.');
+          return;
+        }
+        if (!memberId) {
+          showModalErr('Pilih nama anggota terlebih dahulu.');
+          return;
+        }
+        if (!NETTO_LOG_TYPES[type]) {
+          showModalErr('Jenis transaksi tidak valid.');
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          showModalErr('Nominal harus lebih dari Rp 0.');
+          return;
+        }
+
+        appData.nettoLogs[idx] = {
+          ...appData.nettoLogs[idx],
+          tanggal,
+          memberId,
+          type,
+          amount,
+          note,
+          updatedAt: Date.now()
+        };
+
+        saveData();
+        closeEditNettoModal();
+        renderNettoTab();
+        showToast('Transaksi manual Netto berhasil diperbarui.', 'success');
+      }
+
+      function setNettoFilterMode(mode) {
+        nettoFilterMode = mode;
+        const ui = getNettoUiState();
+        ui.selectedDate = '';
+        renderNettoTab();
+      }
+
+      function bindNettoEvents() {
+        if (window.__nettoEventsBound) return;
+        window.__nettoEventsBound = true;
+
+        // 1. Panel Pengaturan Buka-Tutup & Simpan Aturan Netto
+        const btnToggleCfg = document.getElementById('btnToggleNettoConfig');
+        const cfgCard = document.getElementById('nettoConfigCard');
+        if (btnToggleCfg && cfgCard) {
+          btnToggleCfg.addEventListener('click', () => {
+            const nextOpen = btnToggleCfg.getAttribute('aria-expanded') !== 'true';
+            btnToggleCfg.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+            cfgCard.classList.toggle('open', nextOpen);
+            const cfgBody = cfgCard.querySelector('.netto-config-body');
+            if (cfgBody) {
+              if (nextOpen && window.getComputedStyle(cfgBody).display === 'none') {
+                cfgCard.classList.add('is-open');
+              } else if (!nextOpen) {
+                cfgCard.classList.remove('is-open');
+              }
+            }
+          });
+        }
+
+        ['cfgNettoPenalty', 'cfgNettoSubsidy', 'cfgNettoEffectiveDate'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateNettoSharePreviewDraft);
+            el.addEventListener('change', updateNettoSharePreviewDraft);
+          }
+        });
+
+        const btnSaveCfg = document.getElementById('btnSaveNettoConfig');
+        if (btnSaveCfg) {
+          btnSaveCfg.addEventListener('click', () => {
+            ensureNettoContainers();
+            const rawPen = document.getElementById('cfgNettoPenalty').value;
+            const rawSub = document.getElementById('cfgNettoSubsidy').value;
+            const effVal = document.getElementById('cfgNettoEffectiveDate').value;
+
+            const penalty = Math.round(Number(rawPen));
+            const subsidy = Math.round(Number(rawSub));
+            if (rawPen === '' || !Number.isFinite(penalty) || penalty < 0) {
+              showToast('Ganti rugi per Reject harus berupa angka >= 0.', 'warning');
+              return;
+            }
+            if (rawSub === '' || !Number.isFinite(subsidy) || subsidy < 0) {
+              showToast('Subsidi TL Utama harus berupa angka >= 0.', 'warning');
+              return;
+            }
+            if (subsidy > penalty) {
+              showToast('Subsidi TL Utama tidak boleh melebihi ganti rugi per Reject.', 'warning');
+              return;
+            }
+            if (effVal && !isValidDateStr(effVal)) {
+              showToast('Format tanggal Mulai Berlaku tidak valid.', 'warning');
+              return;
+            }
+
+            appData.nettoConfig = {
+              penaltyPerReject: penalty,
+              subsidyPerMemberReject: subsidy,
+              effectiveDate: effVal || ''
+            };
+            saveData();
+            renderNettoTab();
+            showToast('Aturan Netto berhasil disimpan.', 'success');
+          });
+        }
+
+        const btnResetCfg = document.getElementById('btnResetNettoConfig');
+        if (btnResetCfg) {
+          btnResetCfg.addEventListener('click', () => {
+            if (!confirm('Reset aturan beban Reject ke default (Rp 25.000 / subsidi TL Rp 10.000, berlaku semua riwayat)?')) {
+              return;
+            }
+            ensureNettoContainers();
+            appData.nettoConfig = {
+              penaltyPerReject: DEFAULT_NETTO_CONFIG.penaltyPerReject,
+              subsidyPerMemberReject: DEFAULT_NETTO_CONFIG.subsidyPerMemberReject,
+              effectiveDate: ''
+            };
+            saveData();
+            renderNettoTab();
+            showToast('Aturan Netto dikembalikan ke default.', 'success');
+          });
+        }
+
+        // 2. Filter Terpadu Periode & Anggota
+        const modeButtons = {
+          nettoFilterModeHarian: 'HARIAN',
+          nettoFilterModeRentang: 'RENTANG',
+          nettoFilterModeBulanan: 'BULANAN',
+          nettoFilterModeSemua: 'SEMUA'
+        };
+        Object.keys(modeButtons).forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.addEventListener('click', () => setNettoFilterMode(modeButtons[id]));
+          }
+        });
+
+        ['nettoFilterDate', 'nettoFilterMonth', 'nettoFilterStartDate', 'nettoFilterEndDate', 'nettoFilterMember'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('change', () => {
+              getNettoUiState().selectedDate = '';
+              renderNettoTab();
+            });
+          }
+        });
+
+        // 3. Mode Grafik SVG & Tutup Detail
+        const btnChartCash = document.getElementById('nettoChartModeCashflow');
+        const btnChartBurd = document.getElementById('nettoChartModeBurden');
+        const btnCloseDetail = document.getElementById('btnCloseNettoChartDetail');
+        if (btnChartCash) {
+          btnChartCash.addEventListener('click', () => {
+            getNettoUiState().chartMode = 'CASHFLOW';
+            renderNettoTab();
+          });
+        }
+        if (btnChartBurd) {
+          btnChartBurd.addEventListener('click', () => {
+            getNettoUiState().chartMode = 'BURDEN';
+            renderNettoTab();
+          });
+        }
+        if (btnCloseDetail) {
+          btnCloseDetail.addEventListener('click', () => {
+            getNettoUiState().selectedDate = '';
+            renderNettoTab();
+          });
+        }
+
+        // 4. Daftar Saldo Utang & Quick-Pay
+        const debtFilterEl = document.getElementById('nettoDebtFilter');
+        if (debtFilterEl) {
+          debtFilterEl.addEventListener('change', () => renderNettoTab());
+        }
+
+        const debtListEl = document.getElementById('nettoDebtList');
+        if (debtListEl) {
+          debtListEl.addEventListener('click', ev => {
+            const btn = ev.target.closest('[data-netto-action="quick-pay"]');
+            if (!btn) return;
+            const memberId = btn.getAttribute('data-member-id') || '';
+            const debtAmount = Math.round(Number(btn.getAttribute('data-debt-amount')) || 0);
+
+            const dateEl = document.getElementById('nettoLogDate');
+            const memEl = document.getElementById('nettoLogMember');
+            const typeEl = document.getElementById('nettoLogType');
+            const amtEl = document.getElementById('nettoLogAmount');
+            const noteEl = document.getElementById('nettoLogNote');
+            const hintEl = document.getElementById('nettoLogTypeHint');
+
+            if (dateEl && !isValidDateStr(dateEl.value)) dateEl.value = getTodayLocal();
+            if (memEl && memberId) memEl.value = memberId;
+            if (typeEl) typeEl.value = 'POTONG_H1';
+            if (amtEl && debtAmount > 0) amtEl.value = String(debtAmount);
+            if (noteEl && !String(noteEl.value || '').trim()) {
+              noteEl.value = 'Potong / pelunasan saldo utang berjalan';
+            }
+            if (hintEl && typeEl) hintEl.textContent = nettoGetLogTypeMeta(typeEl.value).hint;
+
+            if (amtEl) {
+              amtEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(() => amtEl.focus(), 200);
+            }
+          });
+        }
+
+        // 5. Form Catat Transaksi Manual Netto
+        const logTypeEl = document.getElementById('nettoLogType');
+        const logHintEl = document.getElementById('nettoLogTypeHint');
+        if (logTypeEl && logHintEl) {
+          logTypeEl.addEventListener('change', () => {
+            logHintEl.textContent = nettoGetLogTypeMeta(logTypeEl.value).hint;
+          });
+        }
+
+        const btnSaveLog = document.getElementById('btnSaveNettoLog');
+        if (btnSaveLog) {
+          btnSaveLog.addEventListener('click', () => {
+            ensureNettoContainers();
+            const tanggal = document.getElementById('nettoLogDate').value;
+            const memberId = document.getElementById('nettoLogMember').value;
+            const type = document.getElementById('nettoLogType').value;
+            const rawAmt = document.getElementById('nettoLogAmount').value;
+            const amount = Math.round(Number(rawAmt));
+            const note = String(document.getElementById('nettoLogNote').value || '').trim();
+
+            if (!isValidDateStr(tanggal)) {
+              showToast('Tanggal transaksi Netto belum valid.', 'warning');
+              return;
+            }
+            if (!memberId || !getMemberById(memberId)) {
+              showToast('Pilih anggota aktif terlebih dahulu.', 'warning');
+              return;
+            }
+            if (!NETTO_LOG_TYPES[type]) {
+              showToast('Jenis transaksi tidak valid.', 'warning');
+              return;
+            }
+            if (rawAmt === '' || !Number.isFinite(amount) || amount <= 0) {
+              showToast('Nominal transaksi harus lebih dari Rp 0.', 'warning');
+              return;
+            }
+
+            appData.nettoLogs.push({
+              id: generateNettoLogId(),
+              tanggal,
+              memberId,
+              type,
+              amount,
+              note,
+              createdAt: Date.now(),
+              updatedAt: Date.now()
+            });
+
+            saveData();
+            resetNettoLogForm(true);
+            renderNettoTab();
+            showToast(
+              nettoGetLogTypeMeta(type).label + ' ' + nettoFormatRp(amount) + ' tersimpan.',
+              'success'
+            );
+          });
+        }
+
+        const btnResetLog = document.getElementById('btnResetNettoLog');
+        if (btnResetLog) {
+          btnResetLog.addEventListener('click', () => resetNettoLogForm(false));
+        }
+
+        // 6. Filter & Aksi Riwayat nettoLogs
+        const logFilterEl = document.getElementById('nettoLogFilterType');
+        if (logFilterEl) {
+          logFilterEl.addEventListener('change', () => renderNettoTab());
+        }
+
+        const logListEl = document.getElementById('nettoLogList');
+        if (logListEl) {
+          logListEl.addEventListener('click', ev => {
+            const btn = ev.target.closest('[data-netto-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-netto-action');
+            const logId = btn.getAttribute('data-log-id') || '';
+            if (!logId) return;
+
+            if (action === 'edit-log') {
+              openEditNettoModal(logId);
+            } else if (action === 'delete-log') {
+              ensureNettoContainers();
+              const log = appData.nettoLogs.find(item => item.id === logId);
+              if (!log) return;
+              const meta = getNettoMemberMeta(log.memberId);
+              const tInfo = nettoGetLogTypeMeta(log.type);
+              const ok = confirm(
+                'Hapus transaksi "' + tInfo.label + ' ' + nettoFormatRp(log.amount) +
+                '" milik ' + meta.nama + ' (' + formatTanggalID(log.tanggal, true) + ')?'
+              );
+              if (!ok) return;
+              appData.nettoLogs = appData.nettoLogs.filter(item => item.id !== logId);
+              saveData();
+              renderNettoTab();
+              showToast('Transaksi manual Netto dihapus.', 'success');
+            }
+          });
+        }
+
+        // 7. Modal 4: Edit Transaksi Manual Netto
+        const btnCloseModal = document.getElementById('btnCloseEditNetto');
+        const btnCancelModal = document.getElementById('btnCancelEditNetto');
+        const btnSaveModal = document.getElementById('btnSaveEditNetto');
+        const modalEl = document.getElementById('editNettoModal');
+
+        if (btnCloseModal) btnCloseModal.addEventListener('click', closeEditNettoModal);
+        if (btnCancelModal) btnCancelModal.addEventListener('click', closeEditNettoModal);
+        if (btnSaveModal) btnSaveModal.addEventListener('click', saveEditNettoModal);
+        if (modalEl) {
+          modalEl.addEventListener('click', ev => {
+            if (ev.target === modalEl) closeEditNettoModal();
+          });
+        }
+        document.addEventListener('keydown', ev => {
+          if (ev.key === 'Escape' && modalEl && modalEl.classList.contains('open')) {
+            closeEditNettoModal();
+          }
+        });
+      }
+
+      // ⬇️ BATAS BAWAH KODE BAWAAN (JANGAN DIHAPUS)
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
       } else {
         init();
       }
-    })();
+      })();
   </script>
 </body>
 </html>
